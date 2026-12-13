@@ -1,0 +1,2 @@
+== tests/sema/optional_pattern_literal.swift
+tests/sema/optional_pattern_literal.swift:11:46: error: cannot use optional chaining on non-optional value of type 'Int'

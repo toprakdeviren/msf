@@ -1,0 +1,10 @@
+== tests/sema/keypath_parts.swift
+tests/sema/keypath_parts.swift:5:20: error: cannot convert value of type 'Int?' to specified type 'String'
+tests/sema/keypath_parts.swift:6:20: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/keypath_parts.swift:7:20: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/keypath_parts.swift:8:20: error: cannot convert value of type 'Int?' to specified type 'String'
+tests/sema/keypath_parts.swift:9:20: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/keypath_parts.swift:10:20: error: cannot convert value of type 'S' to specified type 'String'
+tests/sema/keypath_parts.swift:11:20: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/keypath_parts.swift:12:20: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/keypath_parts.swift:13:20: error: cannot convert value of type 'Int?' to specified type 'String'

@@ -1,0 +1,10 @@
+-- expected.syntax — a grammar with no recovery, for the error report of a file that does not
+-- parse: the report names only the tests that failed at the farthest token
+--. Over Swift's tokens.
+
+leaves identifier int_lit
+start file
+
+rule file -> node File = (item | pair)* eof
+rule item -> node Item = ('let' | 'var' | 'func') identifier
+rule pair -> node Pair = int_lit int_lit ';'

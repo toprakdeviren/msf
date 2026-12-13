@@ -1,0 +1,1 @@
+lx: tests/lx/kind_count.lx:7:7: token kind '_COUNT' is reserved: the generated headers name their own enumerators _COUNT and _NONE (at '_COUNT')

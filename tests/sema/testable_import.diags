@@ -1,0 +1,4 @@
+== tests/sema/testable_import/a.swift
+== tests/sema/testable_import/b.swift
+== tests/sema/testable_import/c.swift
+tests/sema/testable_import/c.swift:2:12: error: cannot find 'hidden' in scope

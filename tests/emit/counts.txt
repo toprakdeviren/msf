@@ -1,0 +1,36 @@
+# tests/emit/counts.txt: what tables.py cannot read from the three table headers. Everything
+# else it reads from them (clang's AST), so a field added to a header is compared and filled
+# without a line here; a pointer field it cannot count fails the generator.
+#
+# RECORD.FIELD COUNT        a pointer field's length, a C expression over the record `r`. A
+#                           pointer field not listed has the length of its sibling n<FIELD>
+#                           (`kinds`, `nkinds`); one with neither fails the generator.
+# RECORD.FIELD text COUNT   a pool of bytes (not NUL-terminated), COUNT of them.
+# RECORD.FIELD skip REASON  not compared (still filled).
+# RECORD hook               the poke (poke.c) passes each such record to poke_RECORD after its
+#                           numbers and counts are filled, before its pointers are: a value a
+#                           writer relies on.
+
+MsfLexerTables.trivia       r->nkinds
+MsfLexerTables.leading_dfas r->nkinds
+MsfLexerTables.name         skip the generator's label: memory has the spec's path, the C the NAME lxc was given
+MsfLexerDfa.cls             256
+MsfLexerDfa.next            (size_t)r->nrows * r->ncls
+MsfLexerDfa.rows            r->nstates
+MsfLexerDfa.acc_off         r->nstates + 1
+MsfLexerDfa.acc             r->acc_off[r->nstates]
+MsfLexerDfa                 hook
+
+MsfParserTables.name        skip the generator's label: memory has the spec's path, the C the NAME lxc was given
+MsfParserTables.pairs       2 * r->npairs
+MsfParserTables.pair_codes  r->npair_codes
+MsfParserTables.test_descriptions r->ntests
+MsfParserTables.text        text r->ntext
+MsfParserTables.fast_run    skip optional specialized matcher emitted only with lxc -p -O
+
+MsfSemaTables.synth_proto_vocab r->nsynth_proto
+MsfSemaTables.synth_proto_mask  r->nsynth_proto
+MsfSemaTables.vocab_text    2 * r->nvocab
+MsfSemaTables.spellings     2 * r->nspellings
+MsfSemaTables.text          text r->ntext
+MsfSemaTables               hook

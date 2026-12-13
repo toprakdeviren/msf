@@ -1,0 +1,3 @@
+== tests/sema/literal_decl_default.swift
+tests/sema/literal_decl_default.swift:4:1: error: conflicting arguments to generic parameter 'T' ('Int' vs. 'Double')
+tests/sema/literal_decl_default.swift:5:17: error: cannot convert value of type 'Int' to specified type 'String'

@@ -1,0 +1,238 @@
+-- ── Warnings (swiftc: TypeCheckAvailability.cpp, TypeCheckAttr.cpp) ──
+-- On the platform compiled for (`@available(macOS 99, *)`, `macOS, obsoleted: 10.15`,
+-- `macOS, unavailable`, `macOS, deprecated: 10.15`), the language (`swift, obsoleted: 4.0`); not
+-- in a pattern (`case .opticID:`, `if case`, `for case`, `catch`; a `where` is)
+-- `@available(*, deprecated)`: a use of it warns, not in a declaration deprecated too (one with
+-- a message says it: not here)
+diag deprecated_use warning "'{name}' is deprecated"
+fact deprecated_word is AvailabilityArg 'deprecated'
+fact message_word is AvailabilityArg 'message' 'renamed'
+fact deprecated_attr is Attribute has deprecated_word
+fact said_attr is Attribute has message_word
+fact deprecated_decl has star_attr deprecated_attr
+fact deprecated_said has said_attr deprecated_attr
+context in_deprecated in Func, Init, Var, SubscriptDecl, TypeDecl, Extension when deprecated_decl
+check uses deprecated_decl but deprecated_said
+  in_deprecated -> none
+  -> deprecated_use labels
+-- `@available(*, deprecated, message: "use x")`: what it says too; `@available(swift,
+-- deprecated: 4.2, …)`: deprecated in the language (versions past 5 only warn in Swift 6 mode)
+diag deprecated_said_use warning "'{name}' is deprecated: {other}"
+fact swift_platform is AvailabilityArg 'swift'
+fact swift_attr is Attribute has swift_platform
+fact deprecated_in_swift has swift_attr deprecated_attr
+fact swift_deprecated_future_arg is AvailabilityArg 'deprecated' newer "5"
+fact swift_deprecated_future_attr is Attribute has swift_deprecated_future_arg
+fact deprecated_in_swift6 has swift_attr swift_deprecated_future_attr
+-- obsoleted there too (`obsoleted: 5.0`): unavailable, not deprecated
+fact obsoleted_word is AvailabilityArg 'obsoleted'
+fact obsoleted_attr is Attribute has obsoleted_word
+fact obsoleted_in_swift has swift_attr obsoleted_attr
+-- `rank by avoided` / `rank disfavored`: an unavailable candidate is avoided early; a deprecated
+-- candidate loses when all earlier measures tie
+rank by unavailable_decl obsoleted_in_swift
+rank disfavored deprecated_decl deprecated_in_swift
+check uses deprecated_decl deprecated_said
+  in_deprecated -> none
+  -> deprecated_said_use other said labels
+check uses deprecated_in_swift but deprecated_said obsoleted_in_swift deprecated_in_swift6
+  in_deprecated -> none
+  -> deprecated_use labels
+check uses deprecated_in_swift deprecated_said but obsoleted_in_swift deprecated_in_swift6
+  in_deprecated -> none
+  -> deprecated_said_use other said labels
+check uses deprecated_in_swift6 but deprecated_said obsoleted_in_swift
+  in_deprecated -> none
+  enforced -> deprecated_use labels
+check uses deprecated_in_swift6 deprecated_said but obsoleted_in_swift
+  in_deprecated -> none
+  enforced -> deprecated_said_use other said labels
+-- obsoleted in the language: a use of it is an error, with what it says when it says (`swift,
+-- deprecated: 3.2, obsoleted: 5.0, message: "Please use String directly"`)
+diag unavailable_said_use "'{name}' is unavailable: {other}"
+fact obsoleted_said has swift_attr obsoleted_attr said_attr
+check uses obsoleted_in_swift but obsoleted_said
+  -> unavailable_use labels
+check uses obsoleted_in_swift obsoleted_said
+  -> unavailable_said_use other said labels
+-- `public extension E { public func f() }`: the member's `public` says what the extension does
+diag public_static_method warning "'public' modifier is redundant for static method declared in a public extension"
+diag public_method warning "'public' modifier is redundant for instance method declared in a public extension"
+diag public_initializer warning "'public' modifier is redundant for initializer declared in a public extension"
+diag public_static_property warning "'public' modifier is redundant for static property declared in a public extension"
+diag public_property warning "'public' modifier is redundant for property declared in a public extension"
+diag public_subscript warning "'public' modifier is redundant for subscript declared in a public extension"
+diag public_generic_struct warning "'public' modifier is redundant for generic struct declared in a public extension"
+diag public_struct warning "'public' modifier is redundant for struct declared in a public extension"
+diag public_generic_enum warning "'public' modifier is redundant for generic enum declared in a public extension"
+diag public_enum warning "'public' modifier is redundant for enum declared in a public extension"
+diag public_generic_class warning "'public' modifier is redundant for generic class declared in a public extension"
+diag public_class warning "'public' modifier is redundant for class declared in a public extension"
+diag public_typealias warning "'public' modifier is redundant for type alias declared in a public extension"
+fact public_mod is Modifier 'public'
+fact public_written before 'public' has public_mod
+fact a_binding is Binding
+closures captures a_binding instance_func but static_member
+fact a_subscript is SubscriptDecl
+fact a_typealias is Typealias
+fact struct_word is TypeDecl 'struct'
+fact enum_word is TypeDecl 'enum'
+fact class_word is TypeDecl 'class'
+-- An enum that holds itself in a case's arguments (one name, an optional), neither it nor the
+-- case `indirect`
+diag recursive_enum "recursive enum '{name}' is not marked 'indirect'"
+fact indirect_word 'indirect' before 'indirect'
+relation recursive_cases enum_word but indirect_word
+  through case_element but indirect_word in members by params
+check cycles recursive_cases
+  on whole -> recursive_enum
+  reaching -> infinite_size
+context public_extension in Extension when 'public'
+reset TypeDecl, Func, Init, Closure, Accessor, Accessors, SubscriptDecl for public_extension
+check decls public_written
+  public_extension a_func static_func -> public_static_method at word 'public'
+  public_extension a_func -> public_method at word 'public'
+  public_extension init -> public_initializer at word 'public'
+  public_extension a_binding static -> public_static_property at word 'public'
+  public_extension a_binding -> public_property at word 'public'
+  public_extension a_subscript -> public_subscript at word 'public'
+  public_extension struct_word generic -> public_generic_struct at word 'public'
+  public_extension struct_word -> public_struct at word 'public'
+  public_extension enum_word generic -> public_generic_enum at word 'public'
+  public_extension enum_word -> public_enum at word 'public'
+  public_extension class_word generic -> public_generic_class at word 'public'
+  public_extension class_word -> public_class at word 'public'
+  public_extension a_typealias -> public_typealias at word 'public'
+-- `extension K { open func m() }`: what an extension declares is not overridden (but an @objc
+-- member's, even dynamic): `open` says too much
+diag open_property warning "non-'@objc' property declared in extension cannot be overridden; use 'public' instead; this will be an error in a future Swift language mode"
+diag open_class_property warning "non-'@objc' class property declared in extension cannot be overridden; use 'public' instead; this will be an error in a future Swift language mode"
+diag open_static_property warning "non-'@objc' static property declared in extension cannot be overridden; use 'public' instead; this will be an error in a future Swift language mode"
+diag open_method warning "non-'@objc' instance method declared in extension cannot be overridden; use 'public' instead; this will be an error in a future Swift language mode"
+diag open_class_method warning "non-'@objc' class method declared in extension cannot be overridden; use 'public' instead; this will be an error in a future Swift language mode"
+diag open_static_method warning "non-'@objc' static method declared in extension cannot be overridden; use 'public' instead; this will be an error in a future Swift language mode"
+diag open_subscript warning "non-'@objc' subscript declared in extension cannot be overridden; use 'public' instead; this will be an error in a future Swift language mode"
+diag open_initializer warning "non-'@objc' initializer declared in extension cannot be overridden; use 'public' instead; this will be an error in a future Swift language mode"
+fact open_mod is Modifier 'open'
+fact open_written before 'open' has open_mod
+fact objc_attr is Attribute 'objc'
+fact objc_written has objc_attr
+fact class_written 'class' before 'class'
+context in_extension in Extension
+-- `extension K: UITextFieldDelegate`: what meets an @objc protocol's requirement is @objc (not
+-- known here which protocol is one: none said)
+fact conforms_more inheritance
+context conforming_extension in Extension when conforms_more
+reset TypeDecl, Func, Init, Closure, Accessor, Accessors, SubscriptDecl for in_extension conforming_extension
+-- An extension holds no stored property; one of a protocol inherits nothing; one that inherits
+-- (declares conformances) says no access level (swiftc: TypeCheckDeclPrimary.cpp)
+diag extension_stored "extensions must not contain stored properties"
+diag protocol_extension_inherits "extension of protocol '{other}' cannot declare inheritance relationship"
+diag extension_public "'public' modifier cannot be used with extensions that declare protocol conformances"
+diag extension_private "'private' modifier cannot be used with extensions that declare protocol conformances"
+diag extension_fileprivate "'fileprivate' modifier cannot be used with extensions that declare protocol conformances"
+diag extension_internal "'internal' modifier cannot be used with extensions that declare protocol conformances"
+diag extension_package "'package' modifier cannot be used with extensions that declare protocol conformances"
+check decls stored but static computed
+  in_extension -> extension_stored
+fact an_extension is Extension
+fact of_protocol is Extension of 'protocol'
+check nodes an_extension of_protocol conforms_more
+  -> protocol_extension_inherits other text type
+check decls open_written but objc_written
+  conforming_extension -> none
+  in_extension a_func class_written -> open_class_method at word 'open'
+  in_extension a_func static_func -> open_static_method at word 'open'
+  in_extension a_func -> open_method at word 'open'
+  in_extension init -> open_initializer at word 'open'
+  in_extension a_binding class_written -> open_class_property at word 'open'
+  in_extension a_binding static -> open_static_property at word 'open'
+  in_extension a_binding -> open_property at word 'open'
+-- a subscript declares no name: the node itself
+check nodes a_subscript open_written but objc_written
+  conforming_extension -> none
+  in_extension -> open_subscript at word 'open'
+-- `@main` in a file of top-level code (swiftc: a file compiled alone is the main one)
+diag main_top_level "'main' attribute cannot be used in a module that contains top-level code"
+fact main_attr is Attribute 'main'
+check nodes main_attr
+  script -> main_top_level
+-- `import Foundation` in a file of Foundation
+-- A local declaration by what its references do (swiftc: VarDeclUsageChecker, of a body with no
+-- error; the first line of the initializing ones is for a value with no type written): none (a `let`,
+-- a `var` given a value, a name a pattern binds, an `if let`), only writes (a `var`), only
+-- reads (a `var` given a value). A reference that may change it (a member assigned, a method
+-- not known not to change it, `&x`) is not one or the other
+fact let_before before 'let'
+fact var_before before 'var'
+fact var_word words 'var'
+-- `weak var`: `weak let` is one too (Swift 6.2)
+fact weak_written before 'weak'
+fact pattern_bound is For, Tuple, TuplePattern, Call, BindingPattern
+-- A struct with no initializer of its own has one taking its stored properties in order (not a
+-- `let` with a value; with a default: one with a value, an optional `var`); a class or an actor
+-- with no superclass has `init()` when all of them have a value, a struct's too beside the one
+-- taking them when all of them have. A wrapper's with no value (`@State var s: Int`), or a
+-- pattern's (`var (a, b)`): not known here
+diag no_exact_init "no exact matches in call to initializer "
+-- `extension P { init(x: Double, y: Double) }` of `struct P { var x, y: Double }`
+diag memberwise_redeclared "invalid redeclaration of synthesized memberwise '{name}'"
+diag empty_init_redeclared "invalid redeclaration of synthesized 'init()'"
+fact wrapped is Binding attributed Attribute property_wrapper macro_decl
+-- one with a value written has a parameter with a default (the wrapper's `init(wrappedValue:)`
+-- takes it); with none, which of the wrapper's initializers makes it depends on the wrapper
+fact wrapped_bare is Binding attributed Attribute property_wrapper macro_decl but valued
+-- a wrapped local (`@Clamped var local = 20`): a `var` its wrapper needs (swiftc says nothing)
+fact unwrapped_binding is Binding but wrapped
+memberwise 'struct' stored but static computed unless wrapped_bare pattern_bound
+  skip let_before valued
+  default valued
+  default var_before optional
+  empty 'class' 'actor'
+  alongside 'struct'
+  diag no_exact_init redeclared memberwise_redeclared empty_init_redeclared
+fact optional_bound is OptionalBinding
+fact tuple_bound is TuplePattern
+fact word_bound is BindingPattern
+-- the only condition of a statement (`if let x = o {`): it tests, with others it binds
+fact sole_condition alone Conditions
+context in_code in Func, Init, Deinit, Closure, Accessor, Accessors
+reset TypeDecl, Extension for in_code
+diag let_unused warning body in_code "initialization of immutable value '{name}' was never used; consider replacing with assignment to '_' or removing it"
+diag var_unused warning body in_code "initialization of variable '{name}' was never used; consider replacing with assignment to '_' or removing it"
+diag bound_unused warning body in_code "immutable value '{name}' was never used; consider replacing with '_' or removing it"
+diag var_unused_short warning body in_code "variable '{name}' was never used; consider replacing with '_' or removing it"
+diag test_unused warning body in_code "value '{name}' was defined but never used; consider replacing with boolean test"
+diag var_unread warning body in_code "variable '{name}' was written to, but never read"
+diag var_unchanged warning body in_code "variable '{name}' was never mutated; consider changing to 'let' constant"
+diag weak_unchanged warning body in_code "weak variable '{name}' was never mutated; consider changing to 'let' constant"
+diag var_pattern_unchanged warning body in_code "variable '{name}' was never mutated; consider removing 'var' to make it constant"
+check decls
+  in_code unused alone a_binding let_before valued but annotated -> let_unused
+  in_code unused a_binding let_before valued -> bound_unused
+  in_code unused alone a_binding var_before valued but annotated -> var_unused
+  in_code unused a_binding var_before valued -> var_unused_short
+  in_code unused optional_bound sole_condition -> test_unused
+  in_code unused optional_bound var_word -> var_unused_short
+  in_code unused optional_bound -> bound_unused
+  in_code unused pattern_bound var_word -> var_unused_short
+  in_code unused pattern_bound -> bound_unused
+  in_code unread a_binding var_before -> var_unread
+  in_code unwritten a_binding var_before weak_written -> weak_unchanged
+  in_code unwritten together unwrapped_binding var_before valued -> var_unchanged
+  in_code unwritten together optional_bound var_word -> var_unchanged
+  in_code unwritten together tuple_bound var_before -> var_unchanged
+  in_code unwritten together word_bound var_word -> var_pattern_unchanged
+-- `let r = (x: 1)`: a tuple of one element has no label (in a body, where a type is often
+-- expected, swiftc says the types differ: not said there)
+diag single_labeled_tuple "cannot create a single-element tuple with an element label"
+fact labeled_arg is Arg label
+fact sole_in_tuple alone Tuple
+check nodes labeled_arg sole_in_tuple
+  in_code -> none
+  -> single_labeled_tuple
+-- `let t: (x: Int)`, `((x: Int)) -> Int` (not a function's nor a case's parameters)
+fact labeled_type_element is TupleTypeElement names
+fact sole_in_tuple_type alone TupleType but first FunctionType, EnumElement
+check nodes labeled_type_element sole_in_tuple_type
+  -> single_labeled_tuple

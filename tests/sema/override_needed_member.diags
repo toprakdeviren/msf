@@ -1,0 +1,12 @@
+== tests/sema/override_needed_member.swift
+tests/sema/override_needed_member.swift:6:19: error: overriding declaration requires an 'override' keyword
+tests/sema/override_needed_member.swift:6:31: error: overriding declaration requires an 'override' keyword
+tests/sema/override_needed_member.swift:6:50: error: overriding declaration requires an 'override' keyword
+tests/sema/override_needed_member.swift:6:64: error: overriding declaration requires an 'override' keyword
+tests/sema/override_needed_member.swift:7:8: error: overriding declaration requires an 'override' keyword
+tests/sema/override_needed_member.swift:7:29: error: overriding declaration requires an 'override' keyword
+tests/sema/override_needed_member.swift:7:53: error: overriding declaration requires an 'override' keyword
+tests/sema/override_needed_member.swift:7:88: error: overriding declaration requires an 'override' keyword
+tests/sema/override_needed_member.swift:8:32: error: overriding declaration requires an 'override' keyword
+tests/sema/override_needed_member.swift:8:48: error: overriding declaration requires an 'override' keyword
+tests/sema/override_needed_member.swift:11:19: error: overriding declaration requires an 'override' keyword

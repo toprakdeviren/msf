@@ -1,0 +1,12 @@
+== tests/sema/keypath_multiarg.swift
+tests/sema/keypath_multiarg.swift:5:21: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_multiarg.swift:5:21: error: cannot convert key path into a multi-argument function type '(S, S) throws -> Bool'
+tests/sema/keypath_multiarg.swift:6:18: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_multiarg.swift:6:18: error: cannot convert key path into a multi-argument function type '(S, S) throws -> Bool'
+tests/sema/keypath_multiarg.swift:7:9: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_multiarg.swift:7:9: error: cannot convert key path into a multi-argument function type '(S, S) -> Bool'
+tests/sema/keypath_multiarg.swift:8:9: error: cannot convert key path into a multi-argument function type '(S, S) -> Bool'
+tests/sema/keypath_multiarg.swift:9:9: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_multiarg.swift:9:9: error: cannot convert key path into a multi-argument function type '() -> Int'
+tests/sema/keypath_multiarg.swift:10:27: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_multiarg.swift:10:27: error: cannot convert key path into a multi-argument function type '(S, S) -> Bool'

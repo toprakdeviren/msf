@@ -1,0 +1,3 @@
+== tests/sema/unused_uses_scopes.swift
+tests/sema/unused_uses_scopes.swift:61:7: warning: variable 'closureWritten' was written to, but never read
+tests/sema/unused_uses_scopes.swift:76:7: warning: variable 'tt' was written to, but never read

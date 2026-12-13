@@ -1,0 +1,11 @@
+(File
+  (Var
+    'let'
+    (Binding
+      'x'
+      (Initializer
+        (Postfix
+          'f'
+          (Call
+            (Arg 'a' '1')))))))
+tests/parse/eof_list.swift:1:17: error: expected expression in list of expressions

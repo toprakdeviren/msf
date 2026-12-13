@@ -1,0 +1,66 @@
+(File
+  (Func
+    'run'
+    (Params)
+    'throws'
+    (Result
+      (TupleType
+        'Int'
+        (CollectionType 'String')
+        (Error ']')))
+    (Block
+      (Postfix
+        'fatalError'
+        (Call))))
+  (TypeDecl
+    'protocol'
+    'P'
+    (Members
+      (Var
+        'var'
+        (Binding
+          'insets'
+          (TypeAnnotation
+            (SuffixedType
+              (TupleType
+                (TupleType)
+                (Error '-' 'Int'))
+              (Optional)))
+          (Accessors
+            (Accessor 'get')
+            (Accessor 'set'))))))
+  (Func
+    'g'
+    (Params
+      (Param 'text' 'String')
+      (Param 'entities' 'Int')
+      (Error
+        (Param ']' '=')
+        ','
+        'other'
+        ':'
+        'Int'
+        '='
+        '1'))
+    (Block))
+  (Var
+    'let'
+    (Binding
+      't'
+      (TypeAnnotation
+        (TupleType
+          'Int'
+          'String'
+          (Error ']')))
+      (Initializer
+        (Tuple
+          '1'
+          (String))))))
+tests/parse/tuple_type_recovery.swift:3:36: error: expected ',' separator
+tests/parse/tuple_type_recovery.swift:3:36: error: expected type
+tests/parse/tuple_type_recovery.swift:7:19: error: expected ',' separator
+tests/parse/tuple_type_recovery.swift:7:19: error: expected type
+tests/parse/tuple_type_recovery.swift:11:18: error: expected ',' separator
+tests/parse/tuple_type_recovery.swift:11:18: error: expected parameter name followed by ':'
+tests/parse/tuple_type_recovery.swift:14:20: error: expected ',' separator
+tests/parse/tuple_type_recovery.swift:14:20: error: expected type

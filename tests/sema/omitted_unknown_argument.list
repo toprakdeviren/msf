@@ -1,0 +1,2 @@
+tests/sema/omitted_unknown_argument/a.swift	OmittedUnknown
+tests/sema/omitted_unknown_argument/b.swift	OmittedUnknown

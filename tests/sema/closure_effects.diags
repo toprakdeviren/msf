@@ -1,0 +1,3 @@
+== tests/sema/closure_effects.swift
+tests/sema/closure_effects.swift:2:5: error: cannot pass function of type '() async -> Void' to parameter expecting synchronous function type
+tests/sema/closure_effects.swift:4:5: error: invalid conversion from throwing function of type '() throws -> Void' to non-throwing function type '() -> Void'

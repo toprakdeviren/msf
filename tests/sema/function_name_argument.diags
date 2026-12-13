@@ -1,0 +1,4 @@
+== tests/sema/function_name_argument.swift
+tests/sema/function_name_argument.swift:3:18: error: cannot convert value of type '[Int]' to specified type 'Int'
+tests/sema/function_name_argument.swift:4:23: error: cannot convert value of type '[Int]' to specified type 'Int'
+tests/sema/function_name_argument.swift:5:14: error: cannot convert value of type '(Int) -> Int' to specified type 'Int'

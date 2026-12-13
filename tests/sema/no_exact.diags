@@ -1,0 +1,3 @@
+== tests/sema/no_exact.swift
+tests/sema/no_exact.swift:1:9: error: no exact matches in call to global function 'stride'
+tests/sema/no_exact.swift:2:10: error: no exact matches in call to global function 'stride'

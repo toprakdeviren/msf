@@ -1,0 +1,7 @@
+== tests/sema/bitcast_relations.swift
+tests/sema/bitcast_relations.swift:10:7: warning: 'unsafeBitCast' from 'A' to 'C' can be replaced with 'unsafeDowncast'
+tests/sema/bitcast_relations.swift:11:7: warning: 'unsafeBitCast' from 'A' to 'A' is unnecessary and can be removed
+tests/sema/bitcast_relations.swift:12:7: warning: 'unsafeBitCast' from 'C' to 'A' is unnecessary and can be removed
+tests/sema/bitcast_relations.swift:16:7: warning: 'unsafeBitCast' from 'X' to 'B' can be replaced with 'unsafeDowncast'
+tests/sema/bitcast_relations.swift:17:7: warning: 'unsafeBitCast' from 'Int' to 'Int' is unnecessary and can be removed
+tests/sema/bitcast_relations.swift:18:7: warning: 'unsafeBitCast' from 'S' to 'S' is unnecessary and can be removed

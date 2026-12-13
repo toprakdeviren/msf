@@ -1,0 +1,2 @@
+== tests/sema/module_qualified_call.swift
+tests/sema/module_qualified_call.swift:18:28: error: cannot convert value of type 'Int32' to specified type 'String'

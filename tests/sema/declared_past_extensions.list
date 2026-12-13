@@ -1,0 +1,2 @@
+tests/sema/declared_past_extensions/a.swift	DeclaredPast
+tests/sema/declared_past_extensions/b.swift	DeclaredPast

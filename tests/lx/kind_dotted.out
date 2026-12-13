@@ -1,0 +1,1 @@
+lx: tests/lx/kind_dotted.lx:7:7: token kind 'x.y' has a '.': it becomes part of a C name (letters, digits and '_') (at 'x.y')

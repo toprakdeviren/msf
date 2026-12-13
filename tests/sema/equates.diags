@@ -1,0 +1,4 @@
+== tests/sema/equates.swift
+tests/sema/equates.swift:6:30: error: value of type 'Bool' has no member 'nothing'
+tests/sema/equates.swift:8:86: error: value of type 'Range<Int>' has no member 'nothing'
+tests/sema/equates.swift:14:27: error: value of type 'String' has no member 'nothing'

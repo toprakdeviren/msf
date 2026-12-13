@@ -1,0 +1,26 @@
+-- ═══════════════════════════════════════════════════════════════════════════
+-- 2. Conditional compilation: #if … #elseif … #else … #endif
+-- ═══════════════════════════════════════════════════════════════════════════
+
+rule if_config -> node IfConfig = '#' 'if' config_condition config_body
+                                  (config_elseif | config_else)* config_close
+-- swiftc: an #if the file ends in is reported there and taken, as a block is; so a failed one
+-- is not read again by every rule around it (`{#if A` nested: 2^n)
+rule config_close = '#' 'endif' | &eof report expected_endif
+rule config_elseif -> node ElseIf = '#' 'elseif' config_condition config_body
+rule config_else -> node Else = '#' 'else' config_body
+-- an expression on the #if's line: os(iOS) && !DEBUG, swift(>=5.9); else its tokens
+rule config_condition -> node Condition = with in_config expression &(newline | eof)
+                                        | (!newline !eof ^any)+
+-- a body holds what the place around it holds: statements, members or switch cases
+rule config_body = (';' | !config_end (switch_case | statement | stray_brace))*
+-- a '}' in an #if's branch: swiftc reports it and reads on in the branch
+rule stray_brace -> node Error = report brace_in_config '}'
+rule config_end = '#' ('elseif' | 'else' | 'endif')
+
+-- not macros: swiftc acts on them while it parses (a diagnostic; a line table) and puts
+-- nothing in its tree; their arguments are tokens
+rule pound_directive -> node PoundDirective = '#' (^'warning' | ^'error' | ^'sourceLocation')
+                                              sameline '(' tokens* ')'
+
+

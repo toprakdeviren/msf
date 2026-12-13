@@ -1,0 +1,14 @@
+-- ── Access (swiftc: TypeCheckAccess.cpp, lookup's access filter) ──
+-- A `private` or `fileprivate` declaration is seen in its own file only: from another file it is
+-- inaccessible. `private(set)`: only its setter
+diag inaccessible_private "'{name}' is inaccessible due to 'private' protection level"
+diag inaccessible_fileprivate "'{name}' is inaccessible due to 'fileprivate' protection level"
+-- `private_decl` is declared in 06-conformance.scope
+fact fileprivate_decl 'fileprivate' before 'fileprivate'
+fact setter_only before 'set'
+fileonly private_decl fileprivate_decl but setter_only
+check uses private_decl but setter_only
+  elsewhere -> inaccessible_private
+check uses fileprivate_decl but setter_only
+  elsewhere -> inaccessible_fileprivate
+

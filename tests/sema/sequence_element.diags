@@ -1,0 +1,2 @@
+== tests/sema/sequence_element.swift
+tests/sema/sequence_element.swift:3:30: error: cannot convert value of type 'String' to specified type 'Int'

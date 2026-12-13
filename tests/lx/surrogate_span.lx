@@ -1,0 +1,19 @@
+-- A code point range whose ends are scalars may span the surrogates: the class
+-- holds the scalars on each side, and no surrogate (U+D800..U+DFFF are no scalars). A
+-- surrogate's bytes (ill-formed UTF-8) are written as bytes.
+
+lines nl
+
+token edge
+token surrogate_bytes
+token newline
+token eof
+
+class span = U+D7FF..U+E000
+pattern nl = U+000A
+
+mode code
+  span                           -> emit edge
+  0xED 0xA0..0xBF 0x80..0xBF     -> emit surrogate_bytes
+  nl                             -> emit newline
+  eof                            -> emit eof

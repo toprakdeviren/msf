@@ -1,0 +1,2 @@
+== tests/sema/nonisolated_tuple.swift
+tests/sema/nonisolated_tuple.swift:2:1: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type '(Int, [String : (Int, Int)])', consider removing it

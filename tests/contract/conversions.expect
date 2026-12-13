@@ -1,0 +1,155 @@
+== tests/contract/conversions.swift
+ref 2:10 A -> top conversions#0 conversions.A : A
+ref 4:11 P -> top conversions#2 conversions.P : P
+ref 5:18 A -> top conversions#0 conversions.A : A
+ref 6:20 Int -> top Swift#164 Swift.Int : Int
+ref 7:18 P -> top conversions#2 conversions.P : P
+ref 8:20 Any ->
+ref 9:19 Int -> top Swift#164 Swift.Int : Int
+ref 9:27 Int -> top Swift#164 Swift.Int : Int
+ref 10:14 AnyHashable -> top Swift#49 Swift.AnyHashable : AnyHashable
+ref 11:1 takesA -> top conversions#4 conversions.takesA(_:) : (A) -> ()
+ref 11:8 B -> top conversions#1 conversions.B : B
+ref 12:1 takesOpt -> top conversions#5 conversions.takesOpt(_:) : (Int?) -> ()
+ref 14:1 takesOpt -> top conversions#5 conversions.takesOpt(_:) : (Int?) -> ()
+ref 14:10 n -> top conversions#10 conversions.n : Int
+ref 15:1 takesP -> top conversions#6 conversions.takesP(_:) : (any P) -> ()
+ref 15:8 Q -> top conversions#3 conversions.Q : Q
+ref 16:1 takesAny -> top conversions#7 conversions.takesAny(_:) : (Any) -> ()
+ref 16:10 n -> top conversions#10 conversions.n : Int
+ref 17:1 takesF -> top conversions#8 conversions.takesF(_:) : ((Int) -> Int?) -> ()
+ref 17:10 $0 -> file 17:8 $0 : _
+ref 17:13 + -> member Swift#2016 Swift.Int.+(lhs:rhs:) : (Int, Int) -> Int
+ref 18:8 Int -> top Swift#164 Swift.Int : Int
+ref 19:8 Int -> top Swift#164 Swift.Int : Int
+ref 19:14 i -> top conversions#11 conversions.i : Int?
+ref 20:10 B -> top conversions#1 conversions.B : B
+ref 20:15 B -> top conversions#1 conversions.B : B
+ref 21:8 A -> top conversions#0 conversions.A : A
+ref 21:13 opt -> top conversions#13 conversions.opt : B?
+ref 22:1 h -> top conversions#9 conversions.h(_:) : ([AnyHashable]) -> ()
+type A -> top conversions#0 conversions.A : A
+type B -> top conversions#1 conversions.B : B
+type P -> top conversions#2 conversions.P : P
+type Q -> top conversions#3 conversions.Q : Q
+type Int -> top Swift#164 Swift.Int : Int
+type Any -> builtin
+type AnyHashable -> top Swift#49 Swift.AnyHashable : AnyHashable
+type Array -> top Swift#56 Swift.Array : Array
+type String -> top Swift#258 Swift.String : String
+expr 11:8-11:8 B.Type { B=conversions#1 }
+expr 11:8-11:10 B { B=conversions#1 }
+expr 11:8-11:10 B { B=conversions#1 }
+expr 11:1-11:11 () { }
+expr 11:1-11:11 () { }
+expr 12:10-12:10 Int { Int=Swift#164 }
+expr 12:1-12:11 () { }
+expr 12:1-12:11 () { }
+expr 13:9-13:9 Int { Int=Swift#164 }
+expr 13:7-13:9 Int { Int=Swift#164 }
+expr 14:10-14:10 Int { Int=Swift#164 }
+expr 14:1-14:11 () { }
+expr 14:1-14:11 () { }
+expr 15:8-15:8 Q.Type { Q=conversions#3 }
+expr 15:8-15:10 Q { Q=conversions#3 }
+expr 15:8-15:10 Q { Q=conversions#3 }
+expr 15:1-15:11 () { }
+expr 15:1-15:11 () { }
+expr 16:10-16:10 Int { Int=Swift#164 }
+expr 16:1-16:11 () { }
+expr 16:1-16:11 () { }
+expr 17:10-17:10 Int { Int=Swift#164 }
+expr 17:15-17:15 Int { Int=Swift#164 }
+expr 17:10-17:15 Int { Int=Swift#164 }
+expr 17:8-17:17 (Int) -> Int { Int=Swift#164 Int=Swift#164 }
+expr 17:1-17:17 () { }
+expr 17:1-17:17 () { }
+expr 18:15-18:15 Int { Int=Swift#164 }
+expr 19:14-19:14 Int? { Int=Swift#164 }
+expr 20:15-20:15 B.Type { B=conversions#1 }
+expr 20:15-20:17 B { B=conversions#1 }
+expr 20:15-20:17 B { B=conversions#1 }
+expr 21:13-21:13 B? { B=conversions#1 }
+expr 22:4-22:4 Int { Int=Swift#164 }
+expr 22:7-22:9 String { String=Swift#258 }
+expr 22:3-22:10 [AnyHashable] { Array=Swift#56 AnyHashable=Swift#49 }
+expr 22:1-22:11 () { }
+expr 22:1-22:11 () { }
+decl 1:7 A : A.Type
+decl 2:7 B : B.Type
+decl 3:10 P : P.Type
+decl 4:8 Q : Q.Type
+decl 5:6 takesA : (A) -> ()
+decl 5:15 a : A
+decl 6:6 takesOpt : (Int?) -> ()
+decl 6:17 x : Int?
+decl 7:6 takesP : (any P) -> ()
+decl 7:15 p : any P
+decl 8:6 takesAny : (Any) -> ()
+decl 8:17 x : Any
+decl 9:6 takesF : ((Int) -> Int?) -> ()
+decl 9:15 f : (Int) -> Int?
+decl 10:6 h : ([AnyHashable]) -> ()
+decl 10:10 s : [AnyHashable]
+decl 13:5 n : Int
+decl 18:5 i : Int?
+decl 19:5 j : Int
+decl 20:5 opt : B?
+decl 21:5 a : A?
+conforms Q P -> conversions#2
+decide 11:1 one -> top conversions#4 conversions.takesA(_:) : (A) -> () : (A) -> ()
+  arg 11:8 _ -> 0
+  param 0 _ 1 : A
+decide 11:8 one initializer -> top conversions#0 conversions.A : A : B
+decide 12:1 one -> top conversions#5 conversions.takesOpt(_:) : (Int?) -> () : (Int?) -> ()
+  arg 12:10 _ -> 0
+  param 0 _ 1 : Int?
+decide 14:1 one -> top conversions#5 conversions.takesOpt(_:) : (Int?) -> () : (Int?) -> ()
+  arg 14:10 _ -> 0
+  param 0 _ 1 : Int?
+decide 15:1 one -> top conversions#6 conversions.takesP(_:) : (any P) -> () : (any P) -> ()
+  arg 15:8 _ -> 0
+  param 0 _ 1 : any P
+decide 15:8 one initializer -> top conversions#3 conversions.Q : Q : Q
+decide 16:1 one -> top conversions#7 conversions.takesAny(_:) : (Any) -> () : (Any) -> ()
+  arg 16:10 _ -> 0
+  param 0 _ 1 : Any
+decide 17:1 one -> top conversions#8 conversions.takesF(_:) : ((Int) -> Int?) -> () : ((Int) -> Int?) -> ()
+  arg 17:8 _ -> 0 trailing
+  param 0 _ function 1 : (Int) -> Int?
+decide 17:13 one several -> member Swift#2016 Swift.Int.+(lhs:rhs:) : (Int, Int) -> Int : (Int, Int) -> Int
+  sub Self = Int (owner)
+  arg 17:10 _ -> 0
+  arg 17:15 _ -> 1
+  param 0 lhs 1 : Int
+  param 1 rhs 1 : Int
+decide 20:15 one initializer -> top conversions#0 conversions.A : A : B
+decide 22:1 one -> top conversions#9 conversions.h(_:) : ([AnyHashable]) -> () : ([AnyHashable]) -> ()
+  arg 22:3 _ -> 0
+  param 0 _ 1 : [AnyHashable]
+literal 12:10 5
+literal 13:9 3
+literal 17:15 1
+literal 18:15 4
+literal 22:4 1
+literal 22:7 "x"
+literal 22:3 [not known]
+conv 11:8 B -> A 02-types.scope:338 reaches [class]
+conv 12:10 Int -> Int? 02-types.scope:315 unwrap
+  part wrapped Int -> Int 02-types.scope:299 yes [struct]
+conv 14:10 Int -> Int? 02-types.scope:315 unwrap
+  part wrapped Int -> Int 02-types.scope:299 yes [struct]
+conv 15:8 Q -> any P 02-types.scope:338 reaches [protocol]
+conv 16:10 Int -> Any 02-types.scope:310 yes
+conv 17:8 (Int) -> Int -> (Int) -> Int? 02-types.scope:298 parts
+  part 1 Int -> Int? 02-types.scope:315 unwrap
+    part wrapped Int -> Int 02-types.scope:299 yes [struct]
+conv 18:15 Int -> Int? 02-types.scope:315 unwrap
+  part wrapped Int -> Int 02-types.scope:299 yes [struct]
+conv 19:14 Int? -> Int iuo [struct]
+conv 20:15 B -> B? 02-types.scope:315 unwrap
+  part wrapped B -> B 02-types.scope:299 yes [class]
+conv 21:13 B? -> A? 02-types.scope:315 unwrap
+  part wrapped B -> A 02-types.scope:338 reaches [class]
+conv 22:4 Int -> AnyHashable 02-types.scope:308 erases [struct]
+conv 22:7 String -> AnyHashable 02-types.scope:308 erases [struct]

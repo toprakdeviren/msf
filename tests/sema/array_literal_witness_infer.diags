@@ -1,0 +1,2 @@
+== tests/sema/array_literal_witness_infer.swift
+tests/sema/array_literal_witness_infer.swift:9:19: error: cannot convert value of type 'Int' to expected element type 'String'

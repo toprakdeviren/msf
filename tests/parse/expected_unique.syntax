@@ -1,0 +1,3 @@
+-- These tests have different predicates and the same user-facing spelling.
+start file
+rule file -> node File = ('(' | punct.lparen | '^') eof

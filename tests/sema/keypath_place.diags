@@ -1,0 +1,5 @@
+== tests/sema/keypath_place.swift
+tests/sema/keypath_place.swift:11:20: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/keypath_place.swift:13:19: error: cannot convert value of type '[Int]' to specified type 'Int'
+tests/sema/keypath_place.swift:14:19: error: cannot convert value of type '[String]' to specified type 'Int'
+tests/sema/keypath_place.swift:17:19: error: cannot convert value of type '[Int]' to specified type 'Int'

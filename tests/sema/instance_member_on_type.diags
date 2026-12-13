@@ -1,0 +1,11 @@
+== tests/sema/instance_member_on_type.swift
+tests/sema/instance_member_on_type.swift:5:25: error: instance member 'm' cannot be used on type 'W'; did you mean to use a value of this type instead?
+tests/sema/instance_member_on_type.swift:6:41: error: instance member 'm' cannot be used on type 'W'; did you mean to use a value of this type instead?
+tests/sema/instance_member_on_type.swift:6:43: error: cannot convert value of type '(Int) -> Int' to specified type '(W) -> (String) -> Int'
+tests/sema/instance_member_on_type.swift:7:43: error: instance member 'm' cannot be used on type 'W'; did you mean to use a value of this type instead?
+tests/sema/instance_member_on_type.swift:7:45: error: cannot convert value of type '(Int) -> Int' to specified type '(W) -> (Int) -> String'
+tests/sema/instance_member_on_type.swift:8:27: error: instance member 'z' cannot be used on type 'W'; did you mean to use a value of this type instead?
+tests/sema/instance_member_on_type.swift:8:29: error: cannot convert value of type '() -> Int' to specified type '(Int) -> Int'
+tests/sema/instance_member_on_type.swift:9:31: error: instance member 'm' cannot be used on type 'W'; did you mean to use a value of this type instead?
+tests/sema/instance_member_on_type.swift:9:33: error: cannot convert value of type '(Int) -> Int' to specified type '(W) -> Int'
+tests/sema/instance_member_on_type.swift:10:46: error: cannot convert value of type '(W) -> (Int) -> Int' to specified type '(Int) -> (Int) -> Int'

@@ -1,0 +1,81 @@
+-- ── What a conformance requires (swiftc: TypeCheckProtocol.cpp, DerivedConformance*.cpp) ──
+-- Every module's protocols (an SDK's @objc ones: their interfaces mark `optional`)
+-- (not_conforming: 02-types.scope, where a type's arguments use it first)
+diag labels_differ "instance method '{name}' has different argument labels from those required by protocol '{other}' ('{third}')"
+diag protocol_should_refine warning "protocol '{name}' should be declared to refine '{other}' due to a same-type constraint on 'Self'"
+diag near_miss_method warning "instance method '{name}' nearly matches defaulted requirement '{other}' of protocol '{third}'"
+fact optional_requirement 'optional' before 'optional'
+fact private_decl 'private' before 'private'
+fact operator_name operator
+-- a subscript's requirement: not checked (its witness's labels and types not known)
+fact subscript_requirement is SubscriptDecl
+-- an initializer's requirement: not checked either (a struct's memberwise one, an enum's raw one,
+-- a superclass's: not all declared)
+fact initializer_requirement is Init
+requirements 'protocol' in "Swift" raw 'enum' optional optional_requirement subscript_requirement
+  initializer_requirement operator operator_name
+  diag not_conforming labels_differ primary PrimaryAssociated
+  refine protocol_should_refine
+  nearmiss near_miss_method but private_decl
+-- an associated type's witness: the type's own parameter of its name, its alias, its nested type,
+-- what its members' signatures say, its raw type, the protocol's default of it (swiftc:
+-- AssociatedTypeInference, in this order)
+witness parameter alias nested inferred raw default
+-- a requirement found on a concrete type is its witness there (swiftc: TypeCheckNameLookup.cpp,
+-- LookupResultBuilder: `Int.max` is SignedInteger's `max`, an enum's `rawValue` the compiler's);
+-- an operator's is not (`d == d` of two Doubles: Equatable's `==`)
+witnessed but operator_name
+
+-- What the compiler makes by itself (swiftc: DerivedConformance*.cpp): a requirement of these
+-- protocols for a type of those kinds needs no witness. An enum with a raw type is
+-- RawRepresentable (`conforms`, 03-declarations.scope) and Equatable and Hashable, but not
+-- Comparable; one whose cases have no arguments is CaseIterable and CodingKey, and is Equatable
+-- and Hashable without saying so (`implied`). Equatable, Hashable, Comparable and Codable are
+-- made only when each stored property's type and each case's argument conforms too (`members`);
+-- a function type conforms to none. `hashValue` follows `hash(into:)` for any type
+synthesizes "Equatable" "Hashable" "Encodable" "Decodable" in 'struct' 'enum' members
+synthesizes "Encodable" "Decodable" in 'class' 'actor' members
+synthesizes "Comparable" in 'enum' unless raw members
+synthesizes "Equatable" "Hashable" in 'enum' unless has EnumElement TupleType implied
+synthesizes "CaseIterable" "CodingKey" in 'enum' unless has EnumElement TupleType
+synthesizes "RawRepresentable" in 'enum' when raw
+synthesizes "Hashable" in 'class' 'actor' 'struct' 'enum' only "hashValue"
+-- an actor's executor (`unownedExecutor`, Actor's one requirement): swiftc's DerivedConformanceActor
+synthesizes "Actor" in 'actor' implied
+-- `@globalActor struct Gate { static let shared = … }`: a GlobalActor (`Gate.preconditionIsolated()`)
+synthesizes "GlobalActor" in 'struct' 'class' 'enum' 'actor' with global_actor implied
+-- a struct or an enum not public, all of whose stored members' types are Sendable, is Sendable
+-- without saying so (SE-0302: `need(A(b: B(v: 1)))` of `need<T: Sendable>`)
+fact exported_type before 'public' 'open'
+fact exported_modifier is Modifier 'public' 'open'
+fact exported_by_modifier is TypeDecl has exported_modifier
+fact implicitly_sendable is TypeDecl but exported_type exported_by_modifier
+synthesizes "Sendable" in 'struct' 'enum' with implicitly_sendable members implied
+-- an actor is Sendable (SE-0306)
+synthesizes "Sendable" in 'actor' implied
+-- A struct another module declares has these only as a declaration or an extension says (the
+-- compiler makes none for it): `CGPoint` is Equatable where `CoreGraphics` is loaded, not else
+-- (`TextOutputStreamable`, `CustomStringConvertible` neither: Int is not TextOutputStreamable, so
+-- `"\(k)"` is DefaultStringInterpolation's `appendInterpolation<T: CustomStringConvertible>`;
+-- Error neither: `L<Int, String>` of `L<O, F: Error>`; Sendable: an interface writes the one a
+-- compiler made, `UnsafeMutableRawPointer` has none)
+explicit "Equatable" "Hashable" "Encodable" "Decodable" "TextOutputStreamable" "CustomStringConvertible"
+  "Error" "Sendable" in 'struct'
+-- A struct or enum is Copyable unless it says `~Copyable`; a parameter whose bound says it
+-- (`T: ~Copyable`) is not, and no stored property or case's argument of the type can be T
+diag copyable_stored "stored property '{name}' of 'Copyable'-conforming generic struct '{other}' has non-Copyable type '{third}'"
+diag copyable_case "associated value '{name}' of 'Copyable'-conforming generic enum '{other}' has non-Copyable type '{third}'"
+suppression Inverse "Copyable" in inheritance 'struct' diag copyable_stored
+suppression Inverse "Copyable" in inheritance 'enum' diag copyable_case
+-- (the types a `members` synthesis reads: `membertypes`, 07-placement.scope, after the facts it uses)
+
+-- A raw type (`enum E: S`) is expressible by a literal and Equatable, and no case has arguments
+diag raw_not_literal "raw type '{name}' is not expressible by a string, integer, or floating-point literal"
+diag raw_not_conforming "'{name}' declares raw type '{other}', but does not conform to RawRepresentable and conformance could not be synthesized"
+diag raw_not_equatable "RawRepresentable conformance cannot be synthesized because raw type '{name}' is not Equatable"
+diag raw_arguments "enum with raw type cannot have cases with arguments"
+rawtype EnumElement params value raw
+  literal "ExpressibleByIntegerLiteral" "ExpressibleByFloatLiteral" "ExpressibleByStringLiteral"
+    "ExpressibleByUnicodeScalarLiteral" "ExpressibleByExtendedGraphemeClusterLiteral"
+  equatable "Equatable"
+  diag raw_not_literal raw_not_conforming raw_not_equatable raw_arguments

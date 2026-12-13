@@ -1,0 +1,8 @@
+let a: Character = "é"
+let b: Character = "👨‍👩‍👧‍👦"
+let c: Character = "e\u{301}"
+let d: Character = "\r\n"
+let e: Character = "\u{41}"
+let f: Character = "ab"
+let g: Character = "a\u{42}"
+let h: String = "ab"

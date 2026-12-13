@@ -1,0 +1,5 @@
+== tests/sema/init_call_availability.swift
+tests/sema/init_call_availability.swift:10:9: error: 'init(path:)' is unavailable
+tests/sema/init_call_availability.swift:11:9: warning: 'init(file:)' is deprecated
+tests/sema/init_call_availability.swift:12:9: warning: 'init(old:)' is deprecated: use init()
+tests/sema/init_call_availability.swift:13:11: warning: 'init(file:)' is deprecated

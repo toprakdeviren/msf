@@ -1,0 +1,92 @@
+(File
+  (Func
+    'f'
+    (Params
+      (Param 'x' 'Int')
+      (Param
+        'xs'
+        (CollectionType 'Int')))
+    (Block
+      (If
+        (Conditions
+          (Infix 'x' '>' '0'))
+        'print'
+        (Block))
+      (Guard
+        (Conditions
+          (Infix 'x' '>' '0'))
+        (Block
+          (Return)))
+      (For
+        'y'
+        'xs'
+        'print'
+        (Block))
+      (If
+        (Conditions
+          (Infix 'x' '>' '0'))
+        (Block)
+        'print')
+      (Var
+        'let'
+        (Binding
+          'y'
+          (Initializer
+            (If
+              (Conditions
+                (Infix 'x' '>' '0'))
+              '1'
+              'else'
+              '2'))))
+      (While
+        (Conditions
+          (Infix 'x' '>' '0'))
+        'print'
+        (Block))
+      (Postfix
+        'g'
+        (Call
+          'x'
+          'y'
+          (Error 'x')))))
+  (Func
+    'h'
+    (Params
+      (Param 'x' 'Int'))
+    (Block
+      (Error
+        (Case
+          (CaseLabel '1')
+          (Postfix
+            'print'
+            (Call 'x'))))))
+  (TypeDecl
+    'struct'
+    'S'
+    (Members
+      (Var
+        'var'
+        (Binding
+          'v'
+          (TypeAnnotation 'Int')
+          (Accessors
+            (Accessor
+              'get'
+              (Block
+                (Switch
+                  '1'
+                  (Case
+                    (CaseLabel '1')
+                    (Return '1')))))))))))
+tests/parse/missing_brace.swift:4:14: error: expected '{' after 'if' condition
+tests/parse/missing_brace.swift:6:17: error: expected 'else' after 'guard' condition
+tests/parse/missing_brace.swift:9:17: error: expected '{' to start the body of for-each loop
+tests/parse/missing_brace.swift:12:12: error: expected '{' or 'if' after 'else'
+tests/parse/missing_brace.swift:13:22: error: expected '{' after 'if' condition
+tests/parse/missing_brace.swift:14:17: error: expected '{' after 'while' condition
+tests/parse/missing_brace.swift:16:11: error: expected ',' separator
+tests/parse/missing_brace.swift:20:5: error: 'case' label can only appear inside a 'switch' statement
+tests/parse/missing_brace.swift:28:1: error: expected '}' at end of 'switch' statement
+tests/parse/missing_brace.swift:28:1: error: expected '}' at end of brace statement
+tests/parse/missing_brace.swift:28:1: error: expected '}' at end of variable get/set clause
+tests/parse/missing_brace.swift:28:1: error: expected '}' in struct

@@ -1,0 +1,26 @@
+-- ═══════════════════════════════════════════════════════════════════════════
+-- 7. Names, operator precedence
+-- ═══════════════════════════════════════════════════════════════════════════
+
+-- a name: an identifier, or one of the words Swift reserves only in places
+-- a lone `$` swiftc reads as a name (the lexer has reported it)
+rule name = identifier | &contextual keyword | '$'
+rule contextual = 'open' | 'lazy' | 'mutating' | 'package' | 'async' | 'override' | 'final'
+                | 'actor' | 'consume' | 'discard' | 'borrowing' | 'consuming'
+rule any_name = identifier | keyword
+
+-- the standard library's groups, loosest first; an operator no group names is in DefaultPrecedence
+precedence
+  group AssignmentPrecedence          right  Assign '*=' '/=' '%=' '+=' '-=' '<<=' '>>=' '&=' '|=' '^='
+                                             '&*=' '&+=' '&-=' '&<<=' '&>>='
+  group TernaryPrecedence             right  Ternary
+  group DefaultPrecedence             none   else
+  group LogicalDisjunctionPrecedence  left   '||'
+  group LogicalConjunctionPrecedence  left   '&&'
+  group ComparisonPrecedence          none   '<' '<=' '>' '>=' '==' '!=' '===' '!==' '~='
+  group NilCoalescingPrecedence       right  '??'
+  group CastingPrecedence             left   Cast closed
+  group RangeFormationPrecedence      none   '..<' '...'
+  group AdditionPrecedence            left   '+' '-' '&+' '&-' '|' '^'
+  group MultiplicationPrecedence      left   '*' '/' '%' '&*' '&'
+  group BitwiseShiftPrecedence        none   '<<' '>>' '&<<' '&>>'

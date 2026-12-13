@@ -1,0 +1,8 @@
+== tests/sema/self_class_value.swift
+tests/sema/self_class_value.swift:9:26: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/self_class_value.swift:10:33: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/self_class_value.swift:11:28: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/self_class_value.swift:12:26: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/self_class_value.swift:14:23: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/self_class_value.swift:22:71: error: cannot convert value of type 'String' to specified type 'Int'
+tests/sema/self_class_value.swift:23:67: error: cannot convert value of type 'String' to specified type 'Int'

@@ -1,0 +1,9 @@
+== tests/sema/tuple_shape.swift
+tests/sema/tuple_shape.swift:6:34: error: invalid conversion from throwing function of type '(Int) throws -> Int' to non-throwing function type '(Int) -> Int'
+tests/sema/tuple_shape.swift:7:38: error: invalid conversion from throwing function of type '(Int) throws -> Int' to non-throwing function type '(Int) -> Int'
+tests/sema/tuple_shape.swift:9:7: error: invalid conversion from throwing function of type '(Int) throws -> Int' to non-throwing function type '(Int) -> Int'
+tests/sema/tuple_shape.swift:10:30: error: invalid conversion from throwing function of type '(() throws -> Int) throws -> Int' to non-throwing function type '(() -> Int) -> Int'
+tests/sema/tuple_shape.swift:12:31: error: cannot convert value of type '(lo: Int, hi: Int)' to specified type '(a: Int, b: Int)'
+tests/sema/tuple_shape.swift:13:32: error: cannot convert value of type '(Int) -> Void' to specified type '(inout Int) -> Void'
+tests/sema/tuple_shape.swift:15:15: error: cannot convert value of type '(Int...) -> Int' to specified type 'Int'
+tests/sema/tuple_shape.swift:17:34: error: cannot convert value of type '(inout Int, String) -> Void' to specified type '(Int, String) -> Void'

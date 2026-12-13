@@ -1,0 +1,29 @@
+== stdout
+tests/frontend/Shapes/Shapes.swift:8:5: Size 'self'
+tests/frontend/Shapes/Shapes.swift:8:5: Int 'self.width'
+tests/frontend/Shapes/Shapes.swift:8:18: Int 'width'
+tests/frontend/Shapes/Shapes.swift:8:5: () 'self.width = width'
+tests/frontend/Shapes/Shapes.swift:9:5: Size 'self'
+tests/frontend/Shapes/Shapes.swift:9:5: Int 'self.height'
+tests/frontend/Shapes/Shapes.swift:9:19: Int 'height'
+tests/frontend/Shapes/Shapes.swift:9:5: () 'self.height = height'
+tests/frontend/Shapes/Shapes.swift:14:3: Size.Type 'Size'
+tests/frontend/Shapes/Shapes.swift:14:15: Size 'a'
+tests/frontend/Shapes/Shapes.swift:14:15: Int 'a.width'
+tests/frontend/Shapes/Shapes.swift:14:25: Size 'b'
+tests/frontend/Shapes/Shapes.swift:14:25: Int 'b.width'
+tests/frontend/Shapes/Shapes.swift:14:15: Int 'a.width + b.width'
+tests/frontend/Shapes/Shapes.swift:14:42: Size 'a'
+tests/frontend/Shapes/Shapes.swift:14:42: Int 'a.height'
+tests/frontend/Shapes/Shapes.swift:14:53: Size 'b'
+tests/frontend/Shapes/Shapes.swift:14:53: Int 'b.height'
+tests/frontend/Shapes/Shapes.swift:14:42: Int 'a.height + b.height'
+tests/frontend/Shapes/Shapes.swift:14:7: Size '(width: a.width + b.width, height: a.hei'…
+tests/frontend/Shapes/Shapes.swift:14:3: Size 'Size(width: a.width + b.width, height: a'…
+tests/frontend/Shapes/Shapes.swift:17:41: Size 'size'
+tests/frontend/Shapes/Shapes.swift:17:41: Int 'size.width'
+tests/frontend/Shapes/Shapes.swift:17:54: Size 'size'
+tests/frontend/Shapes/Shapes.swift:17:54: Int 'size.height'
+tests/frontend/Shapes/Shapes.swift:17:41: Int 'size.width * size.height'
+== stderr
+== exit 0

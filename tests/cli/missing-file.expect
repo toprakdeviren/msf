@@ -1,0 +1,4 @@
+== stdout
+== stderr
+msf: cannot read (tests/cli/no-such-file.swift)
+== exit 2

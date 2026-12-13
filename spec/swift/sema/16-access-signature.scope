@@ -1,0 +1,150 @@
+-- ── Access in a signature (swiftc: TypeCheckAccess.cpp, checkTypeAccess) ──
+-- What a declaration's signature names is seen at least as far as the declaration is: a type
+-- seen in less of the program is reported. Written (`public func`, a protocol's requirement):
+-- "cannot be declared public"; else "must be declared" the level it needs (at a file's top a
+-- `private` type is `fileprivate`: "private or fileprivate")
+fact internal_decl 'internal' before 'internal'
+-- what another module does not see: a private, fileprivate, internal one (its level: a member of
+-- a `public extension` is public, `private(set)` its getter's); a file that imports `@testable`
+-- sees it
+fact testable_import is Attribute 'testable'
+moduleonly private_decl fileprivate_decl internal_decl unless testable_import
+fact package_decl 'package' before 'package'
+levels private_decl "private" "a private"
+  fileprivate_decl "fileprivate" "a fileprivate"
+  default internal_decl "internal" "an internal"
+  package_decl "package" "a package"
+  public_written "public" "a public"
+  open_written "open" "an open" like public_written
+  but setter_only
+  outermost private_decl fileprivate_decl "private or fileprivate"
+  around EnumElement 'protocol'
+context in_protocol in TypeDecl when 'protocol'
+-- an extension that inherits (above) says no access level
+check nodes an_extension conforms_more
+  public_written -> extension_public at word 'public'
+  private_decl -> extension_private at word 'private'
+  fileprivate_decl -> extension_fileprivate at word 'fileprivate'
+  internal_decl -> extension_internal at word 'internal'
+  package_decl -> extension_package at word 'package'
+diag function_cannot_param "function cannot be declared {other} because its parameter uses {third} type"
+diag function_cannot_result "function cannot be declared {other} because its result uses {third} type"
+diag function_cannot_thrown "function cannot be declared {other} because its thrown error uses {third} type"
+diag function_must_param "function must be declared {other} because its parameter uses {third} type"
+diag function_must_result "function must be declared {other} because its result uses {third} type"
+diag function_must_thrown "function must be declared {other} because its thrown error uses {third} type"
+diag method_cannot_param "method cannot be declared {other} because its parameter uses {third} type"
+diag method_cannot_result "method cannot be declared {other} because its result uses {third} type"
+diag method_cannot_thrown "method cannot be declared {other} because its thrown error uses {third} type"
+diag method_must_param "method must be declared {other} because its parameter uses {third} type"
+diag method_must_result "method must be declared {other} because its result uses {third} type"
+diag method_must_thrown "method must be declared {other} because its thrown error uses {third} type"
+diag init_cannot_param "initializer cannot be declared {other} because its parameter uses {third} type"
+diag init_cannot_thrown "initializer cannot be declared {other} because its thrown error uses {third} type"
+diag init_must_param "initializer must be declared {other} because its parameter uses {third} type"
+diag init_must_thrown "initializer must be declared {other} because its thrown error uses {third} type"
+diag subscript_cannot_index "subscript cannot be declared {other} because its index uses {third} type"
+diag subscript_cannot_element "subscript cannot be declared {other} because its element type uses {third} type"
+diag subscript_must_index "subscript must be declared {other} because its index uses {third} type"
+diag subscript_must_element "subscript must be declared {other} because its element type uses {third} type"
+diag property_cannot "property cannot be declared {other} because its type uses {third} type"
+diag property_must "property must be declared {other} because its type uses {third} type"
+diag property_cannot_inferred "property cannot be declared {other} because its type '{name}' uses {third} type"
+diag property_must_inferred "property must be declared {other} because its type '{name}' uses {third} type"
+diag variable_cannot "variable cannot be declared {other} because its type uses {third} type"
+diag variable_must "variable must be declared {other} because its type uses {third} type"
+diag variable_cannot_inferred "variable cannot be declared {other} because its type '{name}' uses {third} type"
+diag variable_must_inferred "variable must be declared {other} because its type '{name}' uses {third} type"
+diag constant_cannot "constant cannot be declared {other} because its type uses {third} type"
+diag constant_must "constant must be declared {other} because its type uses {third} type"
+diag constant_cannot_inferred "constant cannot be declared {other} because its type '{name}' uses {third} type"
+diag constant_must_inferred "constant must be declared {other} because its type '{name}' uses {third} type"
+diag typealias_cannot "type alias cannot be declared {other} because its underlying type uses {third} type"
+diag typealias_must "type alias must be declared {other} because its underlying type uses {third} type"
+diag enum_case_uses "enum case in {other} enum uses {third} type"
+diag extension_level "extension of {name} {other} cannot be declared {third}"
+fact a_case is EnumElement
+check levels Default params each thrown result type
+  an_extension written -> extension_level other kind name used third level
+  in_code -> none
+  in_extension -> none
+  a_func in_members written field params -> method_cannot_param at end name other level
+  a_func in_members written field result -> method_cannot_result at end name other level
+  a_func in_members written field thrown -> method_cannot_thrown at end name other level
+  a_func in_protocol field params -> method_cannot_param at end name other level
+  a_func in_protocol field result -> method_cannot_result at end name other level
+  a_func in_protocol field thrown -> method_cannot_thrown at end name other level
+  a_func in_members field params -> method_must_param at end name other needed
+  a_func in_members field result -> method_must_result at end name other needed
+  a_func in_members field thrown -> method_must_thrown at end name other needed
+  a_func written field params -> function_cannot_param at end name other level
+  a_func written field result -> function_cannot_result at end name other level
+  a_func written field thrown -> function_cannot_thrown at end name other level
+  a_func field params -> function_must_param at end name other needed
+  a_func field result -> function_must_result at end name other needed
+  a_func field thrown -> function_must_thrown at end name other needed
+  init written field params -> init_cannot_param at end name other level
+  init written field thrown -> init_cannot_thrown at end name other level
+  init in_protocol field params -> init_cannot_param at end name other level
+  init in_protocol field thrown -> init_cannot_thrown at end name other level
+  init field params -> init_must_param at end name other needed
+  init field thrown -> init_must_thrown at end name other needed
+  a_subscript written field params -> subscript_cannot_index at word 'subscript' other level
+  a_subscript written field result -> subscript_cannot_element at word 'subscript' other level
+  a_subscript in_protocol field params -> subscript_cannot_index at word 'subscript' other level
+  a_subscript in_protocol field result -> subscript_cannot_element at word 'subscript' other level
+  a_subscript field params -> subscript_must_index at word 'subscript' other needed
+  a_subscript field result -> subscript_must_element at word 'subscript' other needed
+  a_binding in_members written inferred -> property_cannot_inferred at end pattern other level
+  a_binding in_members inferred -> property_must_inferred at end pattern other needed
+  a_binding in_members written -> property_cannot at end pattern other level
+  a_binding in_members in_protocol -> property_cannot at end pattern other level
+  a_binding in_members -> property_must at end pattern other needed
+  a_binding let_before written inferred -> constant_cannot_inferred at end pattern other level
+  a_binding let_before inferred -> constant_must_inferred at end pattern other needed
+  a_binding let_before written -> constant_cannot at end pattern other level
+  a_binding let_before -> constant_must at end pattern other needed
+  a_binding written inferred -> variable_cannot_inferred at end pattern other level
+  a_binding inferred -> variable_must_inferred at end pattern other needed
+  a_binding written -> variable_cannot at end pattern other level
+  a_binding -> variable_must at end pattern other needed
+  a_typealias written -> typealias_cannot at end name other level
+  a_typealias -> typealias_must at end name other needed
+  a_case field params -> enum_case_uses at end name other uses
+-- `static let none = Options(rawValue: 0)` in an OptionSet: no option at all
+diag empty_option_set warning "static property '{name}' produces an empty option set"
+fact option_set_type in inheritance 'OptionSet'
+fact zero_raw in value tail '(' 'rawValue' ':' '0' ')'
+context in_option_set in TypeDecl, Extension when option_set_type
+reset TypeDecl, Extension, Func, Init, Closure, Accessor, Accessors for in_option_set
+check decls zero_raw
+  in_option_set a_binding static -> empty_option_set
+-- `struct S: Sendable` and `extension S: @unchecked Sendable`: said twice (an error but for
+-- Sendable). Only in one file
+diag redundant_sendable warning "redundant conformance of '{name}' to protocol '{other}'"
+again "Sendable" diag redundant_sendable
+-- `_ = f()` where f gives nothing (no result, `-> Void`)
+diag discard_void warning "using '_' to ignore the result of a Void-returning function is redundant"
+fact discard_infix is Infix '_'
+fact void_result in result tail 'Void'
+context discarding in Infix when discard_infix
+reset Call, Closure, Tuple, Collection, Subscript, Try for discarding
+check calls a_func
+  discarding final but result_written -> discard_void at discarding
+  discarding final void_result -> discard_void at discarding
+  discarding final unit -> discard_void at discarding
+-- `f()` in statement position whose non-Void result is not `@discardableResult`
+diag unused_result warning body in_code "result of call to '{name}' is unused"
+fact discardable_attr is Attribute 'discardableResult'
+fact discardable_result has discardable_attr
+check calls a_func but discardable_result
+  in_code final nonunit unconsumed -> unused_result labels
+-- `nonisolated(unsafe) let lock = NSLock()`: a constant of a Sendable type needs nothing
+diag nonisolated_needless warning "'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type '{other}', consider removing it"
+-- `extension Optional: Sendable where Wrapped: Sendable`, a tuple's, `Array`'s: of what they hold
+fact sendable_type conforms "Sendable" unless unavailable_decl structural
+fact unsafe_word before 'unsafe'
+fact nonisolated_word before 'nonisolated'
+check decls a_binding let_before nonisolated_word unsafe_word sendable_type
+  -> nonisolated_needless at word 'nonisolated' other type
+

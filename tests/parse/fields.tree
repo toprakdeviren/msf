@@ -1,0 +1,123 @@
+(File
+  (Func
+    name:'map'
+    generics:(GenericParams
+      (GenericParam name:'T' constraint:'Equatable'))
+    params:(Params
+      (Param
+        label:'_'
+        name:'items'
+        type:(CollectionType 'T'))
+      (Param
+        label:'by'
+        name:'key'
+        type:'String'
+        default:(Default
+          (String))))
+    'async'
+    'throws'
+    result:(Result
+      (CollectionType 'T'))
+    where:(Where
+      (Requirement 'T' 'Hashable'))
+    body:(Block
+      (Return value:'items')))
+  (TypeDecl
+    'struct'
+    name:'Point'
+    inheritance:(Inheritance 'Hashable')
+    members:(Members
+      (Var
+        'var'
+        (Binding
+          pattern:'x'
+          type:(TypeAnnotation 'Int')
+          value:(Initializer '0')))
+      (Var
+        'let'
+        (Binding
+          pattern:'y'
+          type:(TypeAnnotation 'Int')))))
+  (Extension
+    type:'Point'
+    inheritance:(Inheritance 'Sendable')
+    where:(Where
+      (Requirement 'Self' 'Copyable'))
+    members:(Members))
+  (TypeDecl
+    'enum'
+    name:'Mode'
+    inheritance:(Inheritance 'Int')
+    members:(Members
+      (EnumCase
+        (EnumElement name:'on' raw:'1')
+        (EnumElement name:'off'))))
+  (Typealias
+    name:'Pair'
+    generics:(GenericParams
+      (GenericParam name:'A'))
+    type:(TupleType 'A' 'A'))
+  (For
+    pattern:'item'
+    sequence:'list'
+    where:(Postfix
+      'item'
+      (Member name:'ok'))
+    body:(Block
+      (Postfix
+        'process'
+        (Call 'item'))))
+  (While
+    conditions:(Conditions 'running')
+    body:(Block
+      (Postfix
+        'tick'
+        (Call))))
+  (If
+    conditions:(Conditions
+      (OptionalBinding
+        'let'
+        pattern:'value'
+        value:(Postfix
+          'cache'
+          (Subscript 'key'))))
+    then:(Block
+      (Postfix
+        'use'
+        (Call 'value')))
+    else:(If
+      conditions:(Conditions 'fallback')
+      then:(Block
+        (Postfix
+          'other'
+          (Call)))
+      else:(Block
+        (Postfix
+          'none'
+          (Call)))))
+  (Guard
+    conditions:(Conditions 'ready')
+    else:(Block
+      (Return)))
+  (Switch
+    subject:'mode'
+    case:(Case
+      (CaseLabel
+        (ImplicitMember 'on'))
+      body:(Break))
+    case:(Case
+      'default'
+      body:(Break)))
+  (Var
+    'let'
+    (Binding
+      pattern:'total'
+      value:(Initializer
+        (Postfix
+          'values'
+          (Member name:'reduce')
+          (Call '0')
+          (Trailing
+            (Closure
+              (ClosureHead params:'sum' params:'next')
+              (Infix 'sum' '+' 'next'))))))))

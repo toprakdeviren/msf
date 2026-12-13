@@ -1,0 +1,3 @@
+tests/sema/testable_import/a.swift	TestableA
+tests/sema/testable_import/b.swift	TestableB
+tests/sema/testable_import/c.swift	TestableC

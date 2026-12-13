@@ -1,0 +1,149 @@
+== tests/contract/output_record_gaps.swift
+ref 1:8 Foundation -> module Foundation
+ref 4:10 T -> member output_record_gaps#2 output_record_gaps.GenericSuper.T : T
+ref 5:13 T -> member output_record_gaps#2 output_record_gaps.GenericSuper.T : T
+ref 5:18 self -> file 5:3 self : GenericSuper
+ref 5:23 v -> member output_record_gaps#0 output_record_gaps.GenericSuper.v : T
+ref 5:27 v -> file 5:10 v : T
+ref 8:20 GenericSuper -> top output_record_gaps#0 output_record_gaps.GenericSuper : GenericSuper
+ref 8:33 String -> top Swift#258 Swift.String : String
+ref 9:30 String -> top Swift#258 Swift.String : String
+ref 10:5 v -> member output_record_gaps#0 output_record_gaps.GenericSuper.v : T
+ref 14:24 ManagedBuffer -> top Swift#193 Swift.ManagedBuffer : ManagedBuffer
+ref 14:38 Int -> top Swift#164 Swift.Int : Int
+ref 14:43 Int -> top Swift#164 Swift.Int : Int
+ref 15:27 Int -> top Swift#164 Swift.Int : Int
+ref 16:5 header -> member Swift#3006 Swift.ManagedBuffer.header : Header
+ref 22:27 Int -> top Swift#164 Swift.Int : Int
+ref 23:5 self -> file 22:15 self : ImplicitInitClass
+ref 23:10 init -> top output_record_gaps#3 output_record_gaps.ImplicitInitClass : ImplicitInitClass
+ref 24:5 count -> member output_record_gaps#5 output_record_gaps.ImplicitInitClass.count : Int
+ref 24:13 extra -> file 22:20 extra : Int
+ref 29:27 Sequence -> top Swift#240 Swift.Sequence : Sequence
+ref 29:58 T -> file 29:24 T : Sequence
+ref 32:32 BatchContainer -> top output_record_gaps#4 output_record_gaps.BatchContainer : BatchContainer
+ref 33:27 Sequence -> top Swift#240 Swift.Sequence : Sequence
+ref 33:58 T -> file 33:24 T : Sequence
+ref 34:27 Sequence -> top Swift#240 Swift.Sequence : Sequence
+ref 34:58 T -> file 34:24 T : Sequence
+ref 34:67 T -> file 34:24 T : Sequence
+ref 34:80 Bool -> top Swift#63 Swift.Bool : Bool
+ref 35:27 Sequence -> top Swift#240 Swift.Sequence : Sequence
+ref 35:58 T -> file 35:24 T : Sequence
+ref 35:67 T -> file 35:24 T : Sequence
+ref 35:80 Int -> top Swift#164 Swift.Int : Int
+ref 41:19 Index -> member output_record_gaps#11 output_record_gaps.IndexedView.Index : Index
+ref 42:23 Index -> member output_record_gaps#11 output_record_gaps.IndexedView.Index : Index
+ref 42:33 Element -> member output_record_gaps#12 output_record_gaps.IndexedView.Element : Element
+ref 46:17 Equatable -> top Swift#132 Swift.Equatable : Equatable
+ref 47:20 IndexedView -> top output_record_gaps#6 output_record_gaps.IndexedView : IndexedView
+ref 48:21 OuterText -> top output_record_gaps#7 output_record_gaps.OuterText : OuterText
+ref 48:39 OuterText -> top output_record_gaps#7 output_record_gaps.OuterText : OuterText
+ref 49:25 OuterText -> top output_record_gaps#7 output_record_gaps.OuterText : OuterText
+ref 49:45 Character -> top Swift#88 Swift.Character : Character
+ref 50:23 Range -> top Swift#217 Swift.Range : Range
+ref 50:29 OuterText -> top output_record_gaps#7 output_record_gaps.OuterText : OuterText
+ref 50:50 Int -> top Swift#164 Swift.Int : Int
+type GenericSuper -> top output_record_gaps#0 output_record_gaps.GenericSuper : GenericSuper
+type ConcreteSub -> top output_record_gaps#1 output_record_gaps.ConcreteSub : ConcreteSub
+type String -> top Swift#258 Swift.String : String
+type IntBuffer -> top output_record_gaps#2 output_record_gaps.IntBuffer : IntBuffer
+type ManagedBuffer -> top Swift#193 Swift.ManagedBuffer : ManagedBuffer
+type Int -> top Swift#164 Swift.Int : Int
+type ImplicitInitClass -> top output_record_gaps#3 output_record_gaps.ImplicitInitClass : ImplicitInitClass
+type BatchContainer -> top output_record_gaps#4 output_record_gaps.BatchContainer : BatchContainer
+type Sequence -> top Swift#240 Swift.Sequence : Sequence
+type ConcreteBatchContainer -> top output_record_gaps#5 output_record_gaps.ConcreteBatchContainer : ConcreteBatchContainer
+type Bool -> top Swift#63 Swift.Bool : Bool
+type IndexedView -> top output_record_gaps#6 output_record_gaps.IndexedView : IndexedView
+type OuterText -> top output_record_gaps#7 output_record_gaps.OuterText : OuterText
+type OuterText.Index -> member output_record_gaps#15 output_record_gaps.OuterText.Index : OuterText.Index
+type OuterText.CharView -> member output_record_gaps#16 output_record_gaps.OuterText.CharView : OuterText.CharView
+type Character -> top Swift#88 Swift.Character : Character
+type Range -> top Swift#217 Swift.Range : Range
+expr 5:18-5:18 GenericSuper<T> { GenericSuper=output_record_gaps#0 T=member output_record_gaps#2 }
+expr 5:18-5:23 T { T=member output_record_gaps#2 }
+expr 5:27-5:27 T { T=member output_record_gaps#2 }
+expr 5:18-5:27 () { }
+expr 10:5-10:5 String { String=Swift#258 }
+expr 16:5-16:5 Int { Int=Swift#164 }
+expr 21:15-21:15 Int { Int=Swift#164 }
+expr 21:13-21:15 Int { Int=Swift#164 }
+expr 23:5-23:5 Self { Self=none }
+expr 23:5-23:15 ImplicitInitClass { ImplicitInitClass=output_record_gaps#3 }
+expr 24:5-24:5 Int { Int=Swift#164 }
+expr 24:13-24:13 Int { Int=Swift#164 }
+expr 24:5-24:13 () { }
+expr 48:39-48:39 OuterText.Type { OuterText=output_record_gaps#7 }
+expr 48:39-48:55 OuterText.Index { OuterText.Index=member output_record_gaps#15 }
+expr 49:57-49:59 Character { Character=Swift#88 }
+expr 50:56-50:56 Int { Int=Swift#164 }
+decl 3:7 GenericSuper : GenericSuper.Type
+decl 3:20 T : T.Type
+decl 4:7 v : T
+decl 5:3 init : (T) -> Self
+decl 5:10 v : T
+decl 8:7 ConcreteSub : ConcreteSub.Type
+decl 9:8 readImplicitSelf : () -> String
+decl 14:13 IntBuffer : IntBuffer.Type
+decl 15:8 currentHeader : () -> Int
+decl 20:7 ImplicitInitClass : ImplicitInitClass.Type
+decl 21:7 count : Int
+decl 22:15 init : (Int) -> Self
+decl 22:20 extra : Int
+decl 28:10 BatchContainer : BatchContainer.Type
+decl 29:17 encode : (T) -> ()
+decl 29:24 T : any Sequence
+decl 29:48 sequence : T
+decl 32:8 ConcreteBatchContainer : ConcreteBatchContainer.Type
+decl 33:17 encode : (T) -> ()
+decl 33:24 T : any Sequence
+decl 33:48 sequence : T
+decl 34:17 encode : (T) -> ()
+decl 34:24 T : any Sequence
+decl 34:48 sequence : T
+decl 35:17 encode : (T) -> ()
+decl 35:24 T : any Sequence
+decl 35:48 sequence : T
+decl 38:10 IndexedView : IndexedView.Type
+decl 39:18 Index : Index.Type
+decl 40:18 Element : Element.Type
+decl 41:7 startIndex : Self.Index
+decl 42:3 subscript : (Index) -> Self.Element
+decl 42:13 position : Self.Index
+decl 45:8 OuterText : OuterText.Type
+decl 46:10 Index : OuterText.Index.Type
+decl 47:10 CharView : OuterText.CharView.Type
+decl 48:9 startIndex : OuterText.Index
+decl 49:5 subscript : (OuterText.Index) -> Character
+decl 49:15 position : OuterText.Index
+decl 50:5 subscript : (Range<OuterText.Index>) -> Int
+decl 50:15 bounds : Range<OuterText.Index>
+conforms ConcreteBatchContainer BatchContainer -> output_record_gaps#4
+  witness output_record_gaps.BatchContainer.encode(contentsOf:) -> member output_record_gaps#8 output_record_gaps.ConcreteBatchContainer.encode(contentsOf:) : (T) -> () found
+conforms OuterText.Index Equatable -> Swift#132
+  witness Swift.Equatable.==(lhs:rhs:) -> - synthesized
+conforms OuterText.CharView IndexedView -> output_record_gaps#6
+  witness output_record_gaps.IndexedView.startIndex -> member output_record_gaps#17 output_record_gaps.OuterText.CharView.startIndex : OuterText.Index found
+  witness output_record_gaps.IndexedView.subscript(_:) -> member output_record_gaps#18 output_record_gaps.OuterText.CharView.subscript(_:) : (OuterText.Index) -> Character found
+  assoc Index = OuterText.Index
+  assoc Element = Character
+decide 5:23 one -> member output_record_gaps#0 output_record_gaps.GenericSuper.v : T : T
+  sub T = T (owner)
+  sub Self = GenericSuper<T> (owner)
+decide 16:5 one -> member Swift#3006 Swift.ManagedBuffer.header : Header : Int
+  sub Self = IntBuffer (owner)
+  sub Header = Int (owner)
+decide 23:10 one initializer -> top output_record_gaps#3 output_record_gaps.ImplicitInitClass : ImplicitInitClass : () -> ImplicitInitClass
+  sub Self = ImplicitInitClass (owner)
+decide 48:49 one initializer -> member output_record_gaps#15 output_record_gaps.OuterText.Index : OuterText.Index : OuterText.Index
+write 5:23 assign : root file 5:3 . member member output_record_gaps#0
+write 24:5 assign : self file 22:15 . member member output_record_gaps#5
+literal 5:18 [not known]
+literal 21:15 0
+literal 24:5 [not known]
+literal 49:57 "a"
+literal 50:56 0
+conv 10:5 ConcreteSub -> GenericSuper<String> 02-types.scope:338 reaches [class] base of 10:5
+conv 16:5 IntBuffer -> ManagedBuffer<Int, Int> 02-types.scope:338 reaches [class] base of 16:5
+conv 24:5 Self -> ImplicitInitClass 02-types.scope:326 reaches [class] [have parameter] base of 24:5

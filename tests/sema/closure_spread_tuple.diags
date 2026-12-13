@@ -1,0 +1,4 @@
+== tests/sema/closure_spread_tuple.swift
+tests/sema/closure_spread_tuple.swift:4:31: error: value of type 'P' has no member 'missing'
+tests/sema/closure_spread_tuple.swift:7:35: error: value of type 'Int' has no member 'missing'
+tests/sema/closure_spread_tuple.swift:8:31: error: value of type 'Int' has no member 'missing'

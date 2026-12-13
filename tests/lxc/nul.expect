@@ -1,0 +1,8 @@
+lx: nul.lx:10: a NUL byte: a spec is text (write the byte as 0x00)
+exit 2
+lx: dir/1.lx:4: a NUL byte: a spec is text (write the byte as 0x00)
+exit 2
+lx: nul.syntax:4: a NUL byte: a spec is text (write the byte as 0x00)
+exit 2
+lx: nul.scope:2: a NUL byte: a spec is text (write the byte as 0x00)
+exit 2

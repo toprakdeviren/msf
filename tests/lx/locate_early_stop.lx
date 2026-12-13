@@ -1,0 +1,20 @@
+-- A run that stops early (here a rule made no progress) still counts the line breaks past
+-- where it stopped, so a diagnostic that points there has its line and column: pos 5 is 3:2
+-- (without that count it would be 2:4).
+
+lines nl
+pattern nl = U+000A
+
+token a
+token b
+token newline
+token eof
+
+trivia newline
+diag ahead error "ahead"
+
+mode code
+  'a'       -> emit a, diag ahead at end + 4
+  'b'       -> emit b, rescan
+  nl        -> emit newline
+  eof       -> emit eof

@@ -1,0 +1,6 @@
+== tests/sema/overlay_members.swift
+tests/sema/overlay_members.swift:6:15: error: type 'CGPoint' has no member 'zero'
+tests/sema/overlay_members.swift:7:13: error: value of type 'CGPoint' has no member 'applying'
+tests/sema/overlay_members.swift:8:13: error: value of type 'CGPoint' has no member 'debugDescription'
+tests/sema/overlay_members.swift:9:3: error: global function 'equatable' requires that 'CGPoint' conform to 'Equatable'
+tests/sema/overlay_members.swift:10:3: error: global function 'equatable' requires that 'timespec' conform to 'Equatable'

@@ -1,0 +1,17 @@
+-- ═══════════════════════════════════════════════════════════════════════════
+-- 9. Margins: checked once, when a literal closes. Not matching: validating.
+-- ═══════════════════════════════════════════════════════════════════════════
+
+-- A """ literal's closing line, up to the delimiter, is its margin: only spaces and tabs,
+-- and every line of the literal between (its body and the code of its interpolations,
+-- whatever that code holds) begins with it, byte for byte. An empty line is exempt.
+-- Consecutive lines that differ at the same column are reported as one diagnostic.
+margin multiline_layout = inline_space*
+  after          U+000A                       -- a checked line begins after a LF: swiftc's
+                                              -- check reads LFs, a lone CR begins none (measured)
+  closer         diag ml_close_newline
+  differ U+0009  diag ml_indent_tab    lines ml_indent_tab_lines
+  differ ' '     diag ml_indent_space  lines ml_indent_space_lines
+  differ any     diag ml_indent        lines ml_indent_lines
+
+

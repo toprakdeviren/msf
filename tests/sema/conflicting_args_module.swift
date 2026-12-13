@@ -1,0 +1,13 @@
+let i: Int = 1
+let d: Double = 2.0
+let a = Swift.max(i, d)
+let b = max(i, d)
+let c = min(d, i)
+let ok1 = max(i, 3)
+let ok2 = max(d, 1)
+let ok3 = Swift.min(i, Int(d))
+let ok4 = max(Double(i), d)
+let ok5 = [i, 2].map { max($0, 1) }
+typealias Idx = Int
+let idx: Idx = 1
+let ok6 = max(idx, i)

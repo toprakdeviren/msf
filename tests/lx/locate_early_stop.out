@@ -1,0 +1,6 @@
+   0    1:1    pos=0     len=1    a                                                 'a'
+   1    1:2    pos=1     len=1    newline                                           '\n'
+   2    2:1    pos=2     len=1    b                                                 'b'
+diag 3:2 pos=5 error ahead: ahead
+internal error: the engine stopped (a rule made no progress)
+-- 6 bytes, valid UTF-8: yes, plain runs skipped 0 bytes

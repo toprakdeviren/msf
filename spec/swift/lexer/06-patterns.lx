@@ -1,0 +1,90 @@
+-- ═══════════════════════════════════════════════════════════════════════════
+-- 6. Patterns
+-- ═══════════════════════════════════════════════════════════════════════════
+
+-- identifier → identifier-head identifier-characters?
+pattern identifier     = ident_head ident_char*
+
+-- operator → operator-head operator-characters? | dot-operator-head dot-operator-characters
+pattern operator_run   = operator_head operator_char* | '.' (operator_char | '.')*
+pattern operator_chars = (operator_head | '.') (operator_char | '.')*
+
+-- <#…#> before the next LF, no nested opener (a CR does not end it)
+pattern placeholder    = '<#' (not_lf_byte* without ('<#' | '#>')) '#>'
+-- what cuts an operator run: an opener with a closer later on the line, well formed or
+-- not (including a nested '<#')
+pattern placeholder_ahead = '<#' not_lf_byte* '#>'
+
+-- numbers: digits with '_' separators after the first
+pattern dec  = decimal_digit (decimal_digit | '_')*
+pattern hex  = hex_digit     (hex_digit | '_')*
+pattern oct  = octal_digit   (octal_digit | '_')*
+pattern bin  = binary_digit  (binary_digit | '_')*
+pattern sign = '+' | '-'
+pattern e    = 'e' | 'E'
+pattern p    = 'p' | 'P'
+
+-- string escapes
+pattern simple_escape = 'n' | 't' | 'r' | '0' | '"' | "'" | '\'
+
+-- a bare regex literal's text: on its line, `\` escapes the next character, `/` ends it, a tab
+-- or a control character rules it out (matching swiftc); it
+-- does not start with a space or a tab (swiftc: then `/` is an operator)
+pattern regex_text  = (scalar except line_break, '/', '\', U+0009, unprintable) | '\' (scalar except line_break)
+pattern regex_first = (scalar except line_break, '/', '\', ' ', U+0009, ')', ']', '}', ',', ';') | '\' (scalar except line_break)
+-- a tentative bare regex is one only when its parentheses balance (swiftc's regex lexer, the
+-- tentative mode): an escaped one or one in a character class does not
+-- count; classes nest (`[[)]]`), a ']' outside one opens or closes nothing, a '/' in one ends
+-- the regex all the same (an open class at the end is let be: `/[/`). Bounded: 4 levels of
+-- parentheses, 3 of classes, sufficient for practical Swift regexes
+pattern rx_escape   = '\' (scalar except line_break)
+pattern rx_cchar    = (scalar except line_break, '/', '\', '[', ']', U+0009, unprintable) | rx_escape
+pattern rx_class3   = '[' rx_cchar* ']'
+pattern rx_class2   = '[' (rx_cchar | rx_class3)* ']'
+pattern rx_class    = '[' (rx_cchar | rx_class2)* ']'
+pattern rx_open     = '[' (rx_cchar | rx_class2)*
+pattern rx_char     = (scalar except line_break, '/', '\', '(', ')', '[', U+0009, unprintable) | rx_escape
+pattern rx_atom     = rx_char | rx_class
+pattern rx_group4   = '(' rx_atom* ')'
+pattern rx_group3   = '(' (rx_atom | rx_group4)* ')'
+pattern rx_group2   = '(' (rx_atom | rx_group3)* ')'
+pattern rx_group    = '(' (rx_atom | rx_group2)* ')'
+pattern rx_lead     = (scalar except line_break, '/', '\', '(', ')', '[', ']', '}', ',', ';', ' ',
+                       U+0009, unprintable) | rx_escape | rx_class | rx_group
+pattern rx_balanced = rx_lead (rx_atom | rx_group)* rx_open? | rx_open
+-- a bare regex's text by how its opener reads it, each up to its closing '/' (which, when a '/'
+-- or a '*' follows it, is no closer: it would start a comment, `/a"// c`)
+pattern rx_text_balanced     = rx_balanced
+pattern rx_text_bound        = regex_first regex_text*
+pattern rx_text_space        = ' ' regex_text*
+pattern rx_text_space_trail  = ' ' regex_text* ' '
+pattern rx_text_closer       = regex_closer regex_text*
+pattern rx_text_closer_trail = regex_closer regex_text* ' '
+pattern rx_text_bad_utf8     = (' ' | regex_closer) (regex_text | bad_utf8)* bad_utf8 (regex_text | bad_utf8)*
+pattern rx_comment_slash     = '/' ('/' | '*')
+
+-- the shape of a regex's text (swiftc's regex parser): a group's name, a repeat (`{2}`, `{0,}`,
+-- `{,3}`; it may repeat no time at all when its low count is 0 or left out), what a lazy or
+-- possessive repeat adds
+pattern rx_name     = ident_head ident_char*
+pattern rx_lazy     = '?' | '+'
+pattern rx_count    = '{' decimal_digit+ (',' decimal_digit*)? '}'
+pattern rx_count0   = '{' ('0'+ (',' decimal_digit*)? | ',' decimal_digit+) '}'
+
+-- what binds a '/' to nothing on its right but a space or a tab (the forced regex's first)
+pattern regex_closer = ')' | ']' | '}' | ',' | ';'
+
+-- the text a curly quote's recovery reads: string-literal characters,
+-- escapes decoded. An escape whose value is '"' or '”' is a closer, not text; the values
+-- are fixed, so their spellings are patterns.
+pattern quote_value  = '\u{' '0'{0..6} '22' '}'                      -- the value '"'
+pattern curly_value  = '\u{' '0'{0..4} '201' ('D' | 'd') '}'         -- the value '”'
+pattern curly_text   = (scalar except line_break, '"', '”', '\')
+                     | '\' ('n' | 't' | 'r' | '0' | "'" | '\')
+                     | ('\u{' hex_digit{1..8} '}' without (quote_value | curly_value))
+
+-- inside an interpolation a quote byte, escaped or not, gives up: swiftc finds the
+-- interpolation's end before it lexes inside, and there a quote starts a nested string
+pattern curly_text_interp = curly_text without ('"' | "'")
+
+

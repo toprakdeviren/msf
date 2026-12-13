@@ -1,0 +1,5 @@
+== tests/sema/single_labeled_tuple.swift
+tests/sema/single_labeled_tuple.swift:1:10: error: cannot create a single-element tuple with an element label
+tests/sema/single_labeled_tuple.swift:2:17: error: cannot convert value of type '(x: Int)' to specified type 'String'
+tests/sema/single_labeled_tuple.swift:3:19: error: cannot convert return expression of type '(x: Int)' to return type 'Int'
+tests/sema/single_labeled_tuple.swift:5:14: error: cannot convert value of type '(x: Int)' to expected argument type 'Int'

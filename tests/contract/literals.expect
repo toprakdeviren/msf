@@ -1,0 +1,77 @@
+== tests/contract/literals.swift
+ref 8:32 a -> top literals#0 literals.a : Int
+ref 10:12 a -> top literals#0 literals.a : Int
+ref 25:8 Bool -> top Swift#63 Swift.Bool : Bool
+type Bool -> top Swift#63 Swift.Bool : Bool
+type Int -> top Swift#164 Swift.Int : Int
+type Double -> top Swift#121 Swift.Double : Double
+type String -> top Swift#258 Swift.String : String
+type DefaultStringInterpolation -> top Swift#115 Swift.DefaultStringInterpolation : DefaultStringInterpolation
+type String.StringInterpolation -> top Swift#115 Swift.DefaultStringInterpolation : DefaultStringInterpolation
+expr 1:9-1:9 Int { Int=Swift#164 }
+expr 1:7-1:9 Int { Int=Swift#164 }
+expr 2:9-2:9 Int { Int=Swift#164 }
+expr 2:7-2:9 Int { Int=Swift#164 }
+expr 3:9-3:10 Int { Int=Swift#164 }
+expr 3:7-3:10 Int { Int=Swift#164 }
+expr 4:9-4:9 Double { Double=Swift#121 }
+expr 4:7-4:9 Double { Double=Swift#121 }
+expr 5:9-5:9 Double { Double=Swift#121 }
+expr 5:7-5:9 Double { Double=Swift#121 }
+expr 6:9-6:9 Int { Int=Swift#164 }
+expr 6:7-6:9 Int { Int=Swift#164 }
+expr 7:11-7:11 Int { Int=Swift#164 }
+expr 7:9-7:11 Int { Int=Swift#164 }
+expr 8:32-8:32 Int { Int=Swift#164 }
+expr 8:9-8:38 String { String=Swift#258 }
+expr 8:7-8:38 String { String=Swift#258 }
+expr 10:12-10:12 Int { Int=Swift#164 }
+expr 9:9-13:5 String { String=Swift#258 }
+expr 9:7-13:5 String { String=Swift#258 }
+expr 14:9-14:17 String { String=Swift#258 }
+expr 14:7-14:17 String { String=Swift#258 }
+expr 15:10-18:3 String { String=Swift#258 }
+expr 15:8-18:3 String { String=Swift#258 }
+expr 19:10-23:3 String { String=Swift#258 }
+expr 19:8-23:3 String { String=Swift#258 }
+expr 24:9-24:9 Bool { Bool=Swift#63 }
+expr 24:7-24:9 Bool { Bool=Swift#63 }
+expr 25:15-25:15 Bool { Bool=Swift#63 }
+decl 1:5 a : Int
+decl 2:5 b : Int
+decl 3:5 c : Int
+decl 4:5 d : Double
+decl 5:5 e : Double
+decl 6:5 f : Int
+decl 7:5 big : Int
+decl 8:5 g : String
+decl 9:5 s : String
+decl 14:5 r : String
+decl 15:5 r1 : String
+decl 19:5 r2 : String
+decl 24:5 t : Bool
+decl 25:5 u : Bool
+decide 8:30 one several -> member Swift#832 Swift.DefaultStringInterpolation.appendInterpolation(_:) : (T) -> () : (Int) -> ()
+  sub Self = DefaultStringInterpolation (owner)
+  sub T = Int (own)
+  arg 8:32 _ -> 0
+  param 0 _ 1 : Int
+decide 10:10 one several -> member Swift#832 Swift.DefaultStringInterpolation.appendInterpolation(_:) : (T) -> () : (Int) -> ()
+  sub Self = DefaultStringInterpolation (owner)
+  sub T = Int (own)
+  arg 10:12 _ -> 0
+  param 0 _ 1 : Int
+literal 1:9 8191
+literal 2:9 1000000
+literal 3:9 -42
+literal 4:9 325
+literal 5:9 12
+literal 6:9 10
+literal 7:11 18446744073709551615 [overflow]
+literal 8:9 "tab	here 😀 " \(8:30) " end"
+literal 9:9 "line " \(10:10) " one\n\n  two three" [multiline]
+literal 14:9 "raw \\n"
+literal 15:10 "one two \\n \n end" [multiline]
+literal 19:10 "p q \\#\nr" [multiline]
+literal 24:9 1
+literal 25:15 0

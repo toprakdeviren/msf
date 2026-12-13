@@ -1,0 +1,43 @@
+(File
+  (Func
+    't'
+    (Params)
+    (Block
+      (Postfix
+        'f'
+        (Call
+          (Postfix
+            'g'
+            (Call
+              (Arg
+                'rows'
+                (Collection '7' '5'))))
+          (Collection
+            (Pair '5' '0.0')
+            (Pair '6' '0.04')
+            (Pair '7' '0.08')
+            (Error ')'))))
+      (Var
+        'let'
+        (Binding
+          'a'
+          (Initializer
+            (Collection
+              '1'
+              '2'
+              '3'
+              (Error ')')))))
+      (Var
+        'let'
+        (Binding
+          'd'
+          (Initializer
+            (Collection
+              (Pair '1' '2')
+              (Error ')'))))))))
+tests/parse/collection_paren.swift:4:47: error: expected ',' separator
+tests/parse/collection_paren.swift:4:47: error: expected key expression in dictionary literal
+tests/parse/collection_paren.swift:5:19: error: expected ',' separator
+tests/parse/collection_paren.swift:5:19: error: expected expression in container literal
+tests/parse/collection_paren.swift:6:16: error: expected ',' separator
+tests/parse/collection_paren.swift:6:16: error: expected key expression in dictionary literal

@@ -1,0 +1,6 @@
+== stdout
+== stderr
+tests/frontend/App/main.swift:6:19: error: invalid escape sequence in literal
+tests/frontend/App/main.swift:1:8: error: no such module 'Shapes'
+tests/frontend/App/main.swift:7:1: error: cannot assign to value: 'grown' is a 'let' constant
+== exit 1

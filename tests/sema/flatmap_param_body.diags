@@ -1,0 +1,6 @@
+== tests/sema/flatmap_param_body.swift
+tests/sema/flatmap_param_body.swift:5:12: warning: 'flatMap' is deprecated: Please use compactMap(_:) for the case where closure returns an optional value
+tests/sema/flatmap_param_body.swift:7:12: warning: 'flatMap' is deprecated: Please use compactMap(_:) for the case where closure returns an optional value
+tests/sema/flatmap_param_body.swift:8:16: warning: 'flatMap' is deprecated: Please use compactMap(_:) for the case where closure returns an optional value
+tests/sema/flatmap_param_body.swift:9:17: warning: 'flatMap' is deprecated: Please use compactMap(_:) for the case where closure returns an optional value
+tests/sema/flatmap_param_body.swift:14:12: warning: 'flatMap' is deprecated: Please use compactMap(_:) for the case where closure returns an optional value

@@ -1,0 +1,2 @@
+== tests/sema/pointer_pointee.swift
+tests/sema/pointer_pointee.swift:7:6: error: cannot convert value of type 'UnsafeMutablePointer<Int>' to expected argument type 'UnsafeMutablePointer<Int32>'

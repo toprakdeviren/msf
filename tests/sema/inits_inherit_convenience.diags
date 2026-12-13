@@ -1,0 +1,3 @@
+== tests/sema/inits_inherit_convenience.swift
+tests/sema/inits_inherit_convenience.swift:10:9: error: extraneous argument label 'two:' in call
+tests/sema/inits_inherit_convenience.swift:15:9: error: extraneous argument label 'two:' in call

@@ -1,0 +1,6 @@
+== tests/sema/missing_argument_candidates.swift
+tests/sema/missing_argument_candidates.swift:2:7: error: class 'E' has no initializers
+tests/sema/missing_argument_candidates.swift:2:64: error: missing argument for parameter 'q' in call
+tests/sema/missing_argument_candidates.swift:6:11: error: missing argument for parameter 'b' in call
+tests/sema/missing_argument_candidates.swift:7:9: error: no exact matches in call to global function 'stride'
+tests/sema/missing_argument_candidates.swift:10:1: error: no exact matches in call to global function 'g'

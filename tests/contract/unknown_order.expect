@@ -1,0 +1,63 @@
+== tests/contract/unknown_order.swift
+ref 9:17 Int -> top Swift#164 Swift.Int : Int
+ref 9:30 nosuchValue ->
+ref 10:18 Int -> top Swift#164 Swift.Int : Int
+ref 10:32 nosuch ->
+ref 10:49 x -> file 10:28 x : _
+ref 11:24 nosuch ->
+ref 11:34 y -> file 11:20 y : _
+ref 11:45 y -> file 11:20 y : _
+ref 12:8 E -> top unknown_order#0 unknown_order.E : E
+ref 13:24 UInt8 -> top Swift#271 Swift.UInt8 : UInt8
+ref 14:19 T -> file 14:11 T : T
+ref 14:23 fatalError -> top Swift#318 Swift.fatalError(_:file:line:) : (() -> String, StaticString, UInt) -> Never
+ref 15:25 make -> top unknown_order#6 unknown_order.make() : () -> T
+ref 15:33 takes -> top unknown_order#5 unknown_order.takes(_:) : ([UInt8]) -> ()
+ref 15:40 d -> file 15:21 d : _
+type E -> top unknown_order#0 unknown_order.E : E
+type Int -> top Swift#164 Swift.Int : Int
+type UInt8 -> top Swift#271 Swift.UInt8 : UInt8
+type Array -> top Swift#56 Swift.Array : Array
+type Never -> top Swift#201 Swift.Never : Never
+type String -> top Swift#258 Swift.String : String
+type StaticString -> top Swift#252 Swift.StaticString : StaticString
+type UInt -> top Swift#266 Swift.UInt : UInt
+expr 11:38-11:38 Int { Int=Swift#164 }
+expr 11:34-11:38 () { }
+expr 11:41-11:45 () { }
+expr 12:12-12:13 E { E=unknown_order#0 }
+expr 14:23-14:34 Never { Never=Swift#201 }
+expr 14:23-14:34 Never { Never=Swift#201 }
+expr 15:33-15:41 () { }
+expr 15:33-15:41 () { }
+decl 8:6 E : E.Type
+decl 8:15 a : E
+decl 9:6 first : () -> Int
+decl 10:6 second : () -> Int
+decl 10:28 x : ?
+decl 11:6 third : () -> ()
+decl 11:20 y : ?
+decl 12:5 e : E
+decl 13:6 takes : (inout [UInt8]) -> ()
+decl 13:14 a : [UInt8]
+decl 14:6 make : () -> T
+decl 14:11 T : T.Type
+decl 15:6 fourth : () -> ()
+decl 15:21 d : ?
+decide 14:23 one -> top Swift#318 Swift.fatalError(_:file:line:) : (() -> String, StaticString, UInt) -> Never : (() -> String, StaticString, UInt) -> Never
+  param 0 _ default function byname 0 : String
+  param 1 file default 0 : StaticString
+  param 2 line default 0 : UInt
+decide 15:25 one -> top unknown_order#6 unknown_order.make() : () -> T : ?
+  sub T = ? (own)
+decide 15:33 one -> top unknown_order#5 unknown_order.takes(_:) : ([UInt8]) -> () : (inout [UInt8]) -> ()
+  arg 15:39 _ -> 0
+  param 0 _ inout 1 : [UInt8]
+write 11:34 assign : root file 11:20
+write 11:41 assign : root -
+write 15:39 argument : root file 15:21
+write 15:40 operand : root file 15:21
+literal 11:38 5
+literal 11:34 [not known]
+literal 11:41 [not known]
+conv 14:23 Never -> T 02-types.scope:313 yes

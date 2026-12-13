@@ -1,0 +1,13 @@
+== tests/sema/declarations_misc.swift
+tests/sema/declarations_misc.swift:3:19: error: extensions must not contain stored properties
+tests/sema/declarations_misc.swift:3:67: error: extensions must not contain stored properties
+tests/sema/declarations_misc.swift:5:1: error: extension of protocol 'P' cannot declare inheritance relationship
+tests/sema/declarations_misc.swift:7:1: error: 'public' modifier cannot be used with extensions that declare protocol conformances
+tests/sema/declarations_misc.swift:7:1: error: extension of internal struct cannot be declared public
+tests/sema/declarations_misc.swift:8:1: error: 'private' modifier cannot be used with extensions that declare protocol conformances
+tests/sema/declarations_misc.swift:9:6: error: recursive enum 'E' is not marked 'indirect'
+tests/sema/declarations_misc.swift:12:6: error: recursive enum 'E4' is not marked 'indirect'
+tests/sema/declarations_misc.swift:14:10: error: expected member name or initializer call after type name
+tests/sema/declarations_misc.swift:15:10: error: expected member name or initializer call after type name
+tests/sema/declarations_misc.swift:16:10: error: expected member name or initializer call after type name
+tests/sema/declarations_misc.swift:18:4: error: expected member name or initializer call after type name

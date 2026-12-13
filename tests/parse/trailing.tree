@@ -1,0 +1,70 @@
+(File
+  (Func
+    'g'
+    (Params)
+    (Result 'Int')
+    (Block
+      (Var
+        'let'
+        (Binding
+          'a'
+          (Initializer
+            (Postfix
+              'f'
+              (Call)
+              (Trailing
+                (Closure
+                  (Postfix
+                    'print'
+                    (Call '1'))))))))
+      (Var
+        'let'
+        (Binding
+          'b'
+          (Initializer
+            (Postfix
+              'x'
+              (Member 'map')
+              (Trailing
+                (Closure '$0'))
+              (Member 'count')))))
+      (Var
+        'let'
+        (Binding
+          'd'
+          (Initializer
+            (Postfix
+              (Collection '1')
+              (Trailing
+                (Closure))))))
+      (If
+        (Conditions
+          (Infix
+            (Postfix
+              'f'
+              (Call 'p')
+              (Trailing
+                (Closure '1')))
+            '<'
+            '0'))
+        (Block
+          (Return '0')))
+      (Var
+        'let'
+        (Binding
+          'k'
+          (Initializer
+            (Infix
+              'x'
+              (Cast
+                'as'
+                '!'
+                (Composition
+                  (TypeComponent
+                    'KeyPath'
+                    (GenericArgs 'R' 'V'))
+                  'Sendable'))))))
+      (IfConfig
+        (Condition 'A'))
+      (Return '0'))))
+tests/parse/trailing.swift:9:11: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning

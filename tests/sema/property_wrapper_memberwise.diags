@@ -1,0 +1,9 @@
+== tests/sema/property_wrapper_memberwise.swift
+tests/sema/property_wrapper_memberwise.swift:17:18: error: cannot convert value of type 'A' to specified type 'String'
+tests/sema/property_wrapper_memberwise.swift:18:18: error: cannot convert value of type 'A' to specified type 'String'
+tests/sema/property_wrapper_memberwise.swift:19:18: error: cannot convert value of type 'B' to specified type 'String'
+tests/sema/property_wrapper_memberwise.swift:20:18: error: cannot convert value of type 'B' to specified type 'String'
+tests/sema/property_wrapper_memberwise.swift:21:18: error: cannot convert value of type 'B' to specified type 'String'
+tests/sema/property_wrapper_memberwise.swift:22:18: error: cannot convert value of type 'C' to specified type 'String'
+tests/sema/property_wrapper_memberwise.swift:23:18: error: cannot convert value of type 'C' to specified type 'String'
+tests/sema/property_wrapper_memberwise.swift:24:15: error: argument passed to call that takes no arguments

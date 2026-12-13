@@ -1,0 +1,4 @@
+== tests/sema/inits_inherit.swift
+tests/sema/inits_inherit.swift:7:15: error: argument passed to call that takes no arguments
+tests/sema/inits_inherit.swift:10:20: error: argument passed to call that takes no arguments
+tests/sema/inits_inherit.swift:16:1: error: 'required' initializer 'init()' must be provided by subclass of 'RB'

@@ -1,0 +1,4 @@
+== tests/sema/unused_generic_where.swift
+tests/sema/unused_generic_where.swift:3:11: error: generic parameter 'U' is not used in function signature [#NoUsage]
+tests/sema/unused_generic_where.swift:4:11: error: generic parameter 'U' is not used in function signature [#NoUsage]
+tests/sema/unused_generic_where.swift:5:11: error: generic parameter 'U' is not used in function signature [#NoUsage]

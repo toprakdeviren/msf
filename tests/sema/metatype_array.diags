@@ -1,0 +1,4 @@
+== tests/sema/metatype_array.swift
+tests/sema/metatype_array.swift:2:14: error: cannot convert value of type '[Int.Type]' to specified type 'Int'
+tests/sema/metatype_array.swift:4:14: error: cannot convert value of type '[Int.Type]' to specified type 'Int'
+tests/sema/metatype_array.swift:6:14: error: cannot convert value of type '[String : Int.Type]' to specified type 'Int'

@@ -1,0 +1,4 @@
+== tests/sema/literal_base_no_member.swift
+tests/sema/literal_base_no_member.swift:3:16: error: value of type '[Int]' has no member 'nosuch'
+tests/sema/literal_base_no_member.swift:4:18: error: value of type '[String : Int]' has no member 'nosuchtoo'
+tests/sema/literal_base_no_member.swift:6:11: error: value of type '[Int]' has no member 'nosuch'

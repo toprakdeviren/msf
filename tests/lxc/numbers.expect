@@ -1,0 +1,22 @@
+lx: spec.lx:2:7: a number is at most 2147483647 (at '4294967298')
+exit 2
+lx: spec.lx:2:10: a number is at most 2147483647 (at '4294967295')
+exit 2
+lx: spec.lx:2:7: a number is at most 2147483647 (at '2147483648')
+exit 2
+lx: spec.lx:2:34: a number is at most 2147483647 (at '2147483648')
+exit 2
+lx: spec.lx:2:3: a byte is at most 0xFF (at '0x100000061')
+exit 2
+lx: version.scope:1: newer, reached: a version ("6", "5.9"): one to three numbers joined by '.', each at most 4294967295
+exit 2
+lx: version.scope:1: newer, reached: a version ("6", "5.9"): one to three numbers joined by '.', each at most 4294967295
+exit 2
+lx: version.scope:1: newer, reached: a version ("6", "5.9"): one to three numbers joined by '.', each at most 4294967295
+exit 2
+lx: version.scope:1: newer, reached: a version ("6", "5.9"): one to three numbers joined by '.', each at most 4294967295
+exit 2
+lx: version.scope:1: newer, reached: a version ("6", "5.9"): one to three numbers joined by '.', each at most 4294967295
+exit 2
+exit 0
+against_version = {4294967295, 2, 3}

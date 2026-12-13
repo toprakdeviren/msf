@@ -1,0 +1,2 @@
+tests/sema/module_nested_qualified/a.swift	NestedQ
+tests/sema/module_nested_qualified/b.swift	NestedQ

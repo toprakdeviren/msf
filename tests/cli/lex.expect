@@ -1,0 +1,20 @@
+== stdout
+1:1 keyword 'func'
+1:6 identifier 'half'
+1:10 punct '('
+1:11 identifier '_'
+1:13 identifier 'x'
+1:14 punct ':'
+1:16 identifier 'Int'
+1:20 punct '->'
+1:23 identifier 'Int'
+1:27 punct '{'
+2:3 identifier 'x'
+2:5 operator '/'
+2:7 int_lit '2'
+3:1 punct '}'
+4:1 eof ''
+== stderr
+tests/frontend/App/broken.swift:1:27: error: expected ',' separator
+tests/frontend/App/broken.swift:1:27: error: expected parameter name followed by ':'
+== exit 1

@@ -1,0 +1,3 @@
+== tests/sema/bool_literal_place.swift
+tests/sema/bool_literal_place.swift:7:14: error: cannot convert value of type 'Bool' to specified type 'Int'
+tests/sema/bool_literal_place.swift:8:16: error: cannot convert value of type 'Bool' to specified type 'Int'

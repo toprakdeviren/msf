@@ -1,0 +1,4 @@
+lx: spec.lx:7: captures are written in the rule's pattern, not in `after is`
+exit 2
+lx: spec.lx:7: captures are written in the rule's pattern, not in `before is`
+exit 2

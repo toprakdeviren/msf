@@ -1,0 +1,3 @@
+== tests/sema/regex_literal.swift
+tests/sema/regex_literal.swift:2:10: error: value of type 'Regex<Substring>' has no subscripts
+tests/sema/regex_literal.swift:4:10: error: value of type 'Regex<(Substring, Substring)>' has no subscripts

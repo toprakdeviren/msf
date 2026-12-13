@@ -1,0 +1,2 @@
+== tests/sema/local_function_value_call.swift
+tests/sema/local_function_value_call.swift:10:16: error: cannot convert value of type 'String' to expected argument type 'Float'

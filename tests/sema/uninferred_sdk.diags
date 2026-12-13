@@ -1,0 +1,10 @@
+== tests/sema/uninferred_sdk.swift
+tests/sema/uninferred_sdk.swift:5:8: error: generic parameter 'T' is not used in function signature [#NoUsage]
+tests/sema/uninferred_sdk.swift:13:9: error: generic parameter 'Element' could not be inferred
+tests/sema/uninferred_sdk.swift:14:9: error: generic parameter 'Element' could not be inferred
+tests/sema/uninferred_sdk.swift:15:9: error: generic parameter 'Wrapped' could not be inferred
+tests/sema/uninferred_sdk.swift:16:9: error: generic parameter 'T' could not be inferred
+tests/sema/uninferred_sdk.swift:17:20: error: generic parameter 'U' could not be inferred
+tests/sema/uninferred_sdk.swift:18:1: error: generic parameter 'T' could not be inferred
+tests/sema/uninferred_sdk.swift:19:9: error: generic parameter 'T' could not be inferred
+tests/sema/uninferred_sdk.swift:21:9: error: generic parameter 'T' could not be inferred

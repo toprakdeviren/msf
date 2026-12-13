@@ -1,0 +1,87 @@
+== tests/contract/generics.swift
+ref 2:14 T -> member generics#3 generics.Box.T : T
+ref 3:17 T -> member generics#3 generics.Box.T : T
+ref 3:21 value -> member generics#0 generics.Box.value : T
+ref 4:21 T -> member generics#3 generics.Box.T : T
+ref 4:27 U -> file 4:12 U : U
+ref 4:33 Box -> top generics#0 generics.Box : Box
+ref 4:37 U -> file 4:12 U : U
+ref 4:42 Box -> top generics#0 generics.Box : Box
+ref 4:46 U -> file 4:12 U : U
+ref 4:56 f -> file 4:17 f : (T) -> U
+ref 4:58 value -> member generics#0 generics.Box.value : T
+ref 6:11 Box -> top generics#0 generics.Box : Box
+ref 7:19 T -> member generics#3 generics.Box.T : T
+ref 7:23 get -> member generics#1 generics.Box.get() : () -> T
+ref 9:20 T -> file 9:12 T : T
+ref 9:27 T -> file 9:12 T : T
+ref 9:33 x -> file 9:17 x : T
+ref 9:36 x -> file 9:17 x : T
+ref 10:9 Box -> top generics#0 generics.Box : Box
+ref 10:23 map -> member generics#2 generics.Box.map(_:) : ((T) -> U) -> Box<U>
+ref 10:32 $0 -> file 10:27 $0 : _
+type Box -> top generics#0 generics.Box : Box
+type Array -> top Swift#56 Swift.Array : Array
+type String -> top Swift#258 Swift.String : String
+type DefaultStringInterpolation -> top Swift#115 Swift.DefaultStringInterpolation : DefaultStringInterpolation
+type String.StringInterpolation -> top Swift#115 Swift.DefaultStringInterpolation : DefaultStringInterpolation
+type Int -> top Swift#164 Swift.Int : Int
+expr 3:21-3:21 T { T=member generics#3 }
+expr 4:42-4:47 Box<U>.Type { Box=generics#0 U=file 4:12 }
+expr 4:58-4:58 T { T=member generics#3 }
+expr 4:56-4:63 U { U=file 4:12 }
+expr 4:56-4:63 U { U=file 4:12 }
+expr 4:42-4:64 Box<U> { Box=generics#0 U=file 4:12 }
+expr 7:23-7:27 T { T=member generics#3 }
+expr 7:23-7:27 T { T=member generics#3 }
+expr 9:33-9:33 T { T=file 9:12 }
+expr 9:36-9:36 T { T=file 9:12 }
+expr 9:32-9:37 [T] { Array=Swift#56 T=file 9:12 }
+expr 10:9-10:9 Box<Int>.Type { Box=generics#0 Int=Swift#164 }
+expr 10:20-10:20 Int { Int=Swift#164 }
+expr 10:9-10:21 Box<Int> { Box=generics#0 Int=Swift#164 }
+expr 10:32-10:32 Int { Int=Swift#164 }
+expr 10:29-10:35 String { String=Swift#258 }
+expr 10:27-10:37 (Int) -> String { Int=Swift#164 String=Swift#258 }
+expr 10:9-10:37 Box<String> { Box=generics#0 String=Swift#258 }
+expr 10:7-10:37 Box<String> { Box=generics#0 String=Swift#258 }
+decl 1:8 Box : Box.Type
+decl 1:12 T : T.Type
+decl 2:7 value : T
+decl 3:8 get : () -> T
+decl 4:8 map : ((T) -> U) -> Box<U>
+decl 4:12 U : U.Type
+decl 4:17 f : (T) -> U
+decl 7:8 again : () -> T
+decl 9:6 outer : (T) -> [T]
+decl 9:12 T : T.Type
+decl 9:17 x : T
+decl 10:5 b : Box<String>
+decide 4:56 one -> file 4:17 f : (T) -> U : (T) -> U
+  arg 4:58 _ -> 0
+  param 0 _ 1 : T
+decide 4:48 one initializer -> top generics#0 generics.Box : Box : Box<U>
+  sub T = U (owner)
+  arg 4:56 value -> 0
+  param 0 value 1 : U
+decide 7:23 one -> member generics#1 generics.Box.get() : () -> T : () -> T
+  sub T = T (owner)
+  sub Self = Box<T> (owner)
+decide 10:9 one initializer -> top generics#0 generics.Box : Box : Box<Int>
+  sub T = Int (owner)
+  arg 10:20 value -> 0
+  param 0 value 1 : Int
+decide 10:23 one -> member generics#2 generics.Box.map(_:) : ((T) -> U) -> Box<U> : ((Int) -> String) -> Box<String>
+  sub T = Int (owner)
+  sub Self = Box<Int> (owner)
+  sub U = String (own)
+  arg 10:27 _ -> 0 trailing
+  param 0 _ function 1 : (Int) -> String
+decide 10:30 one several -> member Swift#832 Swift.DefaultStringInterpolation.appendInterpolation(_:) : (T) -> () : (Int) -> ()
+  sub Self = DefaultStringInterpolation (owner)
+  sub T = Int (own)
+  arg 10:32 _ -> 0
+  param 0 _ 1 : Int
+literal 9:32 [not known]
+literal 10:20 1
+literal 10:29 \(10:30)

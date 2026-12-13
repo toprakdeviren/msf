@@ -1,0 +1,3 @@
+== tests/sema/bitcast_downcast.swift
+tests/sema/bitcast_downcast.swift:2:43: warning: 'unsafeBitCast' from 'Box<K, V>' to 'Box<AnyObject, AnyObject>' can be replaced with 'unsafeDowncast'
+tests/sema/bitcast_downcast.swift:7:9: warning: 'unsafeBitCast' from 'A' to 'B' can be replaced with 'unsafeDowncast'

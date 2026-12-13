@@ -1,0 +1,14 @@
+== tests/sema/property_wrapper_module/wrapper.swift
+== tests/sema/property_wrapper_module/holder.swift
+== tests/sema/property_wrapper_module/use.swift
+tests/sema/property_wrapper_module/use.swift:2:28: error: cannot convert value of type 'Bool' to specified type 'String'
+tests/sema/property_wrapper_module/use.swift:3:28: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/property_wrapper_module/use.swift:4:25: error: cannot convert value of type '[String]' to specified type 'Int'
+tests/sema/property_wrapper_module/use.swift:5:25: error: cannot convert value of type 'String' to specified type 'Int'
+tests/sema/property_wrapper_module/use.swift:6:28: error: cannot convert value of type '[Int]' to specified type 'String'
+tests/sema/property_wrapper_module/use.swift:7:28: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/property_wrapper_module/use.swift:8:28: error: cannot convert value of type 'Bool' to specified type 'String'
+tests/sema/property_wrapper_module/use.swift:9:28: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/property_wrapper_module/use.swift:10:28: error: cannot convert value of type 'Double' to specified type 'String'
+tests/sema/property_wrapper_module/use.swift:11:35: error: cannot assign value of type 'KeyPath<Holder, Bool>' to type 'KeyPath<Holder, Int>'
+tests/sema/property_wrapper_module/use.swift:12:25: error: cannot convert value of type 'Bool' to specified type 'Int'

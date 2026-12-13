@@ -1,0 +1,3 @@
+== tests/sema/keypath_dynamic_self.swift
+tests/sema/keypath_dynamic_self.swift:7:33: error: cannot assign value of type 'KeyPath<C, Int>' to type 'KeyPath<C, String>'
+tests/sema/keypath_dynamic_self.swift:8:25: error: cannot convert value of type 'Int' to specified type 'String'

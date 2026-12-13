@@ -1,0 +1,31 @@
+Decoder standalone modules, one snapshot.
+commit:  7586db632245ddaafc0f4e0d154d55a43308f7c3
+date:    2026-12-13T00:11:15Z
+unicode: 18.0.0
+modules: grapheme scan utf8
+command: make export MODULES="utf8 scan grapheme" DEST=<dir>
+
+[grapheme]
+api:   grapheme.h
+deps:  none
+path:  scalar boundary rules over lut_grapheme.c; no SIMD dispatch.
+files: grapheme.c grapheme_api.c grapheme_bulk_standalone.c grapheme_props.h grapheme_break.h output_rule.h compiler.h hangul.h range_table.h lut_grapheme.c lut_grapheme.h grapheme.h types.h
+ucd:   auxiliary/GraphemeBreakProperty.txt: 18.0.0
+ucd:   DerivedCoreProperties.txt: 18.0.0
+ucd:   emoji/emoji-data.txt: 18.0.0
+
+[scan]
+api:   scan.h
+deps:  none
+path:  generic (SWAR + scalar) only; no SIMD dispatch.
+files: scan.c scan_bulk_standalone.c scan_internal.h compiler.h scan.h types.h
+
+[utf8]
+api:   encoding.h
+deps:  none
+path:  scalar ASCII check and the strict scalar core; no SIMD dispatch.
+files: utf_encoding.c utf_encoding_bulk_standalone.c utf_encoding.h utf8_range.c encoding.c schemes.c compiler.h encoding.h types.h
+
+Build: each module directory alone, e.g. from DEST:
+  cc -std=c11 -O2 -I<module> [-I<dependency>...] -c <module>/*.c
+Do not edit; re-export from decoder instead.

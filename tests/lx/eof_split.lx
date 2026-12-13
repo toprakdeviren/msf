@@ -1,0 +1,15 @@
+-- `P | eof` with a mode parameter and an unread capture: compiles and runs at eof too.
+lines nl
+pattern nl = U+000A
+token open
+token big
+token eof
+
+mode code
+  '<'             -> emit open, push inner(2)
+  nl              -> emit eof
+  eof             -> emit eof
+
+mode inner(h)
+  x:'a'+ | eof when h > 1 -> emit big, pop
+  eof                     -> pop

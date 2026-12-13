@@ -1,0 +1,15 @@
+-- The same mode can be pushed at one byte with several distinct parameter values.
+lines nl
+pattern nl = U+000A
+token letter
+token eof
+mode code
+  'x' -> push advancing(3), rescan
+  eof -> emit eof
+mode advancing(n)
+  'x' when n == 3 -> push advancing(2), rescan
+  'x' when n == 2 -> push advancing(1), rescan
+  'x' when n == 1 -> push advancing(0), rescan
+  'x' when n == 0 -> emit letter
+  nl -> continue
+  eof -> pop

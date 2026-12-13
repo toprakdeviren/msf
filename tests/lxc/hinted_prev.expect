@@ -1,0 +1,4 @@
+lx: spec.lx:8: a rule that asks for 'hinted' cannot test 'prev is'
+exit 2
+lx: spec.lx:9: a rule that asks for 'hinted' cannot test 'prev is'
+exit 2

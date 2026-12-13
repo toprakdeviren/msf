@@ -1,0 +1,4 @@
+== tests/sema/typed_throws_generic.swift
+tests/sema/typed_throws_generic.swift:7:33: error: thrown expression type 'any Error' cannot be converted to error type 'E'
+tests/sema/typed_throws_generic.swift:11:33: error: thrown expression type 'E2' cannot be converted to error type 'E'
+tests/sema/typed_throws_generic.swift:17:38: error: invalid conversion of thrown error type 'E' to 'E2'

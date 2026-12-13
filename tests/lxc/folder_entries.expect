@@ -1,0 +1,7 @@
+lx: sub/zz: not a file (a spec is a file, or a folder of files)
+exit 2
+lx: fifo/3.lx: not a file (a spec is a file, or a folder of files)
+exit 2
+lx: fifo/3.lx: not a file (a spec is a file, or a folder of files)
+exit 2
+exit 0

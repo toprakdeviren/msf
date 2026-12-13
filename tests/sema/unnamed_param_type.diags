@@ -1,0 +1,2 @@
+== tests/sema/unnamed_param_type.swift
+tests/sema/unnamed_param_type.swift:7:11: error: cannot convert value of type 'Double' to expected argument type 'Int32'

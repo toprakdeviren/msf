@@ -1,0 +1,14 @@
+== tests/sema/unused_uses_members.swift
+tests/sema/unused_uses_members.swift:14:7: warning: variable 's3' was never mutated; consider changing to 'let' constant
+tests/sema/unused_uses_members.swift:16:7: warning: variable 'k1' was never mutated; consider changing to 'let' constant
+tests/sema/unused_uses_members.swift:18:7: warning: variable 'k2' was never mutated; consider changing to 'let' constant
+tests/sema/unused_uses_members.swift:43:7: warning: variable 'captured' was written to, but never read
+tests/sema/unused_uses_members.swift:49:7: warning: variable 'w1' was written to, but never read
+tests/sema/unused_uses_members.swift:54:7: warning: variable 'lazy1' was written to, but never read
+tests/sema/unused_uses_members.swift:58:27: warning: immutable value 'val' was never used; consider replacing with '_' or removing it
+tests/sema/unused_uses_members.swift:60:11: warning: variable 'fw' was never mutated; consider removing 'var' to make it constant
+tests/sema/unused_uses_members.swift:62:10: warning: variable 'iw' was never mutated; consider changing to 'let' constant
+tests/sema/unused_uses_members.swift:63:7: warning: variable 's4' was never mutated; consider changing to 'let' constant
+tests/sema/unused_uses_members.swift:69:7: warning: initialization of variable 'unusedClosure' was never used; consider replacing with assignment to '_' or removing it
+tests/sema/unused_uses_members.swift:76:7: warning: variable 'big' was never mutated; consider changing to 'let' constant
+tests/sema/unused_uses_members.swift:83:7: warning: variable 'ssort' was never mutated; consider changing to 'let' constant

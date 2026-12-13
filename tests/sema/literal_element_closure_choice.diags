@@ -1,0 +1,4 @@
+== tests/sema/literal_element_closure_choice.swift
+tests/sema/literal_element_closure_choice.swift:5:14: error: cannot convert value of type '[String]' to specified type 'Int'
+tests/sema/literal_element_closure_choice.swift:6:14: error: cannot convert value of type '[Double]' to specified type 'Int'
+tests/sema/literal_element_closure_choice.swift:7:14: error: cannot convert value of type '[String]' to specified type 'Int'

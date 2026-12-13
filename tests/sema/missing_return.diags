@@ -1,0 +1,9 @@
+== tests/sema/missing_return.swift
+tests/sema/missing_return.swift:4:7: warning: initialization of immutable value 'y' was never used; consider replacing with assignment to '_' or removing it
+tests/sema/missing_return.swift:5:1: error: missing return in global function expected to return 'Int'
+tests/sema/missing_return.swift:14:9: warning: initialization of immutable value 's' was never used; consider replacing with assignment to '_' or removing it
+tests/sema/missing_return.swift:15:3: error: missing return in instance method expected to return 'String'
+tests/sema/missing_return.swift:17:9: warning: initialization of variable 'x' was never used; consider replacing with assignment to '_' or removing it
+tests/sema/missing_return.swift:18:3: error: missing return in static method expected to return 'Int'
+tests/sema/missing_return.swift:23:9: warning: initialization of immutable value 'z' was never used; consider replacing with assignment to '_' or removing it
+tests/sema/missing_return.swift:24:3: error: missing return in local function expected to return 'Int'

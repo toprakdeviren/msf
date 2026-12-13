@@ -1,0 +1,10 @@
+== tests/sema/property_wrapper_initializer_value.swift
+tests/sema/property_wrapper_initializer_value.swift:10:25: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/property_wrapper_initializer_value.swift:11:22: error: cannot convert value of type 'Published<Int>.Publisher' to specified type 'Int'
+tests/sema/property_wrapper_initializer_value.swift:12:22: error: cannot convert value of type 'Published<Int>' to specified type 'Int'
+tests/sema/property_wrapper_initializer_value.swift:13:22: error: cannot convert value of type 'String' to specified type 'Int'
+tests/sema/property_wrapper_initializer_value.swift:14:22: error: cannot convert value of type 'Published<String>.Publisher' to specified type 'Int'
+tests/sema/property_wrapper_initializer_value.swift:15:22: error: cannot convert value of type 'Published<[Int]>.Publisher' to specified type 'Int'
+tests/sema/property_wrapper_initializer_value.swift:16:25: error: cannot convert value of type '[Int]' to specified type 'String'
+tests/sema/property_wrapper_initializer_value.swift:23:27: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/property_wrapper_initializer_value.swift:24:24: error: cannot convert value of type 'Published<Int>.Publisher' to specified type 'Int'

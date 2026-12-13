@@ -1,0 +1,424 @@
+== tests/contract/limits.swift
+ref 72:17 Int -> top Swift#164 Swift.Int : Int
+ref 72:23 f0 -> member limits#33 limits.Edge.f0 : Int
+ref 74:11 Big -> top limits#0 limits.Big : Big
+ref 75:12 Edge -> top limits#1 limits.Edge : Edge
+ref 76:12 Int -> top Swift#164 Swift.Int : Int
+ref 76:21 Int -> top Swift#164 Swift.Int : Int
+ref 76:30 Int -> top Swift#164 Swift.Int : Int
+ref 76:39 Int -> top Swift#164 Swift.Int : Int
+ref 76:48 Int -> top Swift#164 Swift.Int : Int
+ref 76:57 Int -> top Swift#164 Swift.Int : Int
+ref 76:66 Int -> top Swift#164 Swift.Int : Int
+ref 76:75 Int -> top Swift#164 Swift.Int : Int
+ref 76:84 Int -> top Swift#164 Swift.Int : Int
+ref 76:92 Int -> top Swift#164 Swift.Int : Int
+ref 76:98 a0 -> file 76:8 a0 : Int
+ref 78:9 Int -> top Swift#164 Swift.Int : Int
+ref 78:14 Int -> top Swift#164 Swift.Int : Int
+ref 78:19 Int -> top Swift#164 Swift.Int : Int
+ref 78:24 Int -> top Swift#164 Swift.Int : Int
+ref 78:29 Int -> top Swift#164 Swift.Int : Int
+ref 78:34 Int -> top Swift#164 Swift.Int : Int
+ref 78:39 Int -> top Swift#164 Swift.Int : Int
+ref 78:44 Int -> top Swift#164 Swift.Int : Int
+ref 78:49 Int -> top Swift#164 Swift.Int : Int
+ref 78:54 Int -> top Swift#164 Swift.Int : Int
+ref 78:59 Int -> top Swift#164 Swift.Int : Int
+ref 78:64 Int -> top Swift#164 Swift.Int : Int
+ref 78:69 Int -> top Swift#164 Swift.Int : Int
+ref 78:74 Int -> top Swift#164 Swift.Int : Int
+ref 78:79 Int -> top Swift#164 Swift.Int : Int
+ref 78:84 Int -> top Swift#164 Swift.Int : Int
+type Big -> top limits#0 limits.Big : Big
+type Edge -> top limits#1 limits.Edge : Edge
+type Int -> top Swift#164 Swift.Int : Int
+expr 5:12-5:12 Int { Int=Swift#164 }
+expr 5:10-5:12 Int { Int=Swift#164 }
+expr 6:12-6:12 Int { Int=Swift#164 }
+expr 6:10-6:12 Int { Int=Swift#164 }
+expr 7:12-7:12 Int { Int=Swift#164 }
+expr 7:10-7:12 Int { Int=Swift#164 }
+expr 8:12-8:12 Int { Int=Swift#164 }
+expr 8:10-8:12 Int { Int=Swift#164 }
+expr 9:12-9:12 Int { Int=Swift#164 }
+expr 9:10-9:12 Int { Int=Swift#164 }
+expr 10:12-10:12 Int { Int=Swift#164 }
+expr 10:10-10:12 Int { Int=Swift#164 }
+expr 11:12-11:12 Int { Int=Swift#164 }
+expr 11:10-11:12 Int { Int=Swift#164 }
+expr 12:12-12:12 Int { Int=Swift#164 }
+expr 12:10-12:12 Int { Int=Swift#164 }
+expr 13:12-13:12 Int { Int=Swift#164 }
+expr 13:10-13:12 Int { Int=Swift#164 }
+expr 14:12-14:12 Int { Int=Swift#164 }
+expr 14:10-14:12 Int { Int=Swift#164 }
+expr 15:13-15:13 Int { Int=Swift#164 }
+expr 15:11-15:13 Int { Int=Swift#164 }
+expr 16:13-16:13 Int { Int=Swift#164 }
+expr 16:11-16:13 Int { Int=Swift#164 }
+expr 17:13-17:13 Int { Int=Swift#164 }
+expr 17:11-17:13 Int { Int=Swift#164 }
+expr 18:13-18:13 Int { Int=Swift#164 }
+expr 18:11-18:13 Int { Int=Swift#164 }
+expr 19:13-19:13 Int { Int=Swift#164 }
+expr 19:11-19:13 Int { Int=Swift#164 }
+expr 20:13-20:13 Int { Int=Swift#164 }
+expr 20:11-20:13 Int { Int=Swift#164 }
+expr 21:13-21:13 Int { Int=Swift#164 }
+expr 21:11-21:13 Int { Int=Swift#164 }
+expr 22:13-22:13 Int { Int=Swift#164 }
+expr 22:11-22:13 Int { Int=Swift#164 }
+expr 23:13-23:13 Int { Int=Swift#164 }
+expr 23:11-23:13 Int { Int=Swift#164 }
+expr 24:13-24:13 Int { Int=Swift#164 }
+expr 24:11-24:13 Int { Int=Swift#164 }
+expr 25:13-25:13 Int { Int=Swift#164 }
+expr 25:11-25:13 Int { Int=Swift#164 }
+expr 26:13-26:13 Int { Int=Swift#164 }
+expr 26:11-26:13 Int { Int=Swift#164 }
+expr 27:13-27:13 Int { Int=Swift#164 }
+expr 27:11-27:13 Int { Int=Swift#164 }
+expr 28:13-28:13 Int { Int=Swift#164 }
+expr 28:11-28:13 Int { Int=Swift#164 }
+expr 29:13-29:13 Int { Int=Swift#164 }
+expr 29:11-29:13 Int { Int=Swift#164 }
+expr 30:13-30:13 Int { Int=Swift#164 }
+expr 30:11-30:13 Int { Int=Swift#164 }
+expr 31:13-31:13 Int { Int=Swift#164 }
+expr 31:11-31:13 Int { Int=Swift#164 }
+expr 32:13-32:13 Int { Int=Swift#164 }
+expr 32:11-32:13 Int { Int=Swift#164 }
+expr 33:13-33:13 Int { Int=Swift#164 }
+expr 33:11-33:13 Int { Int=Swift#164 }
+expr 34:13-34:13 Int { Int=Swift#164 }
+expr 34:11-34:13 Int { Int=Swift#164 }
+expr 35:13-35:13 Int { Int=Swift#164 }
+expr 35:11-35:13 Int { Int=Swift#164 }
+expr 36:13-36:13 Int { Int=Swift#164 }
+expr 36:11-36:13 Int { Int=Swift#164 }
+expr 37:13-37:13 Int { Int=Swift#164 }
+expr 37:11-37:13 Int { Int=Swift#164 }
+expr 40:12-40:12 Int { Int=Swift#164 }
+expr 40:10-40:12 Int { Int=Swift#164 }
+expr 41:12-41:12 Int { Int=Swift#164 }
+expr 41:10-41:12 Int { Int=Swift#164 }
+expr 42:12-42:12 Int { Int=Swift#164 }
+expr 42:10-42:12 Int { Int=Swift#164 }
+expr 43:12-43:12 Int { Int=Swift#164 }
+expr 43:10-43:12 Int { Int=Swift#164 }
+expr 44:12-44:12 Int { Int=Swift#164 }
+expr 44:10-44:12 Int { Int=Swift#164 }
+expr 45:12-45:12 Int { Int=Swift#164 }
+expr 45:10-45:12 Int { Int=Swift#164 }
+expr 46:12-46:12 Int { Int=Swift#164 }
+expr 46:10-46:12 Int { Int=Swift#164 }
+expr 47:12-47:12 Int { Int=Swift#164 }
+expr 47:10-47:12 Int { Int=Swift#164 }
+expr 48:12-48:12 Int { Int=Swift#164 }
+expr 48:10-48:12 Int { Int=Swift#164 }
+expr 49:12-49:12 Int { Int=Swift#164 }
+expr 49:10-49:12 Int { Int=Swift#164 }
+expr 50:13-50:13 Int { Int=Swift#164 }
+expr 50:11-50:13 Int { Int=Swift#164 }
+expr 51:13-51:13 Int { Int=Swift#164 }
+expr 51:11-51:13 Int { Int=Swift#164 }
+expr 52:13-52:13 Int { Int=Swift#164 }
+expr 52:11-52:13 Int { Int=Swift#164 }
+expr 53:13-53:13 Int { Int=Swift#164 }
+expr 53:11-53:13 Int { Int=Swift#164 }
+expr 54:13-54:13 Int { Int=Swift#164 }
+expr 54:11-54:13 Int { Int=Swift#164 }
+expr 55:13-55:13 Int { Int=Swift#164 }
+expr 55:11-55:13 Int { Int=Swift#164 }
+expr 56:13-56:13 Int { Int=Swift#164 }
+expr 56:11-56:13 Int { Int=Swift#164 }
+expr 57:13-57:13 Int { Int=Swift#164 }
+expr 57:11-57:13 Int { Int=Swift#164 }
+expr 58:13-58:13 Int { Int=Swift#164 }
+expr 58:11-58:13 Int { Int=Swift#164 }
+expr 59:13-59:13 Int { Int=Swift#164 }
+expr 59:11-59:13 Int { Int=Swift#164 }
+expr 60:13-60:13 Int { Int=Swift#164 }
+expr 60:11-60:13 Int { Int=Swift#164 }
+expr 61:13-61:13 Int { Int=Swift#164 }
+expr 61:11-61:13 Int { Int=Swift#164 }
+expr 62:13-62:13 Int { Int=Swift#164 }
+expr 62:11-62:13 Int { Int=Swift#164 }
+expr 63:13-63:13 Int { Int=Swift#164 }
+expr 63:11-63:13 Int { Int=Swift#164 }
+expr 64:13-64:13 Int { Int=Swift#164 }
+expr 64:11-64:13 Int { Int=Swift#164 }
+expr 65:13-65:13 Int { Int=Swift#164 }
+expr 65:11-65:13 Int { Int=Swift#164 }
+expr 66:13-66:13 Int { Int=Swift#164 }
+expr 66:11-66:13 Int { Int=Swift#164 }
+expr 67:13-67:13 Int { Int=Swift#164 }
+expr 67:11-67:13 Int { Int=Swift#164 }
+expr 68:13-68:13 Int { Int=Swift#164 }
+expr 68:11-68:13 Int { Int=Swift#164 }
+expr 69:13-69:13 Int { Int=Swift#164 }
+expr 69:11-69:13 Int { Int=Swift#164 }
+expr 70:13-70:13 Int { Int=Swift#164 }
+expr 70:11-70:13 Int { Int=Swift#164 }
+expr 71:13-71:13 Int { Int=Swift#164 }
+expr 71:11-71:13 Int { Int=Swift#164 }
+expr 72:23-72:23 Int { Int=Swift#164 }
+expr 74:11-74:11 Big.Type { Big=limits#0 }
+expr 74:11-74:15 Big { Big=limits#0 }
+expr 74:11-74:15 Big { Big=limits#0 }
+expr 74:9-74:15 Big { Big=limits#0 }
+expr 75:12-75:12 Edge.Type { Edge=limits#1 }
+expr 75:12-75:17 Edge { Edge=limits#1 }
+expr 75:12-75:17 Edge { Edge=limits#1 }
+expr 75:10-75:17 Edge { Edge=limits#1 }
+expr 76:98-76:98 Int { Int=Swift#164 }
+expr 77:10-77:10 Int { Int=Swift#164 }
+expr 77:13-77:13 Int { Int=Swift#164 }
+expr 77:16-77:16 Int { Int=Swift#164 }
+expr 77:19-77:19 Int { Int=Swift#164 }
+expr 77:22-77:22 Int { Int=Swift#164 }
+expr 77:25-77:25 Int { Int=Swift#164 }
+expr 77:28-77:28 Int { Int=Swift#164 }
+expr 77:31-77:31 Int { Int=Swift#164 }
+expr 77:34-77:34 Int { Int=Swift#164 }
+expr 77:37-77:37 Int { Int=Swift#164 }
+expr 77:40-77:40 Int { Int=Swift#164 }
+expr 77:44-77:44 Int { Int=Swift#164 }
+expr 77:48-77:48 Int { Int=Swift#164 }
+expr 77:52-77:52 Int { Int=Swift#164 }
+expr 77:56-77:56 Int { Int=Swift#164 }
+expr 77:60-77:60 Int { Int=Swift#164 }
+expr 77:9-77:62 (Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int) { Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 }
+expr 77:7-77:62 (Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int) { Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 }
+expr 78:92-78:92 (Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int)? { Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 Int=Swift#164 }
+decl 4:8 Big : Big.Type
+decl 5:7 f0 : Int
+decl 6:7 f1 : Int
+decl 7:7 f2 : Int
+decl 8:7 f3 : Int
+decl 9:7 f4 : Int
+decl 10:7 f5 : Int
+decl 11:7 f6 : Int
+decl 12:7 f7 : Int
+decl 13:7 f8 : Int
+decl 14:7 f9 : Int
+decl 15:7 f10 : Int
+decl 16:7 f11 : Int
+decl 17:7 f12 : Int
+decl 18:7 f13 : Int
+decl 19:7 f14 : Int
+decl 20:7 f15 : Int
+decl 21:7 f16 : Int
+decl 22:7 f17 : Int
+decl 23:7 f18 : Int
+decl 24:7 f19 : Int
+decl 25:7 f20 : Int
+decl 26:7 f21 : Int
+decl 27:7 f22 : Int
+decl 28:7 f23 : Int
+decl 29:7 f24 : Int
+decl 30:7 f25 : Int
+decl 31:7 f26 : Int
+decl 32:7 f27 : Int
+decl 33:7 f28 : Int
+decl 34:7 f29 : Int
+decl 35:7 f30 : Int
+decl 36:7 f31 : Int
+decl 37:7 f32 : Int
+decl 39:8 Edge : Edge.Type
+decl 40:7 f0 : Int
+decl 41:7 f1 : Int
+decl 42:7 f2 : Int
+decl 43:7 f3 : Int
+decl 44:7 f4 : Int
+decl 45:7 f5 : Int
+decl 46:7 f6 : Int
+decl 47:7 f7 : Int
+decl 48:7 f8 : Int
+decl 49:7 f9 : Int
+decl 50:7 f10 : Int
+decl 51:7 f11 : Int
+decl 52:7 f12 : Int
+decl 53:7 f13 : Int
+decl 54:7 f14 : Int
+decl 55:7 f15 : Int
+decl 56:7 f16 : Int
+decl 57:7 f17 : Int
+decl 58:7 f18 : Int
+decl 59:7 f19 : Int
+decl 60:7 f20 : Int
+decl 61:7 f21 : Int
+decl 62:7 f22 : Int
+decl 63:7 f23 : Int
+decl 64:7 f24 : Int
+decl 65:7 f25 : Int
+decl 66:7 f26 : Int
+decl 67:7 f27 : Int
+decl 68:7 f28 : Int
+decl 69:7 f29 : Int
+decl 70:7 f30 : Int
+decl 71:7 f31 : Int
+decl 72:7 computed : Int
+decl 74:5 big : Big
+decl 75:5 edge : Edge
+decl 76:6 f : (Int, Int, Int, Int, Int, Int, Int, Int, Int) -> Int
+decl 76:8 a0 : Int
+decl 76:17 a1 : Int
+decl 76:26 a2 : Int
+decl 76:35 a3 : Int
+decl 76:44 a4 : Int
+decl 76:53 a5 : Int
+decl 76:62 a6 : Int
+decl 76:71 a7 : Int
+decl 76:80 a8 : Int
+decl 77:5 t : (Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int)
+decl 78:5 w : (Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int)?
+decide 74:11 one initializer -> top limits#0 limits.Big : Big : Big
+  param 0 f0 default 0 : Int
+  param 1 f1 default 0 : Int
+  param 2 f2 default 0 : Int
+  param 3 f3 default 0 : Int
+  param 4 f4 default 0 : Int
+  param 5 f5 default 0 : Int
+  param 6 f6 default 0 : Int
+  param 7 f7 default 0 : Int
+  param 8 f8 default 0 : Int
+  param 9 f9 default 0 : Int
+  param 10 f10 default 0 : Int
+  param 11 f11 default 0 : Int
+  param 12 f12 default 0 : Int
+  param 13 f13 default 0 : Int
+  param 14 f14 default 0 : Int
+  param 15 f15 default 0 : Int
+  param 16 f16 default 0 : Int
+  param 17 f17 default 0 : Int
+  param 18 f18 default 0 : Int
+  param 19 f19 default 0 : Int
+  param 20 f20 default 0 : Int
+  param 21 f21 default 0 : Int
+  param 22 f22 default 0 : Int
+  param 23 f23 default 0 : Int
+  param 24 f24 default 0 : Int
+  param 25 f25 default 0 : Int
+  param 26 f26 default 0 : Int
+  param 27 f27 default 0 : Int
+  param 28 f28 default 0 : Int
+  param 29 f29 default 0 : Int
+  param 30 f30 default 0 : Int
+  param 31 f31 default 0 : Int
+  param 32 f32 default 0 : Int
+decide 75:12 one initializer -> top limits#1 limits.Edge : Edge : Edge
+  param 0 f0 default 0 : Int
+  param 1 f1 default 0 : Int
+  param 2 f2 default 0 : Int
+  param 3 f3 default 0 : Int
+  param 4 f4 default 0 : Int
+  param 5 f5 default 0 : Int
+  param 6 f6 default 0 : Int
+  param 7 f7 default 0 : Int
+  param 8 f8 default 0 : Int
+  param 9 f9 default 0 : Int
+  param 10 f10 default 0 : Int
+  param 11 f11 default 0 : Int
+  param 12 f12 default 0 : Int
+  param 13 f13 default 0 : Int
+  param 14 f14 default 0 : Int
+  param 15 f15 default 0 : Int
+  param 16 f16 default 0 : Int
+  param 17 f17 default 0 : Int
+  param 18 f18 default 0 : Int
+  param 19 f19 default 0 : Int
+  param 20 f20 default 0 : Int
+  param 21 f21 default 0 : Int
+  param 22 f22 default 0 : Int
+  param 23 f23 default 0 : Int
+  param 24 f24 default 0 : Int
+  param 25 f25 default 0 : Int
+  param 26 f26 default 0 : Int
+  param 27 f27 default 0 : Int
+  param 28 f28 default 0 : Int
+  param 29 f29 default 0 : Int
+  param 30 f30 default 0 : Int
+  param 31 f31 default 0 : Int
+literal 5:12 0
+literal 6:12 1
+literal 7:12 2
+literal 8:12 3
+literal 9:12 4
+literal 10:12 5
+literal 11:12 6
+literal 12:12 7
+literal 13:12 8
+literal 14:12 9
+literal 15:13 10
+literal 16:13 11
+literal 17:13 12
+literal 18:13 13
+literal 19:13 14
+literal 20:13 15
+literal 21:13 16
+literal 22:13 17
+literal 23:13 18
+literal 24:13 19
+literal 25:13 20
+literal 26:13 21
+literal 27:13 22
+literal 28:13 23
+literal 29:13 24
+literal 30:13 25
+literal 31:13 26
+literal 32:13 27
+literal 33:13 28
+literal 34:13 29
+literal 35:13 30
+literal 36:13 31
+literal 37:13 32
+literal 40:12 0
+literal 41:12 1
+literal 42:12 2
+literal 43:12 3
+literal 44:12 4
+literal 45:12 5
+literal 46:12 6
+literal 47:12 7
+literal 48:12 8
+literal 49:12 9
+literal 50:13 10
+literal 51:13 11
+literal 52:13 12
+literal 53:13 13
+literal 54:13 14
+literal 55:13 15
+literal 56:13 16
+literal 57:13 17
+literal 58:13 18
+literal 59:13 19
+literal 60:13 20
+literal 61:13 21
+literal 62:13 22
+literal 63:13 23
+literal 64:13 24
+literal 65:13 25
+literal 66:13 26
+literal 67:13 27
+literal 68:13 28
+literal 69:13 29
+literal 70:13 30
+literal 71:13 31
+literal 77:10 0
+literal 77:13 1
+literal 77:16 2
+literal 77:19 3
+literal 77:22 4
+literal 77:25 5
+literal 77:28 6
+literal 77:31 7
+literal 77:34 8
+literal 77:37 9
+literal 77:40 10
+literal 77:44 11
+literal 77:48 12
+literal 77:52 13
+literal 77:56 14
+literal 77:60 15

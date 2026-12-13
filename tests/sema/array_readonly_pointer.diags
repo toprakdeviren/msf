@@ -1,0 +1,2 @@
+== tests/sema/array_readonly_pointer.swift
+tests/sema/array_readonly_pointer.swift:11:28: error: cannot convert value of type '[UInt8]' to expected argument type 'UnsafeMutablePointer<UInt8>'

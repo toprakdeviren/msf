@@ -1,0 +1,3 @@
+== tests/sema/sdk_protocol_conformance.swift
+tests/sema/sdk_protocol_conformance.swift:2:7: error: type 'F' does not conform to protocol 'NSCoding'
+tests/sema/sdk_protocol_conformance.swift:4:7: error: type 'H' does not conform to protocol 'NSCopying'

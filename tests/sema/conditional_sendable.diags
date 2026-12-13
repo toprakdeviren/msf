@@ -1,0 +1,4 @@
+== tests/sema/conditional_sendable.swift
+tests/sema/conditional_sendable.swift:7:1: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type '[Int]', consider removing it
+tests/sema/conditional_sendable.swift:9:1: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'Box<Int>', consider removing it
+tests/sema/conditional_sendable.swift:11:1: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'Free<NS>', consider removing it

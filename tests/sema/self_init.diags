@@ -1,0 +1,3 @@
+== tests/sema/self_init.swift
+tests/sema/self_init.swift:3:7: error: class 'E' has no initializers
+tests/sema/self_init.swift:3:64: error: missing argument for parameter 'q' in call

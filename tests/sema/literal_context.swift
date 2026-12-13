@@ -1,0 +1,9 @@
+let t: (UInt32, UInt8) = (1, 2)
+let a: [(UInt32, UInt32)] = [(1, 2), (3, 4)]
+let x: (a: UInt16, b: Int8) = (a: 1, b: 2)
+let a2 = UInt32(0x21)
+typealias Q = UInt32
+let b2 = Q(5)
+let c2 = Double(1)
+let d2 = String(5)
+let e2 = Character("x")

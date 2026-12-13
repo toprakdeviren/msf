@@ -1,0 +1,3 @@
+== tests/sema/value_into_function.swift
+tests/sema/value_into_function.swift:4:7: error: cannot convert value of type 'Int' to expected argument type '() -> Int'
+tests/sema/value_into_function.swift:5:7: error: cannot convert value of type 'Int' to expected argument type '() -> Int'

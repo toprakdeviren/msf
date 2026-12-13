@@ -1,0 +1,4 @@
+== tests/sema/pack_shapes.swift
+tests/sema/pack_shapes.swift:6:8: error: pack expansion requires that 'each A' and 'each B' have the same shape
+tests/sema/pack_shapes.swift:12:12: error: pack expansion requires that 'each A' and 'each B' have the same shape
+tests/sema/pack_shapes.swift:13:12: error: pack expansion requires that 'each A' and 'each A' have the same shape

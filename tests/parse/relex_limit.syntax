@@ -1,0 +1,4 @@
+-- Only the first slash not yet lexed as a regex is hinted in each pass.
+start file
+rule file -> node File = regex* (hint &split '/')? (!eof any)* eof
+rule regex = regex_begin regex_text* regex_end ';'

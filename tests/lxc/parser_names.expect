@@ -1,0 +1,10 @@
+lx: node_count.syntax:3: node kind '_COUNT' is reserved: the generated headers name their own enumerators _COUNT and _NONE
+exit 2
+lx: field_none.syntax:3: field '_NONE' is reserved: the generated headers name their own enumerators _COUNT and _NONE
+exit 2
+lx: field_dotted.syntax:3: field 'a.b' has a '.': it becomes part of a C name (letters, digits and '_')
+exit 2
+lx: node_dotted.syntax:3: node kind 'A.B' has a '.': it becomes part of a C name (letters, digits and '_')
+exit 2
+lx: group_dotted.syntax:5: node kind 'X.Y' has a '.': it becomes part of a C name (letters, digits and '_')
+exit 2

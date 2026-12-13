@@ -1,0 +1,4 @@
+== tests/sema/inits_more.swift
+tests/sema/inits_more.swift:5:10: error: incorrect argument label in call (have 'y:', expected 'x:')
+tests/sema/inits_more.swift:8:12: error: incorrect argument label in call (have 'w:', expected 'v:')
+tests/sema/inits_more.swift:9:58: error: designated initializer for 'E' cannot delegate (with 'self.init'); did you mean this to be a convenience initializer?

@@ -1,0 +1,5 @@
+== tests/sema/conditions.swift
+tests/sema/conditions.swift:2:31: error: type 'Int' cannot be used as a boolean; test for '!= 0' instead
+tests/sema/conditions.swift:3:4: error: type 'Int' cannot be used as a boolean; test for '!= 0' instead
+tests/sema/conditions.swift:4:7: error: type 'Int' cannot be used as a boolean; test for '!= 0' instead
+tests/sema/conditions.swift:6:4: error: cannot convert value of type 'String' to expected condition type 'Bool'

@@ -1,0 +1,3 @@
+== tests/sema/generic_literal_only.swift
+tests/sema/generic_literal_only.swift:2:17: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/generic_literal_only.swift:7:17: error: cannot convert value of type 'Int' to specified type 'String'

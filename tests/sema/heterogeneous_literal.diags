@@ -1,0 +1,6 @@
+== tests/sema/heterogeneous_literal.swift
+tests/sema/heterogeneous_literal.swift:1:10: error: heterogeneous collection literal could only be inferred to '[Any]'; add explicit type annotation if this is intentional
+tests/sema/heterogeneous_literal.swift:6:10: error: heterogeneous collection literal could only be inferred to '[Any]'; add explicit type annotation if this is intentional
+tests/sema/heterogeneous_literal.swift:8:10: error: heterogeneous collection literal could only be inferred to '[String : Any]'; add explicit type annotation if this is intentional
+tests/sema/heterogeneous_literal.swift:12:10: error: heterogeneous collection literal could only be inferred to '[AnyHashable : String]'; add explicit type annotation if this is intentional
+tests/sema/heterogeneous_literal.swift:13:10: error: heterogeneous collection literal could only be inferred to '[AnyHashable : Any]'; add explicit type annotation if this is intentional

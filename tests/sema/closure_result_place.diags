@@ -1,0 +1,4 @@
+== tests/sema/closure_result_place.swift
+tests/sema/closure_result_place.swift:2:51: error: cannot convert value of type 'C' to closure result type 'Self'
+tests/sema/closure_result_place.swift:3:33: error: cannot convert value of type 'Int' to closure result type 'String'
+tests/sema/closure_result_place.swift:4:44: error: cannot convert value of type 'D' to closure result type 'Self'

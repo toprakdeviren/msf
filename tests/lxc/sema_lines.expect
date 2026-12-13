@@ -1,0 +1,49 @@
+exit 0
+exit 0
+exit 0
+exit 0
+exit 0
+exit 0
+exit 0
+0
+exit 0
+exit 0
+3
+lx: sema/19-conditional.scope:6: 'test' is no node kind of spec/swift/parser
+exit 2
+lx: sema/99-probe.scope:1: `names` is written once
+exit 2
+lx: sema/99-probe.scope:1: `memberwise` is written once
+exit 2
+lx: sema/99-probe.scope:1: `builder` is written once
+exit 2
+lx: sema/16-access-signature.scope:13: levels: one default
+exit 2
+lx: sema/99-probe.scope:1: 'node' is said twice
+exit 2
+lx: sema/99-probe.scope:1: 'and' is said twice
+exit 2
+lx: sema/99-probe.scope:1: rank by: 'plain' is said twice
+exit 2
+lx: sema/06-conformance.scope:23: witness: parameter, alias, nested, inferred, raw or default, each once
+exit 2
+lx: sema/99-probe.scope:1: when convert: nothing after the result
+exit 2
+lx: sema/02-types.scope:58: single: 'grapheme' or 'scalar', one for each of as's after the first
+exit 2
+lx: sema/02-types.scope:387: operators: more than 4 spellings with a diag of their own
+exit 2
+lx: sema/02-types.scope:387: no diag no_such_diag (declared before it is used)
+exit 2
+lx: sema/99-probe.scope:1: relation 'contains' is written twice
+exit 2
+lx: sema/99-probe.scope:255: more than 256 relations
+exit 2
+lx: sema/02-types.scope:64: radix: pairs of prefix and base
+exit 2
+lx: sema/02-types.scope:64: radix: base must be a whole number in 2..36
+exit 2
+lx: sema/02-types.scope:64: radix: base must be in 2..36
+exit 2
+lx: sema/02-types.scope:64: radix: prefix '0x' is written twice
+exit 2

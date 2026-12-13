@@ -1,0 +1,4 @@
+== tests/sema/nested_types.swift
+tests/sema/nested_types.swift:10:25: error: cannot convert value of type 'String' to specified type 'Unicode.Scalar'
+tests/sema/nested_types.swift:11:25: error: cannot convert value of type 'Int' to specified type 'Unicode.Scalar'
+tests/sema/nested_types.swift:21:15: error: cannot convert value of type 'Outer2.Iterator' to specified type 'Int'

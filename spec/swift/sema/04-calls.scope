@@ -1,0 +1,62 @@
+-- ── Calls: the candidates that take the arguments ───────────────────────────
+-- `func f(_ x: Int, y: Int = 0, z: Int...)`: a parameter's label is its first name (`label`,
+-- the only one when it has one: `x: Int` is labeled x), none when that is `_`
+-- A parameter: with a default, taking many (`Int...`, `repeat each T`), inout, taking a closure
+-- (its type a function's: `() -> Int`, `@escaping () -> Int`) that it keeps (`@escaping`), or
+-- not known what it does with `self` (`Task`'s `operation`: `@_implicitSelfCapture`, which the
+-- interfaces leave out; it is `sending @isolated(any)`)
+fact defaulted default
+fact variadic '...' in type 'repeat'
+fact inout_param in type own 'inout'
+fact function_type is FunctionType
+fact takes_closure has function_type
+fact escaping_param in type 'escaping'
+fact self_unknown in type 'sending' 'isolated'
+-- `@autoclosure () -> Bool`: its argument a Bool (`assert(x > 0)`, `a && b`, `x ?? 0`)
+fact autoclosure_param in type 'autoclosure'
+-- `xs: Int...`: in the body an [Int] (not a pack's `repeat each T`)
+fact collected '...'
+-- `case pair(Int, b: String)`: what a case takes (`.pair(1, b: "")`, `.pair(let a, let s)`)
+signature EnumElement params TupleTypeElement names any default defaulted
+signature SubscriptDecl params Param label twice name default defaulted variadic variadic inout inout_param
+  closure takes_closure escaping escaping_param unknown self_unknown byname autoclosure_param
+  collected collected opaque
+signature Func, Init params Param label default defaulted variadic variadic inout inout_param
+  closure takes_closure escaping escaping_param unknown self_unknown byname autoclosure_param
+  collected collected opaque
+diag call_label "incorrect argument label in call (have '{name}', expected '{other}')"
+diag call_labels "incorrect argument labels in call (have '{name}', expected '{other}')"
+diag call_missing_label "missing argument label '{name}' in call"
+diag call_missing_labels "missing argument labels '{name}' in call"
+diag call_extra_label "extraneous argument label '{name}' in call"
+diag call_extra_labels "extraneous argument labels '{name}' in call"
+diag call_missing "missing argument for parameter {name} in call"
+diag call_missing_many "missing arguments for parameters {name} in call"
+diag call_order "argument '{name}' must precede argument '{other}'"
+diag call_nothing "argument passed to call that takes no arguments"
+diag call_extra "extra argument '{name}' in call"
+diag call_extra_unlabeled "extra argument in call"
+-- a case's pattern may leave its labels out (`case .uniform(let r, let g)` of `uniform(r:g:)`);
+-- a label that begins with `_` (`RawSpan(_unsafeBytes:)`) names an API the interface files leave out
+call Call, Subscript, Interpolation Arg label unlabeled CaseLabel, CaseCondition, CaseItem, Catch, CatchItem
+  within BindingPattern, Tuple, Arg, Call, Postfix hidden "_"
+-- `cheapest`: where several callees fail and one only has its labels wrong (every argument
+-- there, `min(x: 1, y: 2)` of `min(_:_:)`), that one's diagnostic is the call's: swiftc fixes the
+-- labels before it adds or drops an argument
+diag call_no_exact "no exact matches in call to global function '{name}'"
+when mismatch several outermost -> call_no_exact at callee
+when mismatch differ left one alone -> call_missing_label at argument cheapest
+when mismatch differ left one -> call_missing_label at paren cheapest
+when mismatch differ left -> call_missing_labels at paren cheapest
+when mismatch differ dropped one -> call_extra_label at paren cheapest
+when mismatch differ dropped -> call_extra_labels at paren cheapest
+when mismatch differ one -> call_label at paren cheapest
+when mismatch differ -> call_labels at paren cheapest
+when mismatch order -> call_order at argument
+when mismatch nothing -> call_nothing at argument
+when mismatch missing many -> call_missing_many at paren
+when mismatch missing -> call_missing at argument
+when mismatch extra labeled -> call_extra at argument
+when mismatch extra -> call_extra_unlabeled at argument
+trailing Trailing LabeledClosure label forward
+

@@ -1,0 +1,8 @@
+== tests/sema/swiftc_parity_warnings.swift
+tests/sema/swiftc_parity_warnings.swift:16:3: warning: 'currentDeprecated()' is deprecated: current
+tests/sema/swiftc_parity_warnings.swift:21:13: warning: forced cast from 'Int?' to 'Int' only unwraps optionals; did you mean to use '!'?
+tests/sema/swiftc_parity_warnings.swift:33:10: warning: protocol 'RefineParent' should be declared to refine 'RefineExtra' due to a same-type constraint on 'Self'
+tests/sema/swiftc_parity_warnings.swift:33:10: warning: protocol 'RefineParent' should be declared to refine 'RefineSub' due to a same-type constraint on 'Self'
+tests/sema/swiftc_parity_warnings.swift:36:10: warning: protocol 'RefineChild' should be declared to refine 'RefineExtra' due to a same-type constraint on 'Self'
+tests/sema/swiftc_parity_warnings.swift:36:10: warning: protocol 'RefineChild' should be declared to refine 'RefineSub' due to a same-type constraint on 'Self'
+tests/sema/swiftc_parity_warnings.swift:48:8: warning: instance method 'summryText' nearly matches defaulted requirement 'summaryText' of protocol 'Summarizable'

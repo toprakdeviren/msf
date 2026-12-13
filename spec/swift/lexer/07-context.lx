@@ -1,0 +1,19 @@
+-- ═══════════════════════════════════════════════════════════════════════════
+-- 7. Context: what a rule may ask besides its own bytes
+-- ═══════════════════════════════════════════════════════════════════════════
+
+predicate content_start = before is (bof | bof bom)
+predicate line_start    = before is (bof | bof bom | line_break)
+
+-- Operator binding. left_bound looks before the match, right_bound after it.
+predicate left_bound  = not before is (bof | bof bom | separates_left | '*/')
+predicate right_bound = (after is '.' and not left_bound)
+                     or not after is (eof | separates_right | '.' | '//' | '/*')
+
+table fixity
+  left_bound and right_bound          -> binary_unspaced
+  not left_bound and not right_bound  -> binary_spaced
+  right_bound                         -> prefix
+  left_bound                          -> postfix
+
+

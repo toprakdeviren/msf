@@ -1,0 +1,104 @@
+-- ── What may change (swiftc: CSDiagnostics.cpp AssignmentFailure, TypeCheckStorage.cpp) ──
+-- An assignment writes its left side, an operator its inout operand (`+=`), a mutating member its
+-- base, a call its inout argument (`f(&x)`); a member or a subscript of a value type writes the
+-- value it is a member of (not a static one, not a `nonmutating` one: `a[0] = 1`). A value
+-- is a variable by its words (`var`, `inout`; a parameter type's `inout`), else a constant; with
+-- accessors, get-only unless one sets. A property wrapper's setter (`@State`: `@` and a capital)
+-- and a `nonmutating` one may change it through a constant: not known. A closure's parameter is
+-- as the function type the closure expects says (`inout`); with no type written, not known where
+-- it expects none; `$0` is immutable. An initializer sets its type's constants; a constant
+-- declared with no value is set once. `self` (a bare member is on it) may change in an
+-- initializer, in a mutating or consuming function, in a setter or an observer; in a closure,
+-- not known
+diag assign_value "cannot assign to value: '{name}' is a 'let' constant"
+diag assign_property "cannot assign to property: '{name}' is a 'let' constant"
+diag assign_getonly "cannot assign to property: '{name}' is a get-only property"
+diag operator_let "left side of mutating operator isn't mutable: '{name}' is a 'let' constant"
+diag operator_getonly "left side of mutating operator isn't mutable: '{name}' is a get-only property"
+diag member_let "cannot use mutating member on immutable value: '{name}' is a 'let' constant"
+diag assign_immutable "cannot assign to value: '{name}' is immutable"
+diag assign_property_immutable "cannot assign to property: '{name}' is immutable"
+diag operator_immutable "left side of mutating operator isn't mutable: '{name}' is immutable"
+diag member_immutable "cannot use mutating member on immutable value: '{name}' is immutable"
+diag member_getonly "cannot use mutating member on immutable value: '{name}' is a get-only property"
+diag assign_subscript "cannot assign through subscript: '{name}' is a 'let' constant"
+diag assign_subscript_getonly "cannot assign through subscript: '{name}' is a get-only property"
+diag assign_subscript_immutable "cannot assign through subscript: '{name}' is immutable"
+diag pass_let "cannot pass immutable value as inout argument: '{name}' is a 'let' constant"
+diag pass_getonly "cannot pass immutable value as inout argument: '{name}' is a get-only property"
+diag pass_immutable "cannot pass immutable value as inout argument: '{name}' is immutable"
+fact variable 'inout' words 'var' 'inout'
+fact unsure words 'nonmutating' attributed Attribute property_wrapper macro_decl
+fact settable in accessors 'set' 'willSet' 'didSet' '_modify' 'mutate'
+fact closure_param is ClosureHead
+fact mutating 'mutating'
+fact nonmutating in accessors 'nonmutating'
+fact changes_self 'mutating' 'consuming' 'set' 'willSet' 'didSet' '_modify' 'mutate'
+-- `\S.x`, `\S.a.b`: a key path of its root and its last member's value (swiftc: CSApply.cpp,
+-- the key path's kind). Writable when every member is a variable that is stored or that sets
+-- (`let` and get-only ones read-only); a member of a class writable makes it one through a
+-- reference from there (`\C.s.x`, a `let` struct in a class), a member that is not writable
+-- read-only again. Where a KeyPath is expected (`let k: KeyPath<S, Int> = \S.x`; `PartialKeyPath<S>`
+-- and `AnyKeyPath` too; a function: `xs.map(\S.x)`), it is one. A rootless `\.x` takes its root from
+-- that place; `x[keyPath: kp]` is kp's value; a part may be a tuple's element, `self`, `!` (as
+-- writable as what is before), `?` (read-only, its value optional once) or a subscript
+-- A subscript is a member too: one with no accessors written (the interfaces leave `get set` out)
+-- sets
+fact subscript_member is SubscriptDecl
+-- `let e = \.x`: no root written, no place to take it from (`let a: Any = \.x`: one that gives none)
+diag keypath_rootless "cannot infer key path type from context; consider explicitly specifying a root type"
+-- `let a: AnyKeyPath = \.x`, `return \.x` where an AnyKeyPath is: swiftc says the written type
+-- (an argument's, an assignment's, an optional's: as above)
+diag keypath_erased_root "'AnyKeyPath' does not provide enough context for root type to be inferred; consider explicitly specifying a root type"
+-- a method is no part of a path (`\S.f`, a dynamic member `x.f` of a subscript that takes a key path);
+-- a dynamic member of a subscript that takes a `WritableKeyPath` is one that sets
+diag keypath_method inner "key path cannot refer to instance method '{name}'"
+diag keypath_dynamic_method "dynamic key path member lookup cannot refer to instance method '{name}'"
+-- a dynamic member of a subscript that takes a `ReferenceWritableKeyPath`, on a struct
+diag keypath_reference_root "referencing property '{name}' on '{other}' requires it to be a class type"
+-- `xs.map(\.name)` where the function's result is to be an Int: the path's value does not convert
+diag keypath_value outer "key path value type '{name}' cannot be converted to contextual type '{other}'"
+converts KeyPath name reports keypath_value values 'struct' 'enum'
+-- `xs.sorted(by: \.x)`: a function of two parameters (of none) is no key path's
+diag keypath_multiparam "cannot convert key path into a multi-argument function type '{name}'"
+keypath KeyPath types "KeyPath" "WritableKeyPath" "ReferenceWritableKeyPath"
+  members value indexed subscript_member writable variable but computed or settable reference 'class' 'actor'
+  erased "PartialKeyPath" "AnyKeyPath" function keypath_multiparam applied "keyPath" plain chain_plain
+  rootless keypath_rootless erased keypath_erased_root in Binding, Return, Block, Accessors
+  method instance_func diag keypath_method keypath_dynamic_method
+  unsettable assign_property assign_getonly keypath_reference_root
+fact a_closure is Closure
+context initializing in Init
+writes assigned first Infix with Assign
+writes operated inout
+writes mutated base mutating
+writes passed argument InOut
+writes passed operand InOut
+writes through 'struct' 'enum' but static nonmutating
+writes expected closure_param
+writes enclosing
+check writes but unsure closure_param a_closure
+  settable -> none
+  changes_self -> none
+  init -> none
+  initializing member -> none
+  computed assigned subscripted -> assign_subscript_getonly
+  computed assigned -> assign_getonly
+  computed operated -> operator_getonly
+  computed passed -> pass_getonly
+  computed -> member_getonly
+  variable -> none
+  assigned implicit subscripted -> assign_subscript_immutable
+  assigned implicit through -> assign_property_immutable
+  assigned implicit -> assign_immutable
+  operated implicit -> operator_immutable
+  mutated implicit -> member_immutable
+  passed implicit -> pass_immutable
+  assigned subscripted -> assign_subscript
+  assigned member -> assign_property
+  assigned stored but valued -> none
+  assigned through -> assign_property
+  assigned -> assign_value
+  operated -> operator_let
+  passed -> pass_let
+  -> member_let

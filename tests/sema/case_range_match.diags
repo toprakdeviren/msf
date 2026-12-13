@@ -1,0 +1,2 @@
+== tests/sema/case_range_match.swift
+tests/sema/case_range_match.swift:4:47: error: expression pattern of type 'ClosedRange<String>' cannot match values of type 'Int'

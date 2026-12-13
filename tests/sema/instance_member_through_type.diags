@@ -1,0 +1,2 @@
+== tests/sema/instance_member_through_type.swift
+tests/sema/instance_member_through_type.swift:14:32: error: cannot convert value of type '(Int) -> Int' to specified type '(String) -> Int'

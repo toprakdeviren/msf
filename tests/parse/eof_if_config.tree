@@ -1,0 +1,13 @@
+(File
+  (Var
+    'let'
+    (Binding
+      'x'
+      (Initializer
+        (Closure
+          (IfConfig
+            (Condition 'A')))))))
+tests/parse/eof_if_config.swift:3:1: error: expected #else or #endif at end of conditional compilation block
+tests/parse/eof_if_config.swift:3:1: error: expected '}' at end of closure
+tests/parse/eof_if_config.swift:3:1: error: expected #else or #endif at end of conditional compilation block
+tests/parse/eof_if_config.swift:3:1: error: expected '}' at end of closure

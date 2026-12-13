@@ -1,0 +1,2 @@
+== tests/sema/result_builder_return.swift
+tests/sema/result_builder_return.swift:9:34: error: cannot convert return expression of type 'Int' to return type 'String'

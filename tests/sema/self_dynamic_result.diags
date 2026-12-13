@@ -1,0 +1,7 @@
+== tests/sema/self_dynamic_result.swift
+tests/sema/self_dynamic_result.swift:9:39: error: cannot convert value of type 'Self' to specified type 'Int'
+tests/sema/self_dynamic_result.swift:10:48: error: cannot convert value of type 'Self' to specified type 'Int'
+tests/sema/self_dynamic_result.swift:11:62: error: cannot convert value of type 'Self' to specified type 'String'
+tests/sema/self_dynamic_result.swift:12:67: error: cannot convert value of type 'String' to specified type 'Int'
+tests/sema/self_dynamic_result.swift:14:56: error: cannot convert value of type 'Self' to specified type 'Int'
+tests/sema/self_dynamic_result.swift:15:52: error: cannot convert value of type 'Plain' to specified type 'Int'

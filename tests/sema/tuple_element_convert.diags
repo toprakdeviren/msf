@@ -1,0 +1,3 @@
+== tests/sema/tuple_element_convert.swift
+tests/sema/tuple_element_convert.swift:4:21: error: cannot convert value of type '(Int, String)' to specified type '(Int, Int)'
+tests/sema/tuple_element_convert.swift:5:35: error: cannot convert value of type '(String, String)' to specified type '(String, Int)'

@@ -1,0 +1,13 @@
+== tests/sema/effects.swift
+tests/sema/effects.swift:12:7: error: call can throw but is not marked with 'try'
+tests/sema/effects.swift:15:9: error: call can throw, but it is not marked with 'try' and the error is not handled
+tests/sema/effects.swift:22:7: error: call can throw, but it is not marked with 'try' and the error is not handled
+tests/sema/effects.swift:23:7: error: errors thrown from here are not handled
+tests/sema/effects.swift:28:9: error: call can throw but is not marked with 'try'
+tests/sema/effects.swift:31:9: error: errors thrown from here are not handled
+tests/sema/effects.swift:36:7: error: 'async' call in a function that does not support concurrency
+tests/sema/effects.swift:40:7: error: expression is 'async' but is not marked with 'await'
+tests/sema/effects.swift:42:7: error: expression is 'async' but is not marked with 'await'
+tests/sema/effects.swift:49:23: error: call can throw but is not marked with 'try'
+tests/sema/effects.swift:51:18: error: call can throw but is not marked with 'try'
+tests/sema/effects.swift:54:18: error: call can throw, but it is not marked with 'try' and the error is not handled

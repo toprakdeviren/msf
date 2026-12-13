@@ -1,0 +1,14 @@
+-- Non-ASCII fallback longer than a scalar: must stop the well-formed plain run.
+lines nl
+pattern nl = U+000A
+class every = scalar except U+000A
+token w
+token y
+token newline
+token eof
+
+mode code
+  every                   -> emit w merge
+  'é' 'é'       fallback  -> emit y
+  nl                      -> emit newline
+  eof                     -> emit eof

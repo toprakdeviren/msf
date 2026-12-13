@@ -1,0 +1,4 @@
+== tests/sema/ternary_literal_mismatch.swift
+tests/sema/ternary_literal_mismatch.swift:3:15: error: result values in '? :' expression have mismatching types 'String' and 'Int'
+tests/sema/ternary_literal_mismatch.swift:4:15: error: result values in '? :' expression have mismatching types 'Int' and 'String'
+tests/sema/ternary_literal_mismatch.swift:5:15: error: result values in '? :' expression have mismatching types 'Bool' and 'Int'

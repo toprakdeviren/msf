@@ -1,0 +1,3 @@
+== tests/sema/alias_witness_sugar.swift
+tests/sema/alias_witness_sugar.swift:5:52: error: cannot convert return expression of type 'IntStyle<Int>.Input' (aka 'Int') to return type 'String'
+tests/sema/alias_witness_sugar.swift:6:37: error: cannot convert value of type 'Range<Int>.Element' (aka 'Int') to specified type 'String'

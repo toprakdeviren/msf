@@ -1,0 +1,1 @@
+lx: tests/lx/keyword_count.lx:16:3: keyword '_COUNT' is reserved: the generated headers name their own enumerators _COUNT and _NONE (at '_COUNT')

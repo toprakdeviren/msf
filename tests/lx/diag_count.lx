@@ -1,0 +1,17 @@
+-- A diagnostic becomes part of a C name (PREFIXD_NAME): the generated header's own _COUNT is
+-- refused where it is declared.
+
+lines nl
+
+token word
+token newline
+token eof
+
+pattern nl = U+000A
+
+diag _COUNT error "counted"
+
+mode code
+  'a'+ -> emit word, diag _COUNT at start
+  nl   -> emit newline
+  eof  -> emit eof

@@ -1,0 +1,10 @@
+typecheck	tests/frontend/App/main.swift tests/frontend/App/broken.swift
+parse	-parse tests/frontend/App/broken.swift
+lex	-lex tests/frontend/App/broken.swift
+dump-parse	-dump-parse tests/frontend/Shapes/Shapes.swift
+clean	-module-name Shapes tests/frontend/Shapes/Shapes.swift
+unknown-option	-bogus tests/frontend/Shapes/Shapes.swift
+no-files	-parse
+missing-file	tests/cli/no-such-file.swift
+sdk-typecheck	-sdk build/sdk/macos tests/frontend/App/main.swift
+sdk-dump-types	-sdk build/sdk/macos -dump-types tests/frontend/Shapes/Shapes.swift

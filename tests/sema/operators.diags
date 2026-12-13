@@ -1,0 +1,6 @@
+== tests/sema/operators.swift
+tests/sema/operators.swift:8:4: error: cannot find operator '++' in scope; did you mean '+= 1'?
+tests/sema/operators.swift:9:4: error: cannot find operator '--' in scope; did you mean '-= 1'?
+tests/sema/operators.swift:11:8: error: cannot find operator '^^' in scope
+tests/sema/operators.swift:12:8: error: '+' is not a postfix unary operator
+tests/sema/operators.swift:13:7: error: '<' is not a prefix unary operator

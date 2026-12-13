@@ -1,0 +1,5 @@
+== tests/sema/empty_collection_call.swift
+tests/sema/empty_collection_call.swift:1:14: error: cannot convert value of type '[String : Int]' to specified type 'Int'
+tests/sema/empty_collection_call.swift:2:14: error: cannot convert value of type '[String : Int]' to specified type 'Int'
+tests/sema/empty_collection_call.swift:3:14: error: cannot convert value of type 'Set<Int>' to specified type 'Int'
+tests/sema/empty_collection_call.swift:4:14: error: cannot convert value of type '[Int : [Int]]' to specified type 'Int'

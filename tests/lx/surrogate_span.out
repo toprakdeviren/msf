@@ -1,0 +1,7 @@
+   0    1:1    pos=0     len=3    edge                                              '퟿'
+   1    1:4    pos=3     len=3    edge                                              ''
+   2    1:7    pos=6     len=3    surrogate_bytes                                   '\xED\xA0\x80'
+   3    1:10   pos=9     len=3    surrogate_bytes                                   '\xED\xBF\xBF'
+   4    1:13   pos=12    len=1    newline                                           '\n'
+   5    2:1    pos=13    len=0    eof                                               ''
+-- 13 bytes, valid UTF-8: no, plain runs skipped 0 bytes

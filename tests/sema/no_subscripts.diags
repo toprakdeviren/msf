@@ -1,0 +1,3 @@
+== tests/sema/no_subscripts.swift
+tests/sema/no_subscripts.swift:21:11: error: value of type 'Int' has no subscripts
+tests/sema/no_subscripts.swift:23:14: error: value of type 'S0' has no subscripts

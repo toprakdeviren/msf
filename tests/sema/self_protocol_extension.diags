@@ -1,0 +1,6 @@
+== tests/sema/self_protocol_extension.swift
+tests/sema/self_protocol_extension.swift:4:22: error: cannot convert return expression of type 'S' to return type 'Self'
+tests/sema/self_protocol_extension.swift:5:27: error: cannot convert value of type 'Self' to specified type 'Int'
+tests/sema/self_protocol_extension.swift:6:17: error: cannot convert return expression of type 'S' to return type 'Self'
+tests/sema/self_protocol_extension.swift:9:41: error: cannot convert return expression of type 'String' to return type 'T'
+tests/sema/self_protocol_extension.swift:10:51: error: cannot convert return expression of type 'String' to return type 'T'

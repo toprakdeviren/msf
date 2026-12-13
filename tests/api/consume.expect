@@ -1,0 +1,17 @@
+tests/api/sample.swift:5:16: error: cannot convert value of type 'String' to specified type 'Int'
+decision node=17 chosen=Swift.Collection.map(_:) : ((Self.Element) throws -> T) -> [T] type=((Double) -> Double) -> [Double]
+decision node=20 chosen=Swift.Double.*(lhs:rhs:) : (Double, Double) -> Double type=(Double, Double) -> Double
+decision node=30 chosen=sample.scale(_:by:) : ([Double], Double) -> [Double] type=([Double], Double) -> [Double]
+decision node=46 chosen=Swift.Sequence.reduce(_:_:) : (Result, (Result, Self.Element) throws -> Result) -> Result type=(Double, (Double, Double) throws -> Double) throws -> Double
+decision node=49 chosen=Swift.Double.+(lhs:rhs:) : (Double, Double) -> Double type=(Double, Double) -> Double
+decision node=59 chosen=Swift.??(optional:defaultValue:) : (T?, () throws -> T) -> T type=(consuming Double?, () throws -> Double) throws -> Double
+decision node=62 chosen=Swift.DefaultStringInterpolation.appendInterpolation(_:) : (T) -> () type=(Double) -> ()
+conversion node=51 kind=4 Double -> Double?
+conversion node=51 kind=0 Double -> Double
+literal node=9 kind=0 value=2
+literal node=31 kind=0 value=1
+literal node=32 kind=0
+literal node=33 kind=2
+literal node=48 kind=0 value=0
+literal node=60 kind=0 value=0
+literal node=63 kind=1

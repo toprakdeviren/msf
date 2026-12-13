@@ -1,0 +1,5 @@
+== tests/sema/member_of_parameter_result.swift
+tests/sema/member_of_parameter_result.swift:10:15: error: cannot convert value of type '[String]' to specified type 'Int'
+tests/sema/member_of_parameter_result.swift:11:15: error: cannot convert value of type '[Int]' to specified type 'Int'
+tests/sema/member_of_parameter_result.swift:12:15: error: cannot convert value of type '[String]' to specified type 'Int'
+tests/sema/member_of_parameter_result.swift:13:39: error: value of type 'Int' has no member 'missing'

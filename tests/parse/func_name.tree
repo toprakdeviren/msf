@@ -1,0 +1,27 @@
+(File
+  (TypeDecl
+    'struct'
+    'A'
+    (Members
+      (Error
+        (Modifier 'public'))
+      (Var
+        'var'
+        (Binding
+          'x'
+          (Initializer '1')))
+      (Func
+        'var'
+        (Params)
+        (Block))
+      (Error)
+      (Func
+        '1'
+        (Params)
+        (Block))))
+  (Error))
+tests/parse/func_name.swift:5:3: error: keyword 'var' cannot be used as an identifier here
+tests/parse/func_name.swift:6:8: error: keyword 'var' cannot be used as an identifier here
+tests/parse/func_name.swift:8:3: error: keyword 'func' cannot be used as an identifier here
+tests/parse/func_name.swift:8:8: error: function name can only start with a letter or underscore, not a number
+tests/parse/func_name.swift:11:1: error: expected identifier in function declaration

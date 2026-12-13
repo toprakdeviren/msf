@@ -1,0 +1,6 @@
+   0    1:1    pos=0     len=70   long                                              'abcdefghijabcdefghijabcdefghijabcdefghij…'
+   1    1:71   pos=70    len=1    newline                                           '\n'
+   2    2:1    pos=71    len=2    word                                              'ab'
+   3    2:3    pos=73    len=1    newline                                           '\n'
+   4    3:1    pos=74    len=0    eof                                               ''
+-- 74 bytes, valid UTF-8: yes, plain runs skipped 0 bytes

@@ -1,0 +1,4 @@
+== tests/sema/implicit_return.swift
+tests/sema/implicit_return.swift:2:17: error: cannot convert return expression of type 'Int' to return type 'String'
+tests/sema/implicit_return.swift:3:22: error: cannot convert return expression of type 'Int' to return type 'String'
+tests/sema/implicit_return.swift:5:32: error: cannot convert return expression of type 'Int' to return type 'String'

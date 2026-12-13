@@ -1,0 +1,3 @@
+== tests/sema/postfix_operator.swift
+tests/sema/postfix_operator.swift:5:9: error: value of type 'PartialRangeFrom<Int>' has no member 'nothing'
+tests/sema/postfix_operator.swift:7:9: error: value of type 'PartialRangeThrough<Int>' has no member 'nothing'

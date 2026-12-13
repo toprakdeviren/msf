@@ -1,0 +1,2 @@
+== tests/sema/outer_alias_argument.swift
+tests/sema/outer_alias_argument.swift:11:19: error: cannot convert value of type 'Int' to expected argument type 'CK'

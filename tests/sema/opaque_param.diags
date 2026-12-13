@@ -1,0 +1,3 @@
+== tests/sema/opaque_param.swift
+tests/sema/opaque_param.swift:2:23: error: cannot convert return expression of type 'T' to return type 'Int'
+tests/sema/opaque_param.swift:3:50: error: cannot convert return expression of type 'U' to return type 'Int'

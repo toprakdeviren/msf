@@ -1,0 +1,18 @@
+lines nl
+pattern nl = U+000A
+class letter = 'a'..'z'
+class accent = U+00E9..U+00EB
+pattern pair = ('a' | 'b'){2}
+
+token word value n
+token gap
+token eof
+diag captured error "capture starts here"
+
+mode code
+  '<' body:letter+ '>' when #body == 3 -> emit word n=#body, diag captured at body
+  front:pair letter+ '!' -> emit word n=#front, diag captured at front
+  '?' letter+ ending:accent -> emit word n=#ending, diag captured at ending
+  '[' letter? middle:letter+ letter? ']' -> emit word n=#middle, diag captured at middle
+  ' ' | nl -> emit gap
+  eof -> emit eof

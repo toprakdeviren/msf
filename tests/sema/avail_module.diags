@@ -1,0 +1,5 @@
+== tests/sema/avail_module/a.swift
+== tests/sema/avail_module/b.swift
+tests/sema/avail_module/b.swift:1:12: error: 'newer()' is only available in macOS 99 or newer
+tests/sema/avail_module/b.swift:1:21: warning: 'old()' was deprecated in macOS 10.15: old
+tests/sema/avail_module/b.swift:1:28: error: 'nope()' is unavailable in macOS

@@ -1,0 +1,2 @@
+== tests/sema/mirror_children.swift
+tests/sema/mirror_children.swift:9:30: error: cannot convert value of type 'String' to expected dictionary value type 'Int'

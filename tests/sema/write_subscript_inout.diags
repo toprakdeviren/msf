@@ -1,0 +1,15 @@
+== tests/sema/write_subscript_inout.swift
+tests/sema/write_subscript_inout.swift:6:8: error: cannot assign through subscript: 'self' is immutable
+tests/sema/write_subscript_inout.swift:7:7: error: cannot pass immutable value as inout argument: 'self' is immutable
+tests/sema/write_subscript_inout.swift:8:7: error: cannot pass immutable value as inout argument: 'i' is a 'let' constant
+tests/sema/write_subscript_inout.swift:12:4: error: cannot assign through subscript: 'p' is a 'let' constant
+tests/sema/write_subscript_inout.swift:13:8: error: cannot assign through subscript: 'p' is a 'let' constant
+tests/sema/write_subscript_inout.swift:14:12: error: left side of mutating operator isn't mutable: 'p' is a 'let' constant
+tests/sema/write_subscript_inout.swift:15:12: error: cannot use mutating member on immutable value: 'p' is a 'let' constant
+tests/sema/write_subscript_inout.swift:16:5: error: cannot pass immutable value as inout argument: 'y' is a 'let' constant
+tests/sema/write_subscript_inout.swift:17:5: error: cannot pass immutable value as inout argument: 'z' is a get-only property
+tests/sema/write_subscript_inout.swift:18:5: error: cannot pass immutable value as inout argument: 'p' is a 'let' constant
+tests/sema/write_subscript_inout.swift:21:7: error: cannot assign through subscript: 'la' is a 'let' constant
+tests/sema/write_subscript_inout.swift:26:7: error: cannot assign through subscript: 'a' is a 'let' constant
+tests/sema/write_subscript_inout.swift:28:4: error: cannot assign through subscript: 'd' is a 'let' constant
+tests/sema/write_subscript_inout.swift:33:5: error: cannot pass immutable value as inout argument: 'q' is a 'let' constant

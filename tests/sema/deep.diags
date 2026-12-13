@@ -1,0 +1,2 @@
+== tests/sema/deep.swift
+tests/sema/deep.swift: not bound: nested more than 1000 levels deep

@@ -1,0 +1,2 @@
+== tests/sema/try_optional.swift
+tests/sema/try_optional.swift:10:58: error: cannot convert value of type 'Int?' to specified type 'String'

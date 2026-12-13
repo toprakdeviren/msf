@@ -1,0 +1,5 @@
+== tests/sema/closure_types.swift
+tests/sema/closure_types.swift:6:14: error: cannot convert value of type '(Int) -> ()' to specified type 'Int'
+tests/sema/closure_types.swift:8:31: error: cannot convert value of type '(Int) -> ()' to specified type '(inout Int) -> Void'
+tests/sema/closure_types.swift:9:31: error: cannot convert value of type '(Int) -> Void' to specified type '(inout Int) -> Void'
+tests/sema/closure_types.swift:13:37: error: invalid conversion of thrown error type 'E' to 'E2'

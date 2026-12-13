@@ -1,0 +1,22 @@
+shadow exit 0
+.optional_place_unwraps=0
+but-lacks exit 0
+.subject_lacks_modes = {0, 238, 255, 0, 0, 0, 0, 0},
+compacted: True
+many-checks exit 0
+redecl-33 exit 2
+more than 32 redeclare words
+fingerprint-changed: True
+again-both exit 0
+synth-35 exit 2
+more than 32 synthesizes rules
+dead-fields: 0
+b1-reset-closure exit 0
+b1-overlap: True
+b2-unfound exit 0
+b2-fallthrough: True
+flags-over-64 exit 0
+dup-member-step exit 2
+more than one `step ... member` rule
+dup-level exit 2
+levels: duplicate level fact

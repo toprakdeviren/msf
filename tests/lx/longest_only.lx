@@ -1,0 +1,15 @@
+-- Longest match wins even when the shorter rule is not a fallback.
+lines nl
+pattern nl = U+000A
+class letter = 'a'..'z'
+
+token keyword
+token word value n
+token gap
+token eof
+
+mode code
+  'a' -> emit keyword
+  whole:letter+ fallback -> emit word n=#whole
+  ' ' | nl -> emit gap
+  eof -> emit eof

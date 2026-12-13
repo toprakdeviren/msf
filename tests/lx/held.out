@@ -1,0 +1,36 @@
+   0    1:1    pos=0     len=2    word                                              'ab'
+   1    1:3    pos=2     len=1    open                                              '('
+   2    1:4    pos=3     len=1    word                                              'x'
+   3    1:6    pos=5     len=1    word                                              'x'
+   4    1:7    pos=6     len=1    close                                             ')'
+   5    1:8    pos=7     len=1    newline                                           '\n'
+   6    2:1    pos=8     len=2    word                                              'ab'
+   7    2:3    pos=10    len=1    quote                                             '"'
+   8    2:4    pos=11    len=1    word                                              'c'
+   9    2:5    pos=12    len=1    open                                              '('
+  10    2:6    pos=13    len=1    word                                              'x'
+  11    2:8    pos=15    len=1    word                                              'x'
+  12    2:9    pos=16    len=1    close                                             ')'
+  13    2:10   pos=17    len=1    word                                              'd'
+  14    2:11   pos=18    len=1    quote                                             '"'
+  15    2:12   pos=19    len=1    newline                                           '\n'
+  16    3:1    pos=20    len=2    word                                              'ab'
+  17    3:3    pos=22    len=1    quote                                             '''
+  18    3:4    pos=23    len=1    word                                              'c'
+  19    3:5    pos=24    len=1    open                                              '('
+  20    3:6    pos=25    len=1    word                                              'x'
+  21    3:8    pos=27    len=1    word                                              'x'
+  22    3:9    pos=28    len=1    close                                             ')'
+  23    3:10   pos=29    len=1    word                                              'd'
+  24    3:11   pos=30    len=1    quote                                             '''
+  25    3:12   pos=31    len=1    newline                                           '\n'
+  26    4:1    pos=32    len=0    eof                                               ''
+diag 2:11 pos=18 error str_diag: string
+diag 2:6 pos=13 error inner_diag: inside
+diag 2:7 pos=14 internal: no rule matched
+diag 2:8 pos=15 error inner_diag: inside
+diag 3:7 pos=26 internal: no rule matched
+diag 1:4 pos=3 error inner_diag: inside
+diag 1:5 pos=4 internal: no rule matched
+diag 1:6 pos=5 error inner_diag: inside
+-- 32 bytes, valid UTF-8: yes, plain runs skipped 0 bytes

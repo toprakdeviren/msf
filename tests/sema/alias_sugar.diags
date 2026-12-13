@@ -1,0 +1,13 @@
+== tests/sema/alias_sugar.swift
+tests/sema/alias_sugar.swift:4:21: error: cannot convert value of type 'Top' (aka 'Int32') to specified type 'String'
+tests/sema/alias_sugar.swift:5:19: error: type 'Top' (aka 'Int32') cannot be used as a boolean; test for '!= 0' instead
+tests/sema/alias_sugar.swift:8:33: error: cannot convert value of type 'DataBox.HalfInt' (aka 'Int32') to specified type 'String'
+tests/sema/alias_sugar.swift:12:28: error: cannot convert value of type 'String' to expected argument type 'MyTime' (aka 'Double')
+tests/sema/alias_sugar.swift:15:19: error: cannot convert value of type 'Range<Array<Int>.Index>' (aka 'Range<Int>') to specified type 'String'
+tests/sema/alias_sugar.swift:21:38: error: cannot convert return expression of type '[Box.Elem]' (aka 'Array<UInt8>') to return type 'String'
+tests/sema/alias_sugar.swift:22:37: error: cannot convert return expression of type 'Box.Elem?' (aka 'Optional<UInt8>') to return type 'String'
+tests/sema/alias_sugar.swift:23:38: error: cannot convert return expression of type 'Box.Elem??' (aka 'Optional<Optional<UInt8>>') to return type 'String'
+tests/sema/alias_sugar.swift:24:43: error: cannot convert return expression of type '(Int, Box.Elem)' (aka '(Int, UInt8)') to return type 'String'
+tests/sema/alias_sugar.swift:25:46: error: cannot convert return expression of type '[String : Box.Elem]' (aka 'Dictionary<String, UInt8>') to return type 'String'
+tests/sema/alias_sugar.swift:26:33: error: cannot convert return expression of type 'Box.Elem?' (aka 'Optional<UInt8>') to return type 'String'
+tests/sema/alias_sugar.swift:32:45: error: cannot convert return expression of type 'InlineData.Buffer' (aka '(UInt8, UInt8, UInt8, UInt8)') to return type 'String'

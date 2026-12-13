@@ -1,0 +1,29 @@
+-- The matcher's step limit while the eof rule is chosen: an eof guard the matcher cannot decide
+-- (an `after is` with a counted repeat). At the end of the input each `either_a` matches nothing
+-- in two ways, so the matcher tries all 2^24 ways before 'b' fails. The run stops there, and says
+-- so: it does not take the guard for false and choose the plain eof rule.
+
+lines nl
+
+token word
+token newline
+token eof
+token odd_eof
+
+class lower = 'a'..'z'
+pattern nl = U+000A
+pattern either_a = 'a'? | 'a'?
+
+mode code
+  lower+      -> emit word, push inner(0)
+  nl          -> emit newline
+  eof         -> emit eof
+
+mode inner(n)
+  lower+      -> emit word
+  nl          -> emit newline
+  eof when after is (either_a either_a either_a either_a either_a either_a either_a either_a
+                     either_a either_a either_a either_a either_a either_a either_a either_a
+                     either_a either_a either_a either_a either_a either_a either_a either_a
+                     'b' 'a'{n})                                             -> emit odd_eof, pop
+  eof         -> emit eof, pop

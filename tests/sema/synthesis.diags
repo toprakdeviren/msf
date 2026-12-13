@@ -1,0 +1,26 @@
+== tests/sema/synthesis.swift
+tests/sema/synthesis.swift:3:10: error: raw type 'NE' is not expressible by a string, integer, or floating-point literal
+tests/sema/synthesis.swift:3:10: error: 'E1' declares raw type 'NE', but does not conform to RawRepresentable and conformance could not be synthesized
+tests/sema/synthesis.swift:3:10: error: RawRepresentable conformance cannot be synthesized because raw type 'NE' is not Equatable
+tests/sema/synthesis.swift:4:10: error: 'E4' declares raw type 'Int', but does not conform to RawRepresentable and conformance could not be synthesized
+tests/sema/synthesis.swift:4:21: error: enum with raw type cannot have cases with arguments
+tests/sema/synthesis.swift:5:8: error: type 'S1' does not conform to protocol 'Equatable'
+tests/sema/synthesis.swift:6:8: error: type 'S2' does not conform to protocol 'Hashable'
+tests/sema/synthesis.swift:6:8: error: type 'S2' does not conform to protocol 'Equatable'
+tests/sema/synthesis.swift:7:6: error: type 'E5' does not conform to protocol 'Equatable'
+tests/sema/synthesis.swift:8:8: error: type 'S3' does not conform to protocol 'Decodable'
+tests/sema/synthesis.swift:8:8: error: type 'S3' does not conform to protocol 'Encodable'
+tests/sema/synthesis.swift:10:7: error: type 'C1' does not conform to protocol 'Equatable'
+tests/sema/synthesis.swift:11:6: error: type 'E7' does not conform to protocol 'Comparable'
+tests/sema/synthesis.swift:11:6: error: type 'E7' does not conform to protocol 'Equatable'
+tests/sema/synthesis.swift:12:8: error: type 'G1<T>' does not conform to protocol 'Equatable'
+tests/sema/synthesis.swift:13:8: error: type 'C2' does not conform to protocol 'Equatable'
+tests/sema/synthesis.swift:14:8: error: type 'C3' does not conform to protocol 'Equatable'
+tests/sema/synthesis.swift:15:8: error: type 'C4' does not conform to protocol 'Hashable'
+tests/sema/synthesis.swift:15:8: error: type 'C4' does not conform to protocol 'Equatable'
+tests/sema/synthesis.swift:16:8: error: type 'C5' does not conform to protocol 'Equatable'
+tests/sema/synthesis.swift:17:8: error: type 'C6' does not conform to protocol 'Decodable'
+tests/sema/synthesis.swift:17:8: error: type 'C6' does not conform to protocol 'Encodable'
+tests/sema/synthesis.swift:18:8: error: type 'C7' does not conform to protocol 'Equatable'
+tests/sema/synthesis.swift:19:6: error: type 'E8' does not conform to protocol 'Hashable'
+tests/sema/synthesis.swift:19:6: error: type 'E8' does not conform to protocol 'Equatable'

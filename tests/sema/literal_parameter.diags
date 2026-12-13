@@ -1,0 +1,4 @@
+== tests/sema/literal_parameter.swift
+tests/sema/literal_parameter.swift:2:36: error: cannot convert return expression of type 'Int' to return type 'T'
+tests/sema/literal_parameter.swift:3:36: error: cannot convert value of type 'Int' to specified type 'T'
+tests/sema/literal_parameter.swift:4:37: error: cannot convert return expression of type 'String' to return type 'T'

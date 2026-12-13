@@ -1,0 +1,3 @@
+== tests/sema/unfit_operand.swift
+tests/sema/unfit_operand.swift:1:11: error: cannot convert value of type 'PartialRangeUpTo<String>' to expected argument type 'Int'
+tests/sema/unfit_operand.swift:4:9: error: cannot convert value of type 'PartialRangeUpTo<String>' to expected argument type 'Int'

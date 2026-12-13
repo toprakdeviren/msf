@@ -1,0 +1,70 @@
+== tests/sema/contextless_operator_arguments.swift
+ref 1:16 Bool -> top Swift#63 Swift.Bool : Bool
+ref 2:18 condition -> top contextless_operator_arguments#0 contextless_operator_arguments.condition : Bool?
+ref 3:13 Any ->
+ref 3:19 condition -> top contextless_operator_arguments#0 contextless_operator_arguments.condition : Bool?
+ref 3:29 ?? -> top Swift#43 Swift.??(optional:defaultValue:) : (T?, () throws -> T) -> T
+ref 4:16 condition -> top contextless_operator_arguments#0 contextless_operator_arguments.condition : Bool?
+ref 4:26 ?? -> top Swift#43 Swift.??(optional:defaultValue:) : (T?, () throws -> T) -> T
+ref 5:13 Double -> top Swift#121 Swift.Double : Double
+ref 6:15 number -> top contextless_operator_arguments#4 contextless_operator_arguments.number : Double?
+ref 6:22 ?? -> top Swift#43 Swift.??(optional:defaultValue:) : (T?, () throws -> T) -> T
+type Bool -> top Swift#63 Swift.Bool : Bool
+type Any -> builtin
+type Double -> top Swift#121 Swift.Double : Double
+type String -> top Swift#258 Swift.String : String
+expr 1:24-1:24 Bool { Bool=Swift#63 }
+expr 2:18-2:18 Bool? { Bool=Swift#63 }
+expr 2:31-2:35 String { String=Swift#258 }
+expr 3:19-3:19 Bool? { Bool=Swift#63 }
+expr 3:32-3:36 String { String=Swift#258 }
+expr 3:19-3:36 Any { Any=unknown }
+expr 4:16-4:16 Bool? { Bool=Swift#63 }
+expr 4:29-4:29 Bool { Bool=Swift#63 }
+expr 4:16-4:29 Bool { Bool=Swift#63 }
+expr 4:14-4:29 Bool { Bool=Swift#63 }
+expr 5:23-5:23 Double { Double=Swift#121 }
+expr 6:15-6:15 Double? { Double=Swift#121 }
+expr 6:25-6:25 Double { Double=Swift#121 }
+expr 6:15-6:25 Double { Double=Swift#121 }
+expr 6:13-6:25 Double { Double=Swift#121 }
+decl 1:5 condition : Bool?
+decl 2:5 mismatched : ?
+decl 3:5 erased : Any
+decl 4:5 inferred : Bool
+decl 5:5 number : Double?
+decl 6:5 numeric : Double
+decide 2:28 none : ?
+  arg 2:18 _ -> none
+  arg 2:31 _ -> none
+decide 3:29 one several -> top Swift#43 Swift.??(optional:defaultValue:) : (T?, () throws -> T) -> T : (consuming Any?, () throws -> Any) throws -> Any
+  sub T = Any (own)
+  arg 3:19 _ -> 0
+  arg 3:32 _ -> 1
+  param 0 optional 1 : Any?
+  param 1 defaultValue function byname 1 : Any
+decide 4:26 one several -> top Swift#43 Swift.??(optional:defaultValue:) : (T?, () throws -> T) -> T : (consuming Bool?, () throws -> Bool) throws -> Bool
+  sub T = Bool (own)
+  arg 4:16 _ -> 0
+  arg 4:29 _ -> 1
+  param 0 optional 1 : Bool?
+  param 1 defaultValue function byname 1 : Bool
+decide 6:22 one several -> top Swift#43 Swift.??(optional:defaultValue:) : (T?, () throws -> T) -> T : (consuming Double?, () throws -> Double) throws -> Double
+  sub T = Double (own)
+  arg 6:15 _ -> 0
+  arg 6:25 _ -> 1
+  param 0 optional 1 : Double?
+  param 1 defaultValue function byname 1 : Double
+literal 1:24 1
+literal 2:31 "nil"
+literal 3:32 "nil"
+literal 4:29 0
+literal 5:23 1
+literal 6:25 2
+conv 1:24 Bool -> Bool? 02-types.scope:315 unwrap
+  part wrapped Bool -> Bool 02-types.scope:299 yes [struct]
+conv 3:19 Bool? -> Any? 02-types.scope:315 unwrap
+  part wrapped Bool -> Any 02-types.scope:310 yes
+conv 3:32 String -> Any 02-types.scope:310 yes
+conv 5:23 Double -> Double? 02-types.scope:315 unwrap
+  part wrapped Double -> Double 02-types.scope:299 yes [struct]

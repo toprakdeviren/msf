@@ -1,0 +1,6 @@
+tests/frontend/App/main.swift:6:19: error: invalid escape sequence in literal
+tests/frontend/App/main.swift:5:21: error: cannot convert value of type 'Int' to specified type 'String'
+tests/frontend/App/main.swift:7:1: error: cannot assign to value: 'grown' is a 'let' constant
+tests/frontend/App/main.swift:8:7: error: cannot find 'missing' in scope
+tests/frontend/App/broken.swift:1:27: error: expected ',' separator
+tests/frontend/App/broken.swift:1:27: error: expected parameter name followed by ':'

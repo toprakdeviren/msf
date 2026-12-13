@@ -1,0 +1,7 @@
+== tests/sema/inits.swift
+tests/sema/inits.swift:3:14: error: missing call to superclass's initializer; 'super.init' is a throwing initializer and requires either an explicit call or that this initializer is also marked as 'throws'
+tests/sema/inits.swift:4:24: error: missing call to superclass's initializer; 'super.init' is a throwing initializer and requires either an explicit call or that this initializer is also marked as 'throws'
+tests/sema/inits.swift:5:15: error: missing call to superclass's initializer; 'super.init' is a throwing initializer and requires either an explicit call or that this initializer is also marked as 'throws'
+tests/sema/inits.swift:11:15: error: overriding declaration requires an 'override' keyword
+tests/sema/inits.swift:20:16: error: overriding declaration requires an 'override' keyword
+tests/sema/inits.swift:25:1: error: 'required' initializer 'init(a:)' must be provided by subclass of 'Base'

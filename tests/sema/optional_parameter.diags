@@ -1,0 +1,5 @@
+== tests/sema/optional_parameter.swift
+tests/sema/optional_parameter.swift:2:35: error: cannot convert value of type 'T?' to specified type 'Int'
+tests/sema/optional_parameter.swift:3:33: error: value of optional type 'T?' must be unwrapped to a value of type 'T'
+tests/sema/optional_parameter.swift:5:37: error: cannot convert return expression of type 'T?' to return type 'Int?'
+tests/sema/optional_parameter.swift:8:53: error: cannot convert value of type 'Base.Index?' to specified type 'Int'

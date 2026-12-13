@@ -1,0 +1,10 @@
+-- Infinite `push` + `rescan` cycle at the same position stops with NO_PROGRESS.
+lines nl
+pattern nl = U+000A
+token eof
+mode code
+  '<' -> push b, rescan
+  eof -> emit eof
+mode b
+  '<' -> push code, rescan
+  eof -> emit eof

@@ -1,0 +1,6 @@
+== tests/sema/access/a.swift
+== tests/sema/access/b.swift
+tests/sema/access/b.swift:2:3: error: 'hidden' is inaccessible due to 'private' protection level
+tests/sema/access/b.swift:3:7: error: 'secret' is inaccessible due to 'fileprivate' protection level
+tests/sema/access/b.swift:5:11: error: 'inner' is inaccessible due to 'private' protection level
+tests/sema/access/b.swift:6:7: error: 'peek' is inaccessible due to 'fileprivate' protection level

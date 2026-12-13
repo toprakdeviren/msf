@@ -1,0 +1,16 @@
+-- The DFA span supplies the capture for a guard, a value, and a diagnostic.
+lines nl
+pattern nl = U+000A
+class letter = 'a'..'z'
+
+token word value n
+token other
+token gap
+token eof
+diag here error "capture starts here"
+
+mode code
+  whole:letter+ when #whole == 3 -> emit word n=#whole, diag here at whole
+  letter+ fallback -> emit other
+  ' ' | nl -> emit gap
+  eof -> emit eof

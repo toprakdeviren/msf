@@ -1,0 +1,4 @@
+== tests/sema/circular.swift
+tests/sema/circular.swift:1:1: error: circular reference
+tests/sema/circular.swift:3:19: error: circular reference
+tests/sema/circular.swift:4:1: error: circular reference

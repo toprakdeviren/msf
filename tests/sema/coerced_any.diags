@@ -1,0 +1,2 @@
+== tests/sema/coerced_any.swift
+tests/sema/coerced_any.swift:6:5: warning: expression implicitly coerced from 'Any?' to 'Any'

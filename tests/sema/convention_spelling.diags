@@ -1,0 +1,2 @@
+== tests/sema/convention_spelling.swift
+tests/sema/convention_spelling.swift:5:14: error: cannot convert value of type '@convention(c) (Int) -> Int' to specified type 'Int'

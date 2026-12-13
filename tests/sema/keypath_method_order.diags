@@ -1,0 +1,12 @@
+== tests/sema/keypath_method_order.swift
+tests/sema/keypath_method_order.swift:3:23: error: key path cannot refer to instance method 'isMultiple(of:)'
+tests/sema/keypath_method_order.swift:3:21: error: key path value type '(Int) -> Bool' cannot be converted to contextual type 'Bool'
+tests/sema/keypath_method_order.swift:4:25: error: key path cannot refer to instance method 'isMultiple(of:)'
+tests/sema/keypath_method_order.swift:4:21: error: key path value type '(Int) -> Bool' cannot be converted to contextual type 'Bool'
+tests/sema/keypath_method_order.swift:5:16: error: key path cannot refer to instance method 'm()'
+tests/sema/keypath_method_order.swift:6:17: error: key path cannot refer to instance method 'm()'
+tests/sema/keypath_method_order.swift:7:14: error: key path cannot refer to instance method 'm()'
+tests/sema/keypath_method_order.swift:8:19: error: key path cannot refer to instance method 'n'
+tests/sema/keypath_method_order.swift:8:17: error: key path value type '(Int) -> Bool' cannot be converted to contextual type 'Bool'
+tests/sema/keypath_method_order.swift:12:40: error: key path cannot refer to instance method 'method()'
+tests/sema/keypath_method_order.swift:12:38: error: cannot assign value of type 'KeyPath<P, () -> Int>' to type 'KeyPath<P, Int>'

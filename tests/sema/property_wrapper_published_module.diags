@@ -1,0 +1,8 @@
+== tests/sema/property_wrapper_published_module/model.swift
+== tests/sema/property_wrapper_published_module/use.swift
+tests/sema/property_wrapper_published_module/use.swift:3:27: error: cannot convert value of type 'Published<Int>.Publisher' to specified type 'String'
+tests/sema/property_wrapper_published_module/use.swift:4:27: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/property_wrapper_published_module/use.swift:5:24: error: cannot convert value of type 'Published<String>.Publisher' to specified type 'Int'
+tests/sema/property_wrapper_published_module/use.swift:6:24: error: cannot convert value of type 'String' to specified type 'Int'
+tests/sema/property_wrapper_published_module/use.swift:7:27: error: cannot convert value of type 'Published<[Int]>.Publisher' to specified type 'String'
+tests/sema/property_wrapper_published_module/use.swift:8:27: error: cannot convert value of type '[Int]' to specified type 'String'

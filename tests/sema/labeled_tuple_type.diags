@@ -1,0 +1,11 @@
+== tests/sema/labeled_tuple_type.swift
+tests/sema/labeled_tuple_type.swift:3:9: error: function types cannot have argument labels; use '_' before 'x'
+tests/sema/labeled_tuple_type.swift:1:9: error: cannot create a single-element tuple with an element label
+tests/sema/labeled_tuple_type.swift:2:14: error: cannot create a single-element tuple with an element label
+tests/sema/labeled_tuple_type.swift:4:20: error: cannot create a single-element tuple with an element label
+tests/sema/labeled_tuple_type.swift:6:16: error: cannot create a single-element tuple with an element label
+tests/sema/labeled_tuple_type.swift:7:15: error: cannot create a single-element tuple with an element label
+tests/sema/labeled_tuple_type.swift:8:11: error: cannot create a single-element tuple with an element label
+tests/sema/labeled_tuple_type.swift:8:34: error: value of type 'Int' has no member 'x'
+tests/sema/labeled_tuple_type.swift:9:29: error: value of type 'Int' has no member 'x'
+tests/sema/labeled_tuple_type.swift:10:33: error: value of type 'Int' has no member 'x'

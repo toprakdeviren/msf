@@ -1,0 +1,2 @@
+== tests/sema/lazy_count_alias_extension.swift
+tests/sema/lazy_count_alias_extension.swift:7:48: error: cannot convert return expression of type 'Bool' to return type 'String'

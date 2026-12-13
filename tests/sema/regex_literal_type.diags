@@ -1,0 +1,3 @@
+== tests/sema/regex_literal_type.swift
+tests/sema/regex_literal_type.swift:4:14: error: cannot convert value of type 'Regex<Substring>' to specified type 'Int'
+tests/sema/regex_literal_type.swift:6:14: error: cannot convert value of type 'Regex<(Substring, Substring)>' to specified type 'Int'

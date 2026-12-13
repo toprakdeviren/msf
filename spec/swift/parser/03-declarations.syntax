@@ -1,0 +1,290 @@
+-- ═══════════════════════════════════════════════════════════════════════════
+-- 3. Declarations
+-- ═══════════════════════════════════════════════════════════════════════════
+
+-- `&decl_start` first: an expression statement then costs one look, not one try of each
+-- declaration (each of which reads the attributes and modifiers again)
+rule declaration = &decl_start (var_decl | func_decl | func_no_name | init_decl | type_decl | extension_decl
+                 | enum_case_decl | typealias_decl | subscript_decl | deinit_decl
+                 | import_decl | associatedtype_decl | operator_decl
+                 | precedencegroup_decl | macro_decl)
+rule decl_start = decl_head ('let' | 'var' | 'func' | 'init' | 'struct' | 'class' | 'actor'
+                | 'enum' | 'protocol' | 'extension' | 'case' | 'typealias' | 'subscript'
+                | 'deinit' | 'import' | 'associatedtype' | 'operator' | 'precedencegroup'
+                | 'macro')
+
+-- attributes and modifiers come first; each declaration rule reads them again, so that
+-- they are its own children
+rule decl_head = (attribute | attribute_config)* modifier*
+-- a #if that holds only attributes of the declaration after it
+rule attribute_config -> node IfConfig = '#' 'if' config_condition attribute*
+                                         attribute_config_branch* '#' 'endif'
+rule attribute_config_branch -> node Else = '#' ('elseif' config_condition | 'else') attribute*
+
+rule attribute -> node Attribute = '@' builtin_attribute
+                                  | '@' attribute_type (sameline '(' attribute_arguments ')')?
+-- a user's attribute (a property wrapper, a result builder, a macro: @Environment(\.foo)) is
+-- a type (`@Builder<T>`) and has a call's arguments; when they are not (@objc(name:)), tokens
+rule attribute_arguments = (compound_labels | args) &')' | balanced*
+-- the language's own attributes each read their arguments their own way, none as
+-- expressions (swiftc: DeclAttr.def, parseDeclAttribute): @available as #available does,
+-- @objc(name:) a compound name, the others here tokens
+rule builtin_attribute = ^'available' sameline '(' availability_arg (',' availability_arg)* ')'
+                       | ^'objc' sameline '(' (compound_labels &')' | tokens*) ')'
+                       | (^'attached' | ^'freestanding') sameline '(' macro_role ')'
+                       | builtin_with_arguments sameline '(' tokens* ')'
+-- `@attached(member, conformances: A, B, names: named(x), arbitrary)`: the conformances are
+-- expressions, the names swiftc's own (swiftc: parseMacroRoleAttribute)
+rule macro_role = any_name (',' (macro_conformances | macro_names))*
+rule macro_conformances -> node Conformances = ^'conformances' ':' expression
+                                               (',' !(arg_label ':') expression)*
+rule macro_names -> node MacroNames = ^'names' ':' macro_name (',' !(arg_label ':') macro_name)*
+rule macro_name = any_name (sameline ^'(' tokens* ^')')?
+rule builtin_with_arguments = ^'_semantics' | ^'_silgen_name' | ^'_cdecl' | ^'_expose'
+                            | ^'_section' | ^'_effects' | ^'_optimize' | ^'inline'
+                            | ^'backDeployed' | ^'_backDeploy' | ^'_originallyDefinedIn'
+                            | ^'_spi' | ^'_spi_available' | ^'_specialize' | ^'specialized'
+                            | ^'_implements' | ^'_dynamicReplacement' | ^'_alignment'
+                            | ^'_private' | ^'_objcRuntimeName' | ^'_objcImplementation'
+                            | ^'_nonSendable' | ^'_documentation' | ^'_unavailableFromAsync'
+                            | ^'_typeEraser' | ^'_projectedValueProperty'
+                            | ^'_swift_native_objc_runtime_base' | ^'_restatedObjCConformance'
+                            | ^'_allowFeatureSuppression' | ^'_rawLayout' | ^'_extern'
+                            | ^'extern' | ^'_lifetime' | ^'lifetime' | ^'abi' | ^'export'
+                            | ^'derivative' | ^'transpose' | ^'differentiable'
+                            | ^'storageRestrictions'
+                            | ^'_dynamicMemberLookup' | ^'_noObjCBridging' | ^'nonisolated'
+                            | ^'execution' | ^'_used' | ^'_weakLinked' | ^'_unsafeSelfDependentResult'
+rule attribute_name = any_name ('.' any_name)*
+-- `@Builder<T>`, `@IntentItemSection<Result>.Builder`
+rule attribute_type = any_name generic_args? ('.' any_name generic_args?)*
+rule balanced = '(' balanced* ')' | '[' balanced* ']' | '{' balanced* '}'
+              | !(')' | ']' | '}') !eof any
+-- balanced, each token a leaf
+rule tokens = ^'(' tokens* ^')' | ^'[' tokens* ^']' | ^'{' tokens* ^'}'
+            | !(')' | ']' | '}') !eof ^any
+-- in a type, only some attributes take arguments, tokens (@convention(c, cType: "f *"),
+-- @isolated(any)); the
+-- parentheses after @escaping are the function type's, touching or not: @escaping(Int) -> Void
+rule type_attribute -> node Attribute = '@' type_attribute_with_arguments '(' tokens* ')'
+                                      | '@' attribute_name
+rule type_attribute_with_arguments = ^'convention' | ^'differentiable' | ^'isolated'
+                                   | ^'_opaqueReturnTypeOf'
+
+rule modifier -> node Modifier =
+    (when local &('public' | 'private' | 'internal' | 'fileprivate' | 'open' | 'package')
+     report access_local)?
+    (^'public' | ^'private' | ^'internal' | ^'fileprivate' | ^'open' | ^'package')
+        (sameline '(' ^'set' ')')?
+  | ^'static' | ^'class' !identifier | ^'final' | ^'override' | ^'lazy' | ^'mutating'
+  | ^'nonmutating' | ^'convenience' | ^'required' | ^'optional' | ^'weak'
+  | ^'unowned' (sameline '(' identifier ')')? | ^'dynamic' | ^'indirect'
+  | ^'nonisolated' (sameline '(' identifier ')')? | ^'distributed' | ^'isolated'
+  | ^'prefix' | ^'postfix' | ^'infix' | ^'async' | ^'__consuming' | ^'consuming'
+  | ^'borrowing' | ^'reasync' | ^'rethrows'
+
+rule import_decl -> node Import = decl_head (when nested &'import' report file_scope)? 'import' import_kind? any_name ('.' any_name)*
+rule import_kind = ^'typealias' | ^'struct' | ^'class' | ^'enum' | ^'protocol' | ^'let'
+                 | ^'var' | ^'func'
+
+rule var_decl -> node Var = decl_head type_only_var?
+                            (^'let' with constant bindings | ^'var' without constant bindings)
+-- a declaration only a type has, outside one: swiftc's parser reports it (at the keyword after a
+-- `static` or `class` right before it)
+rule type_only_var = unless in_members (prev 'static' report static_var_outside
+                                               | prev 'class' report class_var_outside)
+rule type_only_func = unless in_members (prev 'static' report static_func_outside
+                                                | prev 'class' report class_func_outside)
+rule bindings = binding (',' binding)* | bad_pattern
+-- recovery: no pattern after `let`; the rest of the line (swiftc: "expected pattern")
+rule bad_pattern -> node Error = report expected_pattern error_token (!newline error_token)*
+rule binding -> node Binding = pattern:binding_pattern second_identifier? type:type_annotation?
+                               value:initializer?
+                               accessors:accessors?
+rule binding_pattern = dollar_check name | &'self' keyword | tuple_binding
+-- `let a b = 1` (a character no one sees between them): swiftc reports the second and reads on
+rule second_identifier = sameline &identifier
+                         (when constant report second_identifier_let | report second_identifier_var)
+                         identifier
+-- `$url` is the compiler's (a projected value) but in an interface
+rule dollar_check = (unless interface &identifier.dollar_ident report dollar_name)?
+rule tuple_binding -> node TuplePattern = '(' tuple_binding_element (',' tuple_binding_element)* ')'
+rule tuple_binding_element = (label:identifier ':')? binding_pattern
+rule type_annotation -> node TypeAnnotation = ':' decl_type
+-- a declaration's type (a pattern's, a result): a ']' or a ':' after it is half an array or a
+-- dictionary type; swiftc reports it and takes it (parseDeclResultType)
+rule decl_type = type_or_missing (&']' report extra_rbracket ']'
+                      | &':' report extra_colon ':' type ']'?)?
+rule initializer -> node Initializer = '=' (expression | report expected_initial_value)
+
+-- `{ get set }`, `{ willSet { … } didSet { … } }`, or a getter's statements
+rule accessors -> node Accessors = '{' without no_trailing without in_pattern with nested with local
+                                   without in_members
+                                   (accessor (with later_accessor accessor)*
+                                    ('}' | &eof report expected_accessors_end)
+                                   | statements ('}' | &eof report expected_block_end))
+rule accessor -> node Accessor = attribute* modifier? (coroutine_accessor | plain_accessor)
+-- in a coroutine's body `yield` is a statement; elsewhere a name (swiftc: yield_stmt)
+rule coroutine_accessor = (^'_read' | ^'_modify') effects (with coroutine code_block)?
+rule plain_accessor = kind:accessor_kind (sameline '(' param:identifier ')')? effects
+                      (without coroutine code_block | body_required)?
+-- a getter with no body is a requirement's (a protocol's) or an interface's; elsewhere swiftc
+-- reports it, once, where the body should start
+rule body_required = unless interface unless requirements unless later_accessor
+                     report getter_body
+-- `borrow { _x }`, `mutate { &_x }` (SE-0474): a value lent, and one lent to change
+rule accessor_kind = ^'get' | ^'set' | ^'willSet' | ^'didSet' | ^'unsafeAddress'
+                   | ^'unsafeMutableAddress' | ^'init' | ^'borrow' | ^'mutate'
+
+-- recovery: no name after `func` (a keyword with no '(' or '<' after it is none either): swiftc
+-- reports it and drops the declaration; what follows is read as the next one
+rule func_no_name -> node Error = decl_head type_only_func? 'func'
+                                  (&keyword report keyword_identifier | report func_identifier)
+rule func_decl -> node Func = decl_head type_only_func? 'func'
+                              name:(func_name | &(keyword ('(' | '<')) report keyword_identifier keyword
+                                    | &(int_lit | float_lit) report func_number_name ^any)
+                              generics:generic_params?
+                              (params:params | !'(' report expected_func_lparen)
+                              effects result:result? where:where_clause?
+                              (when signatures matched '{' | body:code_block)?
+-- `func ==<T>(…)`: the lexer reads `==<` as one operator; swiftc's parser splits the '<'
+-- off when a name follows (parseDeclFunc)
+rule func_name = dollar_check name | ^head '<' &(split '<' identifier) | operator | punct.exclaim_postfix
+               | punct.question_postfix
+rule init_decl -> node Init = decl_head &'init' name:keyword (^'?' | ^'!')? generics:generic_params?
+                              (unless in_members report init_outside)? params:params effects where:where_clause?
+                              (when signatures matched '{' | body:code_block)?
+rule deinit_decl -> node Deinit = decl_head (unless in_members report deinit_outside)? 'deinit'
+                                  (when signatures matched '{' | body:code_block
+                                   | unless interface report deinit_body)?
+rule subscript_word = &'subscript' keyword
+rule subscript_decl -> node SubscriptDecl = decl_head (unless in_members report subscript_outside)?
+                                            name:subscript_word generics:generic_params?
+                                            params:params result:result where:where_clause?
+                                            accessors:accessors?
+rule macro_decl -> node Macro = decl_head 'macro' name:name generics:generic_params?
+                                params:params result:result? ('=' definition:expression)?
+                                where:where_clause?
+
+rule params -> node Params = '(' (param (',' param)* ','? params_comma?)? (')' | params_brace)
+-- a ',' left out between two parameters on a line: swiftc reports it at the second, reads it,
+-- and skips to the list's ')' (skipListUntilDeclRBrace)
+rule params_comma -> node Error = sameline !(')' | '{' | eof) report expected_comma param?
+                                  (matched '(' | matched '['
+                                   | !(')' | '{' | '}' | eof | decl_start) ^any)*
+-- the list's ')' left out, its body's '{' on the line: swiftc reports a missing ',' and a missing
+-- parameter there and reads the body (`func f(a: Int {`)
+rule params_brace = sameline &'{' report expected_comma report expected_param_name
+-- `label name: T`; one name is both
+rule param -> node Param = attribute* (&inout_name report inout_before_name)? label:param_name
+                           name:param_name? ':' type:type ^'...'? default:default_value?
+                         -- `func f(Int)`: swiftc reads it as `_: Int` and reports it
+                         | attribute* report unnamed_param type:type ^'...'? default:default_value?
+                           &(',' | ')' | '{' | eof | newline)
+                         -- `func f(1)`, `func f([1])`: swiftc's look-ahead takes an integer for a type
+                         -- (a value generic's) and the type then fails (canParseType, parseParamType)
+                         | &(int_lit &(',' | ')' | '=')) report param_type_expected ^any
+                           default:default_value?
+                         | &('[' int_lit ']' &(',' | ')' | '=')) '[' report element_type_expected
+                           report rbracket_array_type ^any ']' default:default_value?
+                         -- `func f([g(1)], "s")`: no name and no type; swiftc reports it and skips
+                         -- to the next ',' (a member read as a method with its `func` left out)
+                         | !(')' | ',' | '{' | eof) report expected_param_name
+                           (matched '(' | matched '[' | matched '{'
+                            | !(',' | ')' | '}' | eof | decl_start) ^any)*
+rule param_name = identifier | keyword
+rule default_value -> node Default = '=' expression
+rule effects = (^'async' | ^'throws' (sameline '(' thrown:type ')')? | ^'rethrows' | ^'reasync')*
+rule result -> node Result = '->' (&(!type_keyword type) decl_type
+                                   | report expected_type_result (sameline keyword)?)
+
+rule type_decl -> node TypeDecl = decl_head (^'struct' type_rest | ^'class' with in_class type_rest
+                                             | ^'actor' with in_actor type_rest
+                                             | ^'enum' with in_enum type_rest)
+                                | decl_head ^'protocol' name:name generics:primary_associated?
+                                  inheritance:protocol_inheritance? where:where_clause?
+                                  members:with requirements members
+rule type_rest = name:name generics:generic_params? inheritance:inheritance?
+                 where:where_clause? members:without requirements members
+rule extension_decl -> node Extension = decl_head (when nested &'extension' report file_scope)? 'extension' type:type inheritance:inheritance?
+                                        where:where_clause? members:without requirements
+                                        with in_extension members
+rule members -> node Members = '{' members_body members_end
+-- the kind's flag is read at the end only, and taken off for what is inside (a nested type)
+rule members_body = without no_trailing without in_pattern with nested without local
+                    without in_class without in_actor without in_enum without in_extension
+                    with in_members member_statements
+-- recovery in a type's body: swiftc's words for a member (`expected declaration`)
+rule member_statements = (';' | stray_name statement_end | member_decl | member_error)*
+-- a member is a declaration (an #if, a #warning, a macro's expansion): an expression or a
+-- statement in a type's body is swiftc's "expected declaration"
+rule member_decl = (if_config | pound_directive | declaration | macro_expansion) statement_end
+-- a name before a declaration on its line (`privateprivate var x`): swiftc takes it for a
+-- method's with no `func` and no '(', and the declaration for the next one on the line
+-- swiftc reads a member that starts with a name (no keyword) as a property when a '=' or a ':'
+-- follows it, else as a method: it reports the keyword left out, and a '(' left out too. Only
+-- first on its line or after a '{' or a ';' (after a declaration on the line: "expected
+-- declaration")
+rule stray_name -> node Error = !decl_start &identifier (newline | prev '{' | prev ';')
+                                (&(identifier ('=' | ':')) report expected_var_keyword
+                                 without constant bindings
+                                | report expected_func_keyword identifier
+                                  (sameline &identifier report second_identifier_func identifier)?
+                                  (generic_params? params | !'(' report expected_func_lparen)
+                                  effects result? where_clause? code_block?)
+-- swiftc skips to the next declaration or the body's '}' (skipUntilDeclRBrace), across lines
+rule member_error -> node Error = &error_token report expected_declaration error_token
+                                  (!decl_start !('#' config_word) error_token)*
+-- the file ends in the body: swiftc reports it there, in the kind's words, and takes the body
+rule members_end = '}' | &eof (when requirements report expected_protocol_end
+                              | when in_class report expected_class_end
+                              | when in_actor report expected_actor_end
+                              | when in_enum report expected_enum_end
+                              | when in_extension report expected_extension_end
+                              | report expected_struct_end)
+rule inheritance -> node Inheritance = ':' inherited (',' inherited)*
+rule inherited = &'class' report class_constraint ^'class' | type_or_missing
+-- a protocol's: `class` (AnyObject), first only
+rule protocol_inheritance -> node Inheritance = ':' (^'class' | type_or_missing)
+                                               (',' (&'class' report class_first ^'class'
+                                                    | type_or_missing))*
+-- recovery: no type where one must be (`var x:`, `enum E: {`, `struct S: , P`): swiftc reports it
+-- and goes on; a keyword on the line is taken in its place (parseTypeSimple)
+rule type_or_missing = !type_keyword type | report expected_type (sameline keyword)?
+-- a keyword starts no type but the specifiers' (`borrowing T`, `repeat each T`)
+rule type_keyword = keyword !('borrowing' | 'consuming' | '__consuming' | 'repeat')
+rule primary_associated -> node PrimaryAssociated = '<' name (',' name)* split '>'
+
+rule enum_case_decl -> node EnumCase = decl_head 'case' enum_element (',' enum_element)*
+rule enum_element -> node EnumElement = name:name params:tuple_type? ('=' raw:expression)?
+
+rule typealias_decl -> node Typealias = decl_head 'typealias' name:name generics:generic_params?
+                                        ('=' type:type | unless interface report typealias_value)?
+                                        where:where_clause?
+rule associatedtype_decl -> node AssociatedType = decl_head
+                                                  (unless requirements report associatedtype_outside)?
+                                                  'associatedtype' name:name
+                                                  inheritance:inheritance? ('=' default:type)?
+                                                  where:where_clause?
+rule operator_head = (attribute | attribute_config)* (infix:infix_modifier | modifier)*
+rule infix_modifier -> node Modifier = ^'infix'
+rule operator_decl -> node OperatorDecl = operator_head (when nested &'operator' report operator_file_scope)?
+                                          'operator' sameline name:(!eof ^any)
+                                          (&(glued '.') report expected_member_name '.')?
+                                          (':' group:name (',' name)*)?
+rule precedencegroup_decl -> node PrecedenceGroup = decl_head 'precedencegroup' name:name
+                                                    '{' attribute:precedence_attribute* '}'
+rule precedence_attribute -> node PrecedenceAttribute =
+    ^'higherThan' ':' higher:(name (',' name)*)
+  | ^'lowerThan' ':' lower:(name (',' name)*)
+  | ^'associativity' ':' !eof (assoc_left:^'left' | assoc_right:^'right' | assoc_none:^any)
+  | ^'assignment' ':' !eof ^any
+
+rule generic_params -> node GenericParams = (split '<' | '<') generic_param (',' generic_param)*
+                                            ','? split '>'
+-- `let N: Int`: a value generic (SE-0452)
+rule generic_param -> node GenericParam = (^'each' | ^'let')? name:name (':' constraint:type)?
+rule where_clause -> node Where = 'where' requirement (',' requirement)*
+rule requirement -> node Requirement = type (':' type | '==' type)
+
+

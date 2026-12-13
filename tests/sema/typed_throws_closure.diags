@@ -1,0 +1,2 @@
+== tests/sema/typed_throws_closure.swift
+tests/sema/typed_throws_closure.swift:4:33: error: thrown expression type 'any Error' cannot be converted to error type 'E'

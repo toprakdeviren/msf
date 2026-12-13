@@ -1,0 +1,412 @@
+(File
+  (Func
+    'h'
+    (Params
+      (Param
+        '_'
+        'a'
+        (CollectionType 'Int')))
+    (Block
+      (Var
+        'let'
+        (Binding
+          'b'
+          (Initializer 'a')))
+      (Var
+        'let'
+        (Binding
+          'c'
+          (Initializer
+            (Consume 'consume' 'b'))))
+      (Infix
+        '_'
+        (Assign)
+        (Consume 'copy' 'c'))))
+  (Func
+    'f'
+    (Params
+      (Param '_' 'b' 'Bool')
+      (Param '_' 'n' 'Int'))
+    (Result 'String')
+    (Block
+      (Var
+        'let'
+        (Binding
+          's'
+          (Initializer
+            (If
+              (Conditions 'b')
+              (Block
+                (String 'a'))
+              (Block
+                (String 'b'))))))
+      (Var
+        'let'
+        (Binding
+          't'
+          (Initializer
+            (Switch
+              'n'
+              (Case
+                (CaseLabel '0')
+                (String 'zero'))
+              (Case
+                'default'
+                (String 'other'))))))
+      (Return
+        (Infix 's' '+' 't'))))
+  (Macro
+    (Attribute 'freestanding' 'expression')
+    'stringify'
+    (GenericParams
+      (GenericParam 'T'))
+    (Params
+      (Param '_' 'value' 'T'))
+    (Result
+      (TupleType 'T' 'String'))
+    (MacroExpansion
+      'externalMacro'
+      (Arg
+        'module'
+        (String 'M'))
+      (Arg
+        'type'
+        (String 'S'))))
+  (Macro
+    (Attribute
+      'attached'
+      'member'
+      (MacroNames 'names' 'named' '(' 'init' ')'))
+    'Init'
+    (Params)
+    (MacroExpansion
+      'externalMacro'
+      (Arg
+        'module'
+        (String 'M'))
+      (Arg
+        'type'
+        (String 'I'))))
+  (Var
+    'let'
+    (Binding
+      'p'
+      (Initializer
+        (MacroExpansion
+          'stringify'
+          (Infix '1' '+' '2')))))
+  (TypeDecl
+    'struct'
+    'File'
+    (Inheritance
+      (Inverse 'Copyable'))
+    (Members
+      (Func
+        (Modifier 'consuming')
+        'close'
+        (Params)
+        (Block))
+      (Deinit
+        (Block))))
+  (Func
+    'take'
+    (Params
+      (Param
+        '_'
+        'f'
+        (Type 'consuming' 'File')))
+    (Block))
+  (Func
+    'look'
+    (Params
+      (Param
+        '_'
+        'f'
+        (Type 'borrowing' 'File')))
+    (Block))
+  (Func
+    'all'
+    (GenericParams
+      (GenericParam 'each' 'T'))
+    (Params
+      (Param
+        '_'
+        'value'
+        (Type 'repeat' 'each' 'T')))
+    (Result
+      (TupleType
+        (Type 'repeat' 'each' 'T')))
+    (Block
+      (Tuple
+        (PackExpansion
+          (PackElement 'value')))))
+  (TypeDecl
+    'struct'
+    'Box'
+    (GenericParams
+      (GenericParam 'each' 'T'))
+    (Members
+      (Var
+        'var'
+        (Binding
+          'items'
+          (TypeAnnotation
+            (TupleType
+              (Type 'repeat' 'each' 'T')))))))
+  (Func
+    'g'
+    (GenericParams
+      (GenericParam 'each' 'T'))
+    (Params
+      (Param
+        '_'
+        'v'
+        (Type 'repeat' 'each' 'T')))
+    (Block
+      (For
+        'x'
+        (PackExpansion
+          (PackElement 'v'))
+        (Block
+          (Postfix
+            'print'
+            (Call 'x'))))))
+  (Import
+    (Modifier 'private')
+    'Foundation')
+  (Var
+    (Modifier 'nonisolated' 'unsafe')
+    'var'
+    (Binding
+      'counter'
+      (Initializer '0')))
+  (TypeDecl
+    'enum'
+    'E'
+    (Inheritance 'Error')
+    (Members
+      (EnumCase
+        (EnumElement 'x'))))
+  (Func
+    't'
+    (Params)
+    'throws'
+    'E'
+    (Result 'Int')
+    (Block
+      (Throw
+        (ImplicitMember 'x'))))
+  (Var
+    'let'
+    (Binding
+      'cl'
+      (Initializer
+        (Closure
+          (ClosureHead
+            'throws'
+            'E'
+            (Result 'Int'))
+          '1'))))
+  (TypeDecl
+    'struct'
+    'W'
+    (GenericParams
+      (GenericParam
+        'T'
+        (Inverse 'Copyable')))
+    (Inheritance
+      (Inverse 'Copyable'))
+    (Members
+      (Var
+        'var'
+        (Binding
+          't'
+          (TypeAnnotation 'T')))))
+  (Extension
+    'W'
+    (Inheritance 'Copyable')
+    (Where
+      (Requirement 'T' 'Copyable'))
+    (Members))
+  (Func
+    's'
+    (Params
+      (Param
+        '_'
+        'x'
+        (Type 'sending' 'Int')))
+    (Result
+      (Type 'sending' 'Int'))
+    (Block 'x'))
+  (Func
+    'run'
+    (Params
+      (Param
+        '_'
+        'f'
+        (Type
+          (Attribute 'isolated' 'any')
+          (FunctionType
+            (TupleType)
+            'async'
+            'Void'))))
+    (Block))
+  (Func
+    'tc'
+    (GenericParams
+      (GenericParam 'T'))
+    (Params
+      (Param '_' 'a' 'Int')
+      (Param '_' 'b' 'Int'))
+    (Result
+      (TupleType 'Int' 'Int'))
+    (Block
+      (Tuple 'a' 'b')))
+  (Var
+    'let'
+    (Binding
+      'tcl'
+      (Initializer
+        (Postfix
+          'tc'
+          (Call '1' '2')))))
+  (TypeDecl
+    'struct'
+    'Span2'
+    (Inheritance
+      (Inverse 'Escapable'))
+    (Members))
+  (TypeDecl
+    (Modifier 'nonisolated')
+    'struct'
+    'NS'
+    (Members))
+  (Func
+    '`with space`'
+    (Params)
+    (Block))
+  (Var
+    'let'
+    (Binding
+      '`1x`'
+      (Initializer '1')))
+  (TypeDecl
+    'struct'
+    'V'
+    (GenericParams
+      (GenericParam 'let' 'N' 'Int'))
+    (Members))
+  (Var
+    'let'
+    (Binding
+      'v'
+      (TypeAnnotation
+        (TypeComponent
+          'V'
+          (GenericArgs '4')))))
+  (Func
+    'u'
+    (Params
+      (Param
+        '_'
+        'p'
+        (TypeComponent
+          'UnsafePointer'
+          (GenericArgs 'Int'))))
+    (Result 'Int')
+    (Block
+      (Unsafe
+        'unsafe'
+        (Postfix
+          'p'
+          (Member 'pointee')))))
+  (Func
+    (Modifier 'nonisolated' 'nonsending')
+    'ns'
+    (Params)
+    'async'
+    (Block))
+  (Func
+    (Attribute 'concurrent')
+    'cc'
+    (Params)
+    'async'
+    (Block))
+  (TypeDecl
+    'protocol'
+    'P'
+    (Members
+      (Func
+        'p'
+        (Params))))
+  (TypeDecl
+    (Attribute 'MainActor')
+    'struct'
+    'IC'
+    (Inheritance
+      (Type
+        (Attribute 'MainActor')
+        'P'))
+    (Members
+      (Func
+        'p'
+        (Params)
+        (Block))))
+  (Func
+    (Attribute 'abi' 'func' 'oldName' '(' ')')
+    'newName'
+    (Params)
+    (Block))
+  (TypeDecl
+    'struct'
+    'K'
+    (Members
+      (Func
+        'f'
+        (Params)
+        (Result 'Int')
+        (Block '1'))))
+  (Var
+    'let'
+    (Binding
+      'kp'
+      (Initializer
+        (KeyPath
+          'K'
+          'f'
+          (KeyPathPart)))))
+  (TypeDecl
+    'class'
+    'C'
+    (Members))
+  (Func
+    'wl'
+    (Params
+      (Param '_' 'c' 'C'))
+    (Block
+      (Var
+        (Modifier 'weak')
+        'let'
+        (Binding
+          'w'
+          (Initializer 'c')))
+      (Infix
+        '_'
+        (Assign)
+        'w')))
+  (Var
+    'let'
+    (Binding
+      'a'
+      (TypeAnnotation
+        (InlineArrayType '3' 'Int'))
+      (Initializer
+        (Collection '1' '2' '3'))))
+  (Var
+    'let'
+    (Binding
+      'm'
+      (TypeAnnotation
+        (InlineArrayType
+          '2'
+          (InlineArrayType '2' 'Double'))))))

@@ -1,0 +1,2 @@
+== tests/sema/generic_value.swift
+tests/sema/generic_value.swift:2:9: error: expected member name or initializer call after type name

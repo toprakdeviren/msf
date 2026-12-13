@@ -1,0 +1,102 @@
+== tests/contract/capture_types.swift
+ref 3:21 Int -> top Swift#164 Swift.Int : Int
+ref 3:30 self -> file 3:8 self : C
+ref 3:39 self -> file 3:30 self : _
+ref 3:44 n -> member capture_types#0 capture_types.C.n : Int
+ref 4:21 Int -> top Swift#164 Swift.Int : Int
+ref 4:35 self -> file 4:8 self : C
+ref 4:44 self -> file 4:35 self : _
+ref 4:50 n -> member capture_types#0 capture_types.C.n : Int
+ref 4:52 ?? -> top Swift#43 Swift.??(optional:defaultValue:) : (T?, () throws -> T) -> T
+ref 5:22 C -> top capture_types#0 capture_types.C : C
+ref 5:34 x -> file 5:18 x : _
+ref 5:40 x -> file 5:34 x : _
+ref 5:42 n -> member capture_types#0 capture_types.C.n : Int
+ref 5:59 x -> file 5:18 x : _
+ref 5:65 x -> file 5:59 x : _
+ref 5:68 n -> member capture_types#0 capture_types.C.n : Int
+ref 5:84 x -> file 5:18 x : _
+ref 5:90 y -> file 5:80 y : _
+ref 5:92 n -> member capture_types#0 capture_types.C.n : Int
+type C -> top capture_types#0 capture_types.C : C
+type Int -> top Swift#164 Swift.Int : Int
+expr 2:11-2:11 Int { Int=Swift#164 }
+expr 2:9-2:11 Int { Int=Swift#164 }
+expr 3:30-3:30 C { C=capture_types#0 }
+expr 3:39-3:39 C { C=capture_types#0 }
+expr 3:39-3:44 Int { Int=Swift#164 }
+expr 3:27-3:46 () -> Int { Int=Swift#164 }
+expr 4:35-4:35 C { C=capture_types#0 }
+expr 4:44-4:44 C? { C=capture_types#0 }
+expr 4:44-4:48 C { C=capture_types#0 }
+expr 4:44-4:50 Int? { Int=Swift#164 }
+expr 4:55-4:55 Int { Int=Swift#164 }
+expr 4:44-4:55 Int { Int=Swift#164 }
+expr 4:27-4:57 () -> Int { Int=Swift#164 }
+expr 5:22-5:22 C.Type { C=capture_types#0 }
+expr 5:22-5:24 C { C=capture_types#0 }
+expr 5:22-5:24 C { C=capture_types#0 }
+expr 5:20-5:24 C { C=capture_types#0 }
+expr 5:27-5:27 () -> Int { Int=Swift#164 }
+expr 5:34-5:34 C { C=capture_types#0 }
+expr 5:40-5:40 C { C=capture_types#0 }
+expr 5:40-5:42 Int { Int=Swift#164 }
+expr 5:31-5:44 () -> Int { Int=Swift#164 }
+expr 5:27-5:44 () { }
+expr 5:47-5:47 () -> Int? { Int=Swift#164 }
+expr 5:59-5:59 C { C=capture_types#0 }
+expr 5:65-5:65 C? { C=capture_types#0 }
+expr 5:65-5:66 C { C=capture_types#0 }
+expr 5:65-5:68 Int? { Int=Swift#164 }
+expr 5:51-5:70 () -> Int? { Int=Swift#164 }
+expr 5:47-5:70 () { }
+expr 5:73-5:73 () -> Int { Int=Swift#164 }
+expr 5:84-5:84 C { C=capture_types#0 }
+expr 5:90-5:90 C { C=capture_types#0 }
+expr 5:90-5:92 Int { Int=Swift#164 }
+expr 5:77-5:94 () -> Int { Int=Swift#164 }
+expr 5:73-5:94 () { }
+decl 1:7 C : C.Type
+decl 2:7 n : Int
+decl 3:8 a : () -> () -> Int
+decl 3:30 self : C
+decl 4:8 b : () -> () -> Int
+decl 4:35 self : C?
+decl 5:8 c : () -> ()
+decl 5:18 x : C
+decl 5:34 x : C
+decl 5:59 x : C?
+decl 5:80 y : C
+decide 3:44 one -> member capture_types#0 capture_types.C.n : Int : Int
+decide 4:50 one -> member capture_types#0 capture_types.C.n : Int : Int
+decide 4:52 one several -> top Swift#43 Swift.??(optional:defaultValue:) : (T?, () throws -> T) -> T : (consuming Int?, () throws -> Int) throws -> Int
+  sub T = Int (own)
+  arg 4:44 _ -> 0
+  arg 4:55 _ -> 1
+  param 0 optional 1 : Int?
+  param 1 defaultValue function byname 1 : Int
+decide 5:22 one initializer -> top capture_types#0 capture_types.C : C : C
+decide 5:42 one -> member capture_types#0 capture_types.C.n : Int : Int
+decide 5:68 one -> member capture_types#0 capture_types.C.n : Int : Int
+decide 5:92 one -> member capture_types#0 capture_types.C.n : Int : Int
+capture 3:27 file 3:8 self : C [item capture_list in_ref_member]
+capture 4:27 file 4:8 self : C [item valued self_capture weak_capture in_ref_member]
+capture 5:31 file 5:18 x : _ [item in_ref_member]
+capture 5:51 file 5:18 x : _ [item valued weak_capture in_ref_member]
+capture 5:77 file 5:18 x : _
+write 5:27 assign : root -
+write 5:47 assign : root -
+write 5:73 assign : root -
+literal 2:11 0
+literal 4:55 0
+literal 5:27 [not known]
+literal 5:47 [not known]
+literal 5:73 [not known]
+conv 4:35 C -> C? 02-types.scope:315 unwrap
+  part wrapped C -> C 02-types.scope:299 yes [class]
+conv 4:44 Int -> Int? 02-types.scope:315 unwrap
+  part wrapped Int -> Int 02-types.scope:299 yes [struct]
+conv 5:59 C -> C? 02-types.scope:315 unwrap
+  part wrapped C -> C 02-types.scope:299 yes [class]
+conv 5:65 Int -> Int? 02-types.scope:315 unwrap
+  part wrapped Int -> Int 02-types.scope:299 yes [struct]

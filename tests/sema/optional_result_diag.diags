@@ -1,0 +1,3 @@
+== tests/sema/optional_result_diag.swift
+tests/sema/optional_result_diag.swift:4:16: error: value of optional type 'Int?' must be unwrapped to a value of type 'Int'
+tests/sema/optional_result_diag.swift:6:16: error: value of optional type 'Int?' must be unwrapped to a value of type 'Int'

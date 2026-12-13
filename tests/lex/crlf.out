@@ -1,0 +1,18 @@
+   0    2:1    pos=84    len=3    nl=1 keyword                        kw=let             'let'
+   1    2:5    pos=88    len=1    nl=0 identifier                                        'x'
+   2    2:7    pos=90    len=1    nl=0 punct                          equal              '='
+   3    2:9    pos=92    len=1    nl=0 int_lit                                           '1'
+   4    8:1    pos=135   len=3    nl=1 keyword                        kw=let             'let'
+   5    8:5    pos=139   len=1    nl=0 identifier                                        'y'
+   6    8:7    pos=141   len=1    nl=0 punct                          equal              '='
+   7    8:9    pos=143   len=4    nl=0 int_lit.invalid                                   '0x1g'
+   8   15:1    pos=176   len=3    nl=1 keyword                        kw=let             'let'
+   9   15:5    pos=180   len=1    nl=0 identifier                                        'z'
+  10   15:7    pos=182   len=1    nl=0 punct                          equal              '='
+  11   15:9    pos=184   len=1    nl=0 identifier                                        'y'
+  12   15:11   pos=186   len=1    nl=0 operator                       ADD                '+'
+  13   16:1    pos=189   len=0    nl=1 eof                                               ''
+diag 3:2 pos=96 error conflict_marker: source control conflict marker in source file
+diag 8:12 pos=146 error num_digit_hex: 'g' is not a valid hexadecimal digit (0-9, A-F) in integer literal
+diag 9:2 pos=150 error conflict_marker: source control conflict marker in source file
+-- 189 bytes, valid UTF-8: yes, plain runs skipped 110 bytes

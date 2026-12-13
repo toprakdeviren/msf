@@ -1,0 +1,2 @@
+tests/sema/static_self_value/a.swift	SelfValue
+tests/sema/static_self_value/b.swift	SelfValue

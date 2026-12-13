@@ -1,0 +1,2 @@
+== tests/sema/switch_covered.swift
+tests/sema/switch_covered.swift:34:3: warning: switch must be exhaustive

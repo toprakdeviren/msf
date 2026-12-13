@@ -1,0 +1,2 @@
+== tests/sema/for_element.swift
+tests/sema/for_element.swift:11:35: error: cannot convert value of type 'Int' to specified type 'String'

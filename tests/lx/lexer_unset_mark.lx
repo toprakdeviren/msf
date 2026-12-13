@@ -1,0 +1,10 @@
+lines nl
+pattern nl = U+000A
+token letter
+token eof
+diag trouble error "a diagnostic at a saved position"
+mode code
+  'm' -> mark saved
+  'x' -> diag trouble at saved, emit letter
+  nl -> continue
+  eof -> emit eof

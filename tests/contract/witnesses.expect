@@ -1,0 +1,142 @@
+== tests/contract/witnesses.swift
+ref 1:28 Double -> top Swift#121 Swift.Double : Double
+ref 1:62 Double -> top Swift#121 Swift.Double : Double
+ref 1:73 Self -> file 1:10 Self : _
+ref 1:90 Double -> top Swift#121 Swift.Double : Double
+ref 2:11 Shape -> top witnesses#0 witnesses.Shape : Shape
+ref 2:38 String -> top Swift#258 Swift.String : String
+ref 2:50 area -> member witnesses#0 witnesses.Shape.area : Double
+ref 3:12 Shape -> top witnesses#0 witnesses.Shape : Shape
+ref 4:13 Double -> top Swift#121 Swift.Double : Double
+ref 5:13 Double -> top Swift#121 Swift.Double : Double
+ref 5:22 side -> member witnesses#4 witnesses.Sq.side : Double
+ref 5:27 * -> member Swift#1135 Swift.Double.*(lhs:rhs:) : (Double, Double) -> Double
+ref 5:29 side -> member witnesses#4 witnesses.Sq.side : Double
+ref 6:21 Double -> top Swift#121 Swift.Double : Double
+ref 6:32 Sq -> top witnesses#1 witnesses.Sq : Sq
+ref 6:37 Sq -> top witnesses#1 witnesses.Sq : Sq
+ref 6:37 init -> member witnesses#8 witnesses.Sq.init(side:) : (Double) -> Self
+ref 6:46 side -> member witnesses#4 witnesses.Sq.side : Double
+ref 6:51 * -> member Swift#1135 Swift.Double.*(lhs:rhs:) : (Double, Double) -> Double
+ref 6:53 f -> file 6:18 f : Double
+ref 7:14 Double -> top Swift#121 Swift.Double : Double
+ref 7:24 side -> member witnesses#4 witnesses.Sq.side : Double
+ref 7:31 unit -> file 7:8 unit : Double
+ref 8:14 Double -> top Swift#121 Swift.Double : Double
+ref 8:24 self -> file 8:3 self : Sq
+ref 8:29 side -> member witnesses#4 witnesses.Sq.side : Double
+ref 8:36 side -> file 8:8 side : Double
+ref 10:13 Int -> top Swift#164 Swift.Int : Int
+ref 10:18 Equatable -> top Swift#132 Swift.Equatable : Equatable
+ref 11:13 Sequence -> top Swift#240 Swift.Sequence : Sequence
+ref 12:15 Int -> top Swift#164 Swift.Int : Int
+ref 13:26 IndexingIterator -> top Swift#161 Swift.IndexingIterator : IndexingIterator
+ref 13:44 Int -> top Swift#164 Swift.Int : Int
+ref 13:52 items -> member witnesses#11 witnesses.Bag.items : [Int]
+ref 13:58 makeIterator -> member Swift#608 Swift.Collection.makeIterator() : () -> IndexingIterator<Self>
+ref 15:11 Hashable -> top Swift#158 Swift.Hashable : Hashable
+ref 15:29 Int -> top Swift#164 Swift.Int : Int
+type Shape -> top witnesses#0 witnesses.Shape : Shape
+type Double -> top Swift#121 Swift.Double : Double
+type String -> top Swift#258 Swift.String : String
+type Sq -> top witnesses#1 witnesses.Sq : Sq
+type Color -> top witnesses#2 witnesses.Color : Color
+type Int -> top Swift#164 Swift.Int : Int
+type Bag -> top witnesses#3 witnesses.Bag : Bag
+type IndexingIterator -> top Swift#161 Swift.IndexingIterator : IndexingIterator
+type P -> top witnesses#4 witnesses.P : P
+type Array -> top Swift#56 Swift.Array : Array
+type DefaultStringInterpolation -> top Swift#115 Swift.DefaultStringInterpolation : DefaultStringInterpolation
+type String.StringInterpolation -> top Swift#115 Swift.DefaultStringInterpolation : DefaultStringInterpolation
+expr 2:50-2:50 Double { Double=Swift#121 }
+expr 2:47-2:55 String { String=Swift#258 }
+expr 5:22-5:22 Double { Double=Swift#121 }
+expr 5:29-5:29 Double { Double=Swift#121 }
+expr 5:22-5:29 Double { Double=Swift#121 }
+expr 6:37-6:37 Sq.Type { Sq=witnesses#1 }
+expr 6:46-6:46 Double { Double=Swift#121 }
+expr 6:53-6:53 Double { Double=Swift#121 }
+expr 6:46-6:53 Double { Double=Swift#121 }
+expr 6:37-6:54 Sq { Sq=witnesses#1 }
+expr 6:37-6:54 Sq { Sq=witnesses#1 }
+expr 7:24-7:24 Double { Double=Swift#121 }
+expr 7:31-7:31 Double { Double=Swift#121 }
+expr 7:24-7:31 () { }
+expr 8:24-8:24 Sq { Sq=witnesses#1 }
+expr 8:24-8:29 Double { Double=Swift#121 }
+expr 8:36-8:36 Double { Double=Swift#121 }
+expr 8:24-8:36 () { }
+expr 13:52-13:52 [Int] { Array=Swift#56 Int=Swift#164 }
+expr 13:52-13:71 IndexingIterator<[Int]> { IndexingIterator=Swift#161 Array=Swift#56 Int=Swift#164 }
+decl 1:10 Shape : Shape.Type
+decl 1:22 area : Double
+decl 1:49 scaled : (Double) -> Self
+decl 1:59 f : Double
+decl 1:79 init : (Double) -> Self
+decl 1:84 unit : Double
+decl 2:24 describe : () -> String
+decl 3:8 Sq : Sq.Type
+decl 4:7 side : Double
+decl 5:7 area : Double
+decl 6:8 scaled : (Double) -> Sq
+decl 6:18 f : Double
+decl 7:3 init : (Double) -> Self
+decl 7:8 unit : Double
+decl 8:3 init : (Double) -> Self
+decl 8:8 side : Double
+decl 10:6 Color : Color.Type
+decl 10:35 red : Color
+decl 10:40 green : Color
+decl 11:8 Bag : Bag.Type
+decl 12:7 items : [Int]
+decl 13:8 makeIterator : () -> IndexingIterator<[Int]>
+decl 15:8 P : P.Type
+decl 15:26 x : Int
+conforms Sq Shape -> witnesses#0
+  witness witnesses.Shape.area -> member witnesses#5 witnesses.Sq.area : Double found
+  witness witnesses.Shape.scaled(by:) -> member witnesses#6 witnesses.Sq.scaled(by:) : (Double) -> Sq found
+  witness witnesses.Shape.init(unit:) -> member witnesses#7 witnesses.Sq.init(unit:) : (Double) -> Self found
+conforms Color Equatable -> Swift#132
+  witness Swift.Equatable.==(lhs:rhs:) -> - synthesized
+conforms Bag Sequence -> Swift#240
+  witness Swift.Sequence.makeIterator() -> member witnesses#12 witnesses.Bag.makeIterator() : () -> IndexingIterator<[Int]> found
+  witness Swift.Sequence.underestimatedCount -> member Swift#5723 Swift.Sequence.underestimatedCount : Int found default
+  witness Swift.Sequence.withContiguousStorageIfAvailable(_:) -> member Swift#5736 Swift.Sequence.withContiguousStorageIfAvailable(_:) : ((UnsafeBufferPointer<Self.Element>) throws -> R) -> R? found default
+  assoc Element = Int
+  assoc Iterator = IndexingIterator<[Int]>
+conforms P Hashable -> Swift#158
+  witness Swift.Hashable.hashValue -> - synthesized
+  witness Swift.Hashable.hash(into:) -> - synthesized
+conforms P Equatable -> Swift#132
+  witness Swift.Equatable.==(lhs:rhs:) -> - synthesized
+decide 2:48 one several -> member Swift#830 Swift.DefaultStringInterpolation.appendInterpolation(_:) : (T) -> () : (Double) -> ()
+  sub Self = DefaultStringInterpolation (owner)
+  sub T = Double (own)
+  arg 2:50 _ -> 0
+  param 0 _ 1 : Double
+decide 5:27 one several -> member Swift#1135 Swift.Double.*(lhs:rhs:) : (Double, Double) -> Double : (Double, Double) -> Double
+  sub Self = Double (owner)
+  arg 5:22 _ -> 0
+  arg 5:29 _ -> 1
+  param 0 lhs 1 : Double
+  param 1 rhs 1 : Double
+decide 6:37 one -> member witnesses#8 witnesses.Sq.init(side:) : (Double) -> Self : (Double) -> Sq
+  sub Self = Sq (owner)
+  arg 6:46 side -> 0
+  param 0 side 1 : Double
+decide 6:51 one several -> member Swift#1135 Swift.Double.*(lhs:rhs:) : (Double, Double) -> Double : (Double, Double) -> Double
+  sub Self = Double (owner)
+  arg 6:46 _ -> 0
+  arg 6:53 _ -> 1
+  param 0 lhs 1 : Double
+  param 1 rhs 1 : Double
+decide 8:29 one -> member witnesses#4 witnesses.Sq.side : Double : Double
+  sub Self = Sq (owner)
+decide 13:58 one several -> member Swift#608 Swift.Collection.makeIterator() : () -> IndexingIterator<Self> : () -> IndexingIterator<[Int]>
+  sub Element = Int (owner)
+  sub Self = [Int] (owner)
+write 7:24 assign : self file 7:3 . member member witnesses#4
+write 8:29 assign : root file 8:3 . member member witnesses#4
+literal 2:47 \(2:48)
+literal 7:24 [not known]
+literal 8:24 [not known]

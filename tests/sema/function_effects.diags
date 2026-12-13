@@ -1,0 +1,13 @@
+== tests/sema/function_effects.swift
+tests/sema/function_effects.swift:10:23: error: invalid conversion from throwing function of type '(Int) throws -> Int' to non-throwing function type '(Int) -> Int'
+tests/sema/function_effects.swift:14:6: error: invalid conversion from throwing function of type '(Int) throws -> Int' to non-throwing function type '(Int) -> Int'
+tests/sema/function_effects.swift:15:6: error: cannot pass function of type '(Int) async -> Int' to parameter expecting synchronous function type
+tests/sema/function_effects.swift:19:23: error: invalid conversion from throwing function of type '(Int) throws -> Int' to non-throwing function type '(Int) -> Int'
+tests/sema/function_effects.swift:21:21: error: invalid conversion from throwing function of type '() throws -> Void' to non-throwing function type '() -> Void'
+tests/sema/function_effects.swift:22:26: error: invalid conversion from throwing function of type '(Int) throws -> Int' to non-throwing function type '(Int) -> Int'
+tests/sema/function_effects.swift:25:23: error: invalid conversion from 'async' function of type '(Int) async -> Int' to synchronous function type '(Int) -> Int'
+tests/sema/function_effects.swift:26:31: error: invalid conversion from 'async' function of type '(Int) async -> Int' to synchronous function type '(Int) -> Int'
+tests/sema/function_effects.swift:27:26: error: invalid conversion from 'async' function of type '(Int) async -> Int' to synchronous function type '(Int) -> Int'
+tests/sema/function_effects.swift:29:21: error: cannot pass function of type '(Int) async -> Int' to parameter expecting synchronous function type
+tests/sema/function_effects.swift:33:10: error: invalid conversion from throwing function of type '(Int) throws -> Int' to non-throwing function type '(Int) -> Int'
+tests/sema/function_effects.swift:34:10: error: invalid conversion from throwing function of type '(Int) throws -> Int' to non-throwing function type '(Int) -> Int'

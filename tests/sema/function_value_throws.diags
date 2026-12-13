@@ -1,0 +1,3 @@
+== tests/sema/function_value_throws.swift
+tests/sema/function_value_throws.swift:4:3: error: call can throw, but it is not marked with 'try' and the error is not handled
+tests/sema/function_value_throws.swift:5:3: error: call can throw, but it is not marked with 'try' and the error is not handled

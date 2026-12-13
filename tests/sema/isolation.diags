@@ -1,0 +1,11 @@
+== tests/sema/isolation.swift
+tests/sema/isolation.swift:3:24: error: call to main actor-isolated instance method 'f()' in a synchronous nonisolated context [#ActorIsolatedCall]
+tests/sema/isolation.swift:4:23: error: call to main actor-isolated instance method 'f()' in a synchronous nonisolated context [#ActorIsolatedCall]
+tests/sema/isolation.swift:12:52: error: call to actor-isolated instance method 'k()' in a synchronous nonisolated context [#ActorIsolatedCall]
+tests/sema/isolation.swift:15:29: error: actor-isolated property 'n' can not be referenced on a nonisolated actor instance
+tests/sema/isolation.swift:16:64: error: actor-isolated property 'n' can not be referenced from a Sendable closure
+tests/sema/isolation.swift:20:33: error: actor-isolated property 'm' cannot be accessed from outside of the actor
+tests/sema/isolation.swift:21:33: error: actor-isolated property 'm' cannot be accessed from outside of the actor
+tests/sema/isolation.swift:22:27: error: actor-isolated property 'm' can not be referenced on a nonisolated actor instance
+tests/sema/isolation.swift:24:26: error: actor-isolated property 'm' can not be referenced from a nonisolated context
+tests/sema/isolation.swift:25:32: error: actor-isolated property 'm' cannot be accessed from outside of the actor

@@ -1,0 +1,2 @@
+== tests/sema/type_identity_module.swift
+tests/sema/type_identity_module.swift:8:28: error: cannot convert value of type 'type_identity_module.Data' to specified type 'Foundation.Data'

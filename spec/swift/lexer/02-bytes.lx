@@ -1,0 +1,21 @@
+-- ═══════════════════════════════════════════════════════════════════════════
+-- 2. Bytes: line breaks, and Swift's recovery from ill-formed UTF-8
+-- ═══════════════════════════════════════════════════════════════════════════
+
+pattern bom  = U+FEFF
+pattern nl   = U+000D U+000A | U+000A | U+000D               -- one line break; CRLF is one
+pattern cont = 0x80..0xBF
+
+-- Swift's recovery run (measured): from a lead byte, its continuation bytes up to the
+-- expected length; from any other byte, up to the next lead byte. It also matches valid
+-- sequences; wherever it is used, a rule that reads valid scalars comes first and wins.
+pattern bad_utf8 =
+    0xC2..0xDF cont{0..1}
+  | 0xE0..0xEF cont{0..2}
+  | 0xF0..0xF4 cont{0..3}
+  | (0x80..0xC1 | 0xF5..0xFF)+
+
+pattern not_lf_byte = 0x00..0x09 | 0x0B..0xFF
+pattern line_byte   = 0x00..0x09 | 0x0B..0x0C | 0x0E..0xFF     -- any byte but LF and CR
+
+

@@ -1,0 +1,12 @@
+-- `merge` compares resolved table entries and token values.
+lines nl
+pattern nl = U+000A
+token w value v
+token newline
+token eof
+
+mode code
+  'a' -> emit w merge v=1
+  'b' -> emit w merge v=2
+  nl  -> emit newline
+  eof -> emit eof

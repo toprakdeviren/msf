@@ -1,0 +1,3 @@
+== tests/sema/force_plain.swift
+tests/sema/force_plain.swift:2:10: error: cannot force unwrap value of non-optional type 'Int'
+tests/sema/force_plain.swift:5:61: error: cannot force unwrap value of non-optional type 'Int'

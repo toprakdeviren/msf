@@ -1,0 +1,65 @@
+(File
+  (PrecedenceGroup
+    'PipeRight'
+    (PrecedenceAttribute 'associativity' 'left')
+    (PrecedenceAttribute 'higherThan' 'DefaultPrecedence'))
+  (PrecedenceGroup
+    'Power'
+    (PrecedenceAttribute 'associativity' 'right')
+    (PrecedenceAttribute 'higherThan' 'MultiplicationPrecedence'))
+  (OperatorDecl
+    (Modifier 'infix')
+    '|>'
+    'PipeRight')
+  (OperatorDecl
+    (Modifier 'infix')
+    '**'
+    'Power')
+  (OperatorDecl
+    (Modifier 'infix')
+    '<>')
+  (Var
+    'let'
+    (Binding
+      'a'
+      (Initializer
+        (Infix
+          (Infix 'x' '|>' 'f')
+          '|>'
+          'g'))))
+  (Var
+    'let'
+    (Binding
+      'b'
+      (Initializer
+        (Infix
+          (Infix
+            '2'
+            '**'
+            (Infix '3' '**' '4'))
+          '*'
+          '5'))))
+  (Var
+    'let'
+    (Binding
+      'c'
+      (Initializer
+        (Infix
+          'p'
+          '<>'
+          (Infix 'q' '==' 'r')))))
+  (Var
+    'let'
+    (Binding
+      'd'
+      (Initializer
+        (Try
+          'try'
+          (Infix
+            (Postfix
+              'f'
+              (Call))
+            '+'
+            (Postfix
+              'g'
+              (Call))))))))

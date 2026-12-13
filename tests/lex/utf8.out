@@ -1,0 +1,19 @@
+   0    1:1    pos=0     len=3    nl=0 keyword                        kw=let             'let'
+   1    1:5    pos=4     len=1    nl=0 identifier                                        'a'
+   2    1:7    pos=6     len=1    nl=0 punct                          equal              '='
+   3    1:9    pos=8     len=1    nl=0 int_lit                                           '1'
+   4    1:13   pos=12    len=1    nl=0 identifier                                        'b'
+   5    2:1    pos=14    len=1    nl=1 string_begin                                      '"'
+   6    2:2    pos=15    len=4    nl=0 string_segment                                    'x\xE2\x82y'
+   7    2:6    pos=19    len=1    nl=0 string_end                                        '"'
+   8    3:1    pos=27    len=3    nl=1 keyword                        kw=let             'let'
+   9    3:7    pos=33    len=1    nl=0 identifier                                        'c'
+  10    3:9    pos=35    len=1    nl=0 punct                          equal              '='
+  11    3:11   pos=37    len=1    nl=0 int_lit                                           '2'
+  12    4:1    pos=40    len=0    nl=1 eof                                               ''
+diag 1:11 pos=10 error invalid_utf8: invalid UTF-8 found in source file
+diag 2:3 pos=16 error invalid_utf8: invalid UTF-8 found in source file
+diag 2:11 pos=24 error invalid_utf8: invalid UTF-8 found in source file
+diag 3:5 pos=31 warning nbsp: non-breaking space (U+00A0) used instead of regular space
+diag 3:12 pos=38 warning nul_char: nul character embedded in middle of file
+-- 40 bytes, valid UTF-8: no, plain runs skipped 12 bytes

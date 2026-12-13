@@ -1,0 +1,5 @@
+== tests/sema/pack_and_actor_isolation.swift
+tests/sema/pack_and_actor_isolation.swift:14:5: error: call to main actor-isolated instance method 'step()' in a synchronous nonisolated context [#ActorIsolatedCall]
+tests/sema/pack_and_actor_isolation.swift:33:5: error: call to main actor-isolated instance method 'run()' in a synchronous nonisolated context [#ActorIsolatedCall]
+tests/sema/pack_and_actor_isolation.swift:34:3: error: call to main actor-isolated global function 'modernMainGlobal()' in a synchronous nonisolated context [#ActorIsolatedCall]
+tests/sema/pack_and_actor_isolation.swift:35:5: error: call to main actor-isolated instance method 'modernRun()' in a synchronous nonisolated context [#ActorIsolatedCall]

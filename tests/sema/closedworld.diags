@@ -1,0 +1,2 @@
+== tests/sema/closedworld.swift
+tests/sema/closedworld.swift:33:50: error: value of type 'Plain' has no member 'bar'

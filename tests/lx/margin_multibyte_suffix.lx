@@ -1,0 +1,19 @@
+-- The reversed margin DFA must pass through a nonaccepting state for the 'ab' suffix.
+lines nl
+pattern nl = U+000A
+token block
+token eof
+diag closer error "invalid closing margin"
+diag indent error "indentation differs"
+diag indents error "{arg} lines differ"
+margin layout = 'ab'
+  closer diag closer
+  differ any diag indent lines indents
+mode code
+  '<' -> push body region block
+  nl -> continue
+  eof -> emit eof
+mode body
+  '>' -> check layout, end region
+  any -> continue
+  eof -> end region

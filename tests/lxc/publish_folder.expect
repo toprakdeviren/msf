@@ -1,0 +1,14 @@
+== the header is a folder
+lx: cannot rename out/lx.gen.h.PID.tmp: Is a directory
+exit 2
+out/lx.gen.c: OLD C
+out/lx.gen.h/
+== the code is a folder, the header is a file
+lx: cannot rename out/lx.gen.c.PID.tmp: Is a directory; the old header was put back
+exit 2
+out/lx.gen.c/
+out/lx.gen.h: OLD H
+== the code is a folder, there is no header
+lx: cannot rename out/lx.gen.c.PID.tmp: Is a directory; the new header was removed
+exit 2
+out/lx.gen.c/

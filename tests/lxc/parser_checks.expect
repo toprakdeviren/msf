@@ -1,0 +1,35 @@
+lx: p.syntax:4: rule a reaches itself before a token (left recursion)
+exit 2
+lx: p.syntax:4: rule identifier has the name of a token kind of the lexer
+exit 2
+lx: p.syntax:3: spelling 'a b' is not a single token of the lexer
+exit 2
+lx: p.syntax:3: duplicate `start` declaration
+exit 2
+lx: p.syntax: precedence: more than one group has `else`
+exit 2
+lx: p.syntax:6: `closed` must follow an operator
+exit 2
+lx: p.syntax: precedence: group A is written twice
+exit 2
+lx: p.syntax:2: pairs: conflicting delimiter '('
+exit 2
+lx: p.syntax:2: start: rule file must build a node (-> node)
+exit 2
+lx: p.syntax:3: ^ keeps a token: ^'static', ^identifier, ^head '<'
+exit 2
+lx: p.syntax:1: pairs: closer ')' is written twice
+exit 2
+lx: p.syntax:4: fold requires a default precedence group (else)
+exit 2
+lx: p.syntax:2: rule file reaches itself before a token (left recursion)
+exit 2
+lx: p.syntax:2: rule file reaches itself before a token (left recursion)
+exit 2
+exit 0
+lx: p.syntax:2: expression nested more than 128 levels deep
+exit 2
+lx: p.syntax:3: fold expression cannot produce an operand
+exit 2
+lx: p.syntax:4: fold expression cannot produce a complete operator sequence
+exit 2

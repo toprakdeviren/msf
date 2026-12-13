@@ -1,0 +1,10 @@
+== tests/sema/switch.swift
+tests/sema/switch.swift:5:3: error: switch must be exhaustive
+tests/sema/switch.swift:7:3: error: switch must be exhaustive
+tests/sema/switch.swift:10:3: error: switch must be exhaustive
+tests/sema/switch.swift:12:3: error: switch must be exhaustive
+tests/sema/switch.swift:15:3: error: switch must be exhaustive
+tests/sema/switch.swift:18:3: error: switch must be exhaustive
+tests/sema/switch.swift:19:3: warning: switch must be exhaustive
+tests/sema/switch.swift:20:3: warning: switch must be exhaustive
+tests/sema/switch.swift:23:3: error: switch must be exhaustive

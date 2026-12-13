@@ -1,0 +1,4 @@
+== tests/sema/redundant_switch_case.swift
+tests/sema/redundant_switch_case.swift:9:10: warning: case is already handled by previous patterns; consider removing it
+tests/sema/redundant_switch_case.swift:26:10: warning: case is already handled by previous patterns; consider removing it
+tests/sema/redundant_switch_case.swift:41:10: warning: case is already handled by previous patterns; consider removing it

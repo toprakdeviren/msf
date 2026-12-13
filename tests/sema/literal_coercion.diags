@@ -1,0 +1,4 @@
+== tests/sema/literal_coercion.swift
+tests/sema/literal_coercion.swift:4:14: error: cannot convert value of type 'R' to specified type 'Int'
+tests/sema/literal_coercion.swift:5:17: error: cannot convert value of type 'N' to specified type 'String'
+tests/sema/literal_coercion.swift:6:17: error: cannot convert value of type 'Double' to specified type 'String'

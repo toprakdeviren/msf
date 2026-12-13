@@ -1,0 +1,4 @@
+== tests/sema/conflicting_args_module.swift
+tests/sema/conflicting_args_module.swift:3:15: error: conflicting arguments to generic parameter 'T' ('Int' vs. 'Double')
+tests/sema/conflicting_args_module.swift:4:9: error: conflicting arguments to generic parameter 'T' ('Int' vs. 'Double')
+tests/sema/conflicting_args_module.swift:5:9: error: conflicting arguments to generic parameter 'T' ('Double' vs. 'Int')

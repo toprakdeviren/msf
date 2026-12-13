@@ -1,0 +1,92 @@
+-- lx.lx — the .lx format in its own words: how a .lx file is cut into tokens.
+--
+-- Every .lx file, this one included, is lexed by the engine with these rules. They are
+-- compiled into tools/lxc/boot/lx.gen.* (`make boot`); `make check-boot` rebuilds the tables from
+-- this file with the current reader and checks they are the same (a fixed point).
+--
+-- The format's own words are one list, the `keywords` block below. The reader compares
+-- their ids (LXKW_*), never their spelling. Every word is contextual, as Swift's `some`
+-- or `prefix`: a word is a name that carries its id, and its position decides. So `class`
+-- declares a class at the start of a line and is just a Swift keyword inside a
+-- `keywords` block; `punct` is a declaration and also a token kind's name.
+
+lines nl
+
+
+class letter     = 'a'..'z', 'A'..'Z', '_'
+class digit      = '0'..'9'
+class hex_digit  = digit, 'a'..'f', 'A'..'F'
+class name_char  = letter, digit
+class line_break = U+000A, U+000D
+class blank      = ' ', U+0009
+class in_single  = scalar except "'", line_break   -- quotes take no escapes
+class in_double  = scalar except '"', line_break
+
+pattern nl        = U+000D U+000A | U+000A | U+000D
+pattern line_byte = 0x00..0x09 | 0x0B..0x0C | 0x0E..0xFF
+
+
+token name                  -- a name; one of the words below carries its id
+token string  forms single double
+token ucp                   -- U+XXXX
+token byte                  -- 0xNN
+token number
+token punct
+token bad                   -- an unterminated quote, ill-formed UTF-8
+token whitespace
+token newline
+token comment
+token eof
+
+trivia whitespace, newline, comment
+leading_newline after newline
+
+
+keywords
+  -- declarations
+  lines class pattern token trivia leading_newline keywords contextual operators punct
+  diag mode rules predicate table margin
+  -- class expressions
+  except also measured scalar
+  -- token declarations
+  forms flags value after containing
+  -- patterns
+  any eof bof without
+  -- rules
+  include each keyword hold eager fallback when unless cut_at
+  -- margins
+  closer differ
+  -- guards
+  before prev is not and or nothing else hex_value is_scalar hinted
+  -- actions
+  emit merge empty op form lookup push open region pop rescan continue end as
+  unterminated at if arg start first mark drop held diagnostics check
+  -- diagnostics
+  error warning
+  -- syntax files (.syntax): rules, the tree, operator precedence
+  rule node fold leaves precedence group left right none closed
+  sameline newline split head with glued hint
+
+
+mode code
+  '--' line_byte*                             -> emit comment
+  "'" in_single* "'"                          -> emit string.single
+  '"' in_double* '"'                          -> emit string.double
+  "'" in_single*                  fallback    -> emit bad          -- no closing quote on the line
+  '"' in_double*                  fallback    -> emit bad
+  'U+' hex_digit+                             -> emit ucp
+  '0x' hex_digit+                             -> emit byte
+  digit+                                      -> emit number
+  each keyword k                              -> emit name keyword=k
+  letter name_char* ('.' letter name_char*)*  -> emit name         -- kind.form.flag chains
+  '->'                                        -> emit punct
+  '..'                                        -> emit punct
+  '!='                                        -> emit punct
+  '=='                                        -> emit punct
+  '<='                                        -> emit punct
+  '>='                                        -> emit punct
+  blank+                                      -> emit whitespace merge
+  nl                                          -> emit newline
+  eof                                         -> emit eof
+  any                             fallback    -> emit punct        -- = , | * + ? ( ) { } : # - ⚠ …
+  0x80..0xFF                      fallback    -> emit bad          -- ill-formed UTF-8

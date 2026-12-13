@@ -1,0 +1,2 @@
+lx: spec.lx:8:25: rescan cannot have a condition (at 'if')
+exit 2

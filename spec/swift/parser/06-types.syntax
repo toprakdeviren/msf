@@ -1,0 +1,57 @@
+-- ═══════════════════════════════════════════════════════════════════════════
+-- 6. Types
+-- ═══════════════════════════════════════════════════════════════════════════
+
+-- attributes and specifiers in any order: `sending @escaping @isolated(any) () async -> T`
+rule type -> node? Type = (type_attribute | type_specifier)* type_body
+rule type_specifier = ^'nonisolated' (sameline '(' (^'nonsending' | identifier) ')')? | ^'some' | ^'any' | ^'inout' | ^'borrowing' | ^'consuming'
+                    | ^'isolated' | ^'sending' | ^'each' | ^'repeat' | ^'__owned' | ^'__shared'
+-- a function type: what is before the arrow is a tuple type
+rule type_body -> node? FunctionType = &(matched '(' effects '->') with function_params composition
+                                        effects '->' without function_params type
+                                      | composition (effects '->' type)?
+rule composition -> node? Composition = suffixed_type ('&' suffixed_type)*
+rule suffixed_type -> node? SuffixedType = primary_type type_suffix*
+rule type_suffix = optional_type | unwrapped_type | metatype
+rule metatype -> node Metatype = '.' (^'Type' | ^'Protocol')
+-- after a split `>`, the rest of the token: `Task<Void, Never>?` is `>?` to the lexer
+-- (glued: `String??` is a double optional, `String ?? x` an operator)
+rule optional_type -> node Optional = punct.question_postfix | glued split '?'
+rule unwrapped_type -> node ImplicitlyUnwrapped = punct.exclaim_postfix | glued split '!'
+rule primary_type = inverse_type | tuple_member_type | inline_array_type | collection_type | type_name
+-- `~Copyable`: a type's suppressed conformance (swiftc: InverseTypeRepr)
+rule inverse_type -> node Inverse = '~' primary_type
+-- `(each Input).Output`: a member of a parenthesized type (swiftc: parseTypeSimple)
+rule tuple_member_type -> node? MemberType = tuple_type
+                                             ('.' !('Type' | 'Protocol' | 'self') type_component)*
+rule type_name -> node? TypeName = type_component ('.' !('Type' | 'Protocol') member:type_component)*
+rule type_component -> node? TypeComponent = (&(any '::') module_selector)? any_name generic_args?
+-- `Swift::Int`: the module a name is looked up in (SE-0491)
+rule module_selector -> node ModuleSelector = any_name '::'
+-- `Bundle< >`: none, a parameter pack's empty list
+rule generic_args -> node GenericArgs = '<' (generic_arg (',' generic_arg)* ','?)? split '>'
+-- `InlineArray<9, Float>`: a value as an argument (swiftc: parseTypeOrValue)
+rule generic_arg = int_lit | type
+rule collection_type -> node CollectionType = '[' type (':' type)? ']'
+-- `[3 of Int]`: InlineArray<3, Int> (SE-0483); the count one token, a value or a value
+-- generic's name, so that every other `[` fails at its second token
+rule inline_array_type -> node InlineArrayType = '[' (int_lit | ^'_' | identifier) 'of' type ']'
+-- a label in a function type's parameters is reported (swiftc corrects it to `_ x`); `inout`
+-- before the name too
+rule element_names = &inout_name report inout_before_name param_name label_check param_name
+                   | label_check param_name param_name?
+rule label_check = (when function_params !'_' report function_type_label)?
+rule inout_name = 'inout' param_name ':'
+rule tuple_type -> node TupleType = '(' (tuple_type_element (',' tuple_type_element)* ','?
+                                        tuple_type_comma?)? ')'
+-- recovery: a token no element goes on with (`(Int, [String]])`, `(() - T)`): swiftc reports the
+-- ',' there, reads an element (a type: "expected type" when none) and skips to the ')'
+rule tuple_type_comma -> node Error = sameline !(')' | '{' | eof) report expected_comma
+                                      (tuple_type_element | report expected_type)
+                                      (matched '(' | matched '[' | matched '{'
+                                       | !(')' | '}' | eof | decl_start) ^any)*
+rule tuple_type_element -> node? TupleTypeElement = (names:element_names ':')? without function_params
+                                                    type ^'...'?
+                                                    default:default_value?   -- an enum case's value
+
+

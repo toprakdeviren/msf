@@ -1,0 +1,48 @@
+== tests/contract/existential_spelling.swift
+ref 1:8 Foundation -> module Foundation
+ref 2:9 URLSession -> top Foundation#1051 Foundation.URLSession : URLSession
+ref 2:20 shared -> member Foundation#6647 Foundation.URLSession.shared : URLSession
+ref 2:27 dataTask -> member Foundation#6715 Foundation.URLSession.dataTask(with:completionHandler:) : (URL, (Data?, URLResponse?, (any Error)?) -> Void) -> URLSessionDataTask
+ref 2:42 init -> member Foundation#13994 Foundation.URL.init(string:) : (String) -> Self?
+ref 2:42 URL -> top Foundation#1255 Foundation.URL : URL
+ref 3:18 Error -> top Swift#133 Swift.Error : Error
+ref 3:37 Error -> top Swift#133 Swift.Error : Error
+type URLSession -> top Foundation#1051 Foundation.URLSession : URLSession
+type URL -> top Foundation#1255 Foundation.URL : URL
+type Error -> top Swift#133 Swift.Error : Error
+type Array -> top Swift#56 Swift.Array : Array
+type String -> top Swift#258 Swift.String : String
+type Data -> top Foundation#1174 Foundation.Data : Data
+type URLSessionDataTask -> top Foundation#1053 Foundation.URLSessionDataTask : URLSessionDataTask
+type URLResponse -> top Foundation#1048 Foundation.URLResponse : URLResponse
+type Void -> alias top Swift#299 Swift.Void : Void = ()
+expr 2:9-2:9 URLSession.Type { URLSession=Foundation#1051 }
+expr 2:9-2:20 URLSession { URLSession=Foundation#1051 }
+expr 2:42-2:42 URL.Type { URL=Foundation#1255 }
+expr 2:54-2:56 String { String=Swift#258 }
+expr 2:42-2:57 URL? { URL=Foundation#1255 }
+expr 2:42-2:58 URL { URL=Foundation#1255 }
+expr 2:61-2:74 (Data?, URLResponse?, (any Error)?) -> Void { Data=Foundation#1174 URLResponse=Foundation#1048 Error=Swift#133 Void=alias Swift#299 }
+expr 2:9-2:74 URLSessionDataTask { URLSessionDataTask=Foundation#1053 }
+expr 2:7-2:74 URLSessionDataTask { URLSessionDataTask=Foundation#1053 }
+decl 2:5 t : URLSessionDataTask
+decl 2:63 d : Data?
+decl 2:66 r : URLResponse?
+decl 2:69 e : (any Error)?
+decl 3:6 f : ((any Error)?, [any Error]) -> ()
+decl 3:10 e : (any Error)?
+decl 3:29 x : [any Error]
+decide 2:9 one -> top Foundation#1051 Foundation.URLSession : URLSession : URLSession.Type
+decide 2:20 one -> member Foundation#6647 Foundation.URLSession.shared : URLSession : URLSession
+  sub Self = URLSession (owner)
+decide 2:27 one -> member Foundation#6715 Foundation.URLSession.dataTask(with:completionHandler:) : (URL, (Data?, URLResponse?, (any Error)?) -> Void) -> URLSessionDataTask : (URL, (Data?, URLResponse?, (any Error)?) -> Void) -> URLSessionDataTask
+  sub Self = URLSession (owner)
+  arg 2:42 with -> 0
+  arg 2:61 _ -> 1 trailing
+  param 0 with 1 : URL
+  param 1 completionHandler function escaping 1 : (Data?, URLResponse?, (any Error)?) -> Void
+decide 2:42 one -> member Foundation#13994 Foundation.URL.init(string:) : (String) -> Self? : (String) -> URL?
+  sub Self = URL (owner)
+  arg 2:54 string -> 0
+  param 0 string 1 : String
+literal 2:54 "a"

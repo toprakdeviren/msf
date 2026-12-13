@@ -1,0 +1,2 @@
+== tests/sema/inout_pointer.swift
+tests/sema/inout_pointer.swift:5:24: error: cannot convert value of type 'UnsafeMutablePointer<Int64>' to expected argument type 'UnsafeMutablePointer<Int32>'

@@ -1,0 +1,2 @@
+== tests/sema/subscript_pattern_any_label.swift
+tests/sema/subscript_pattern_any_label.swift:5:11: error: value of type 'Box' has no subscripts

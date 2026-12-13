@@ -1,0 +1,2 @@
+== tests/sema/rethrows_direct.swift
+tests/sema/rethrows_direct.swift:6:3: error: call can throw, but it is not marked with 'try' and the error is not handled

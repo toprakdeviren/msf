@@ -1,0 +1,6 @@
+== tests/sema/keypath_writable_place.swift
+tests/sema/keypath_writable_place.swift:6:9: error: cannot convert value of type 'KeyPath<S, Int>' to expected argument type 'WritableKeyPath<S, Int>'
+tests/sema/keypath_writable_place.swift:7:9: error: cannot convert value of type 'KeyPath<S, Int>' to expected argument type 'WritableKeyPath<S, Int>'
+tests/sema/keypath_writable_place.swift:9:9: error: cannot convert value of type 'KeyPath<S, Int>' to expected argument type 'WritableKeyPath<S, Int>'
+tests/sema/keypath_writable_place.swift:10:9: error: cannot convert value of type 'KeyPath<C, Int>' to expected argument type 'ReferenceWritableKeyPath<C, Int>'
+tests/sema/keypath_writable_place.swift:12:36: error: cannot convert key path type 'KeyPath<S, Int>' to contextual type 'WritableKeyPath<S, Int>'

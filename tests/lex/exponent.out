@@ -1,0 +1,46 @@
+   0    1:1    pos=0     len=2    nl=0 float_lit.invalid                                 '1e'
+   1    1:4    pos=3     len=3    nl=0 float_lit.invalid                                 '1e+'
+   2    1:8    pos=7     len=4    nl=0 float_lit.invalid                                 '1e5x'
+   3    1:13   pos=12    len=4    nl=0 float_lit.invalid                                 '1e_5'
+   4    1:18   pos=17    len=5    nl=0 float_lit.invalid                                 '1e+_5'
+   5    1:24   pos=23    len=3    nl=0 float_lit.invalid                                 '1ex'
+   6    1:28   pos=27    len=4    nl=0 float_lit.invalid                                 '1.5e'
+   7    1:33   pos=32    len=6    nl=0 float_lit.invalid                                 '1.5e+x'
+   8    2:1    pos=39    len=4    nl=1 float_lit.invalid                                 '0x1p'
+   9    2:6    pos=44    len=5    nl=0 float_lit.invalid                                 '0x1p+'
+  10    2:12   pos=50    len=5    nl=0 float_lit.invalid                                 '0x1pq'
+  11    2:18   pos=56    len=5    nl=0 float_lit.invalid                                 '0x1.8'
+  12    2:24   pos=62    len=6    nl=0 float_lit.invalid                                 '0x1.8p'
+  13    2:31   pos=69    len=3    nl=0 int_lit                                           '0x1'
+  14    2:34   pos=72    len=1    nl=0 punct                          period             '.'
+  15    2:35   pos=73    len=2    nl=0 identifier                                        'fp'
+  16    2:38   pos=76    len=3    nl=0 int_lit                                           '0x1'
+  17    2:41   pos=79    len=1    nl=0 punct                          period             '.'
+  18    2:42   pos=80    len=3    nl=0 identifier                                        'fpx'
+  19    2:46   pos=84    len=8    nl=0 float_lit.invalid                                 '0x1.fp1x'
+  20    2:55   pos=93    len=7    nl=0 float_lit.invalid                                 '0x1.fp+'
+  21    3:1    pos=101   len=1    nl=1 identifier                                        'a'
+  22    3:2    pos=102   len=1    nl=0 punct                          period             '.'
+  23    3:3    pos=103   len=1    nl=0 int_lit                                           '0'
+  24    3:4    pos=104   len=1    nl=0 punct                          period             '.'
+  25    3:5    pos=105   len=1    nl=0 int_lit                                           '1'
+  26    3:7    pos=107   len=1    nl=0 identifier                                        'a'
+  27    3:8    pos=108   len=1    nl=0 punct                          period             '.'
+  28    3:9    pos=109   len=3    nl=0 float_lit                                         '1e5'
+  29    4:1    pos=113   len=0    nl=1 eof                                               ''
+diag 1:3 pos=2 error num_exponent: expected a digit in floating point exponent
+diag 1:7 pos=6 error num_exponent: expected a digit in floating point exponent
+diag 1:11 pos=10 error num_digit_exp: 'x' is not a valid digit in floating point exponent
+diag 1:15 pos=14 error num_exponent_first_char: '_' is not a valid first character in floating point exponent
+diag 1:21 pos=20 error num_exponent_first_char: '_' is not a valid first character in floating point exponent
+diag 1:26 pos=25 error num_digit_exp: 'x' is not a valid digit in floating point exponent
+diag 1:32 pos=31 error num_exponent: expected a digit in floating point exponent
+diag 1:38 pos=37 error num_digit_exp: 'x' is not a valid digit in floating point exponent
+diag 2:5 pos=43 error num_exponent: expected a digit in floating point exponent
+diag 2:11 pos=49 error num_exponent: expected a digit in floating point exponent
+diag 2:16 pos=54 error num_digit_exp: 'q' is not a valid digit in floating point exponent
+diag 2:23 pos=61 error num_hex_float_exponent: hexadecimal floating point literal must end with an exponent
+diag 2:30 pos=68 error num_exponent: expected a digit in floating point exponent
+diag 2:53 pos=91 error num_digit_exp: 'x' is not a valid digit in floating point exponent
+diag 2:62 pos=100 error num_exponent: expected a digit in floating point exponent
+-- 113 bytes, valid UTF-8: yes, plain runs skipped 16 bytes

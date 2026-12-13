@@ -1,0 +1,37 @@
+-- ═══════════════════════════════════════════════════════════════════════════
+-- 4. Vocabulary
+-- ═══════════════════════════════════════════════════════════════════════════
+
+keywords
+  func var let class struct enum protocol extension import typealias init deinit actor
+  return if else for while guard switch case default break continue fallthrough throw
+  do defer repeat
+  try await as is in true false nil self super some any
+  public private internal fileprivate open package static final override lazy mutating
+  async throws rethrows where catch subscript
+  precedencegroup prefix postfix infix operator
+  consume discard borrowing consuming
+  __consuming = consuming
+
+contextual   some any prefix postfix infix        -- an identifier that carries its keyword
+
+operators                                          -- the spelling's identity; others are custom
+  ARROW '->'  FAT_ARROW '=>'  EQ '=='  NEQ '!='  LEQ '<='  GEQ '>='  AND '&&'  OR '||'
+  NIL_COAL '??'  LSHIFT '<<'  RSHIFT '>>'  RANGE_EXCL '..<'  RANGE_INCL '...'
+  ADD_ASSIGN '+='  SUB_ASSIGN '-='  MUL_ASSIGN '*='  DIV_ASSIGN '/='  MOD_ASSIGN '%='
+  AND_ASSIGN '&='  OR_ASSIGN '|='  XOR_ASSIGN '^='
+  WRAP_ADD '&+'  WRAP_SUB '&-'  WRAP_MUL '&*'  IDENTITY_EQ '==='  IDENTITY_NEQ '!=='
+  SHL_ASSIGN '<<='  SHR_ASSIGN '>>='  WRAP_ADD_ASSIGN '&+='  WRAP_SUB_ASSIGN '&-='
+  WRAP_MUL_ASSIGN '&*='  MASK_SHL '&<<'  MASK_SHR '&>>'  MASK_SHL_ASSIGN '&<<='
+  MASK_SHR_ASSIGN '&>>='
+  ADD '+'  SUB '-'  MUL '*'  DIV '/'  MOD '%'  LT '<'  GT '>'  ASSIGN '='  BIT_AND '&'
+  BIT_OR '|'  BIT_XOR '^'  NOT '!'  BIT_NOT '~'  QUESTION '?'  DOT '.'
+
+punct
+  lparen '('  rparen ')'  lbracket '['  rbracket ']'  lbrace '{'  rbrace '}'
+  comma ','  colon ':'  semi ';'  at '@'  pound '#'  backslash '\'
+  period '.'  period_prefix '.'  equal '='  arrow '->'  amp_prefix '&'
+  question_postfix '?'  question_infix '?'  exclaim_postfix '!'  backtick '`'
+  colon_colon '::'
+
+

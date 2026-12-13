@@ -1,0 +1,4 @@
+== tests/sema/parameter_convert.swift
+tests/sema/parameter_convert.swift:2:61: error: cannot convert value of type 'String' to expected argument type 'T'
+tests/sema/parameter_convert.swift:3:49: error: cannot convert value of type 'String' to specified type 'T'
+tests/sema/parameter_convert.swift:4:49: error: cannot convert return expression of type 'String' to return type 'T'

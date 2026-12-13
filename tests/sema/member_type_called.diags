@@ -1,0 +1,2 @@
+== tests/sema/member_type_called.swift
+tests/sema/member_type_called.swift:12:22: error: cannot convert value of type 'Comps.In' to specified type 'Int'

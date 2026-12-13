@@ -1,0 +1,5 @@
+lx: spec.lx:12: 'end region unterminated' closes region 'r1', which has no flag 'unterminated'
+exit 2
+lx: spec.lx:12: token kind 'r1' has no flag 'unterminated'
+exit 2
+valid unterminated ok

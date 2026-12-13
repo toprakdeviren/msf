@@ -1,0 +1,28 @@
+== tests/sema/access_levels.swift
+tests/sema/access_levels.swift:6:6: error: function must be declared private or fileprivate because its parameter uses a private type
+tests/sema/access_levels.swift:7:6: error: function must be declared private or fileprivate because its result uses a fileprivate type
+tests/sema/access_levels.swift:8:13: error: function cannot be declared public because its parameter uses an internal type
+tests/sema/access_levels.swift:9:13: error: function cannot be declared public because its parameter uses a private type
+tests/sema/access_levels.swift:11:13: error: method cannot be declared open because its parameter uses an internal type
+tests/sema/access_levels.swift:12:15: error: method cannot be declared public because its result uses a private type
+tests/sema/access_levels.swift:13:8: error: method must be declared fileprivate because its parameter uses a private type
+tests/sema/access_levels.swift:15:8: error: method must be declared private because its parameter uses a private type
+tests/sema/access_levels.swift:16:10: error: initializer cannot be declared public because its parameter uses an internal type
+tests/sema/access_levels.swift:17:3: error: initializer must be declared fileprivate because its parameter uses a private type
+tests/sema/access_levels.swift:18:10: error: subscript cannot be declared public because its index uses an internal type
+tests/sema/access_levels.swift:19:3: error: subscript must be declared fileprivate because its element type uses a private type
+tests/sema/access_levels.swift:20:14: error: property cannot be declared public because its type uses an internal type
+tests/sema/access_levels.swift:21:7: error: property must be declared fileprivate because its type uses a private type
+tests/sema/access_levels.swift:22:14: error: property cannot be declared public because its type 'I' uses an internal type
+tests/sema/access_levels.swift:26:6: error: function must be declared private or fileprivate because its parameter uses a private type
+tests/sema/access_levels.swift:28:18: error: type alias cannot be declared public because its underlying type uses an internal type
+tests/sema/access_levels.swift:29:11: error: type alias must be declared private or fileprivate because its underlying type uses a private type
+tests/sema/access_levels.swift:30:12: error: constant cannot be declared public because its type 'I' uses an internal type
+tests/sema/access_levels.swift:31:12: error: variable cannot be declared public because its type uses an internal type
+tests/sema/access_levels.swift:32:5: error: constant must be declared private or fileprivate because its type uses a private type
+tests/sema/access_levels.swift:33:13: error: function cannot be declared public because its parameter uses an internal type
+tests/sema/access_levels.swift:34:13: error: function cannot be declared public because its parameter uses an internal type
+tests/sema/access_levels.swift:38:19: error: method cannot be declared internal because its parameter uses a private type
+tests/sema/access_levels.swift:40:31: error: property cannot be declared public because its type uses an internal type
+tests/sema/access_levels.swift:40:44: error: initializer cannot be declared public because its parameter uses an internal type
+tests/sema/access_levels.swift:41:22: error: enum case in a public enum uses an internal type

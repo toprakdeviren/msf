@@ -1,0 +1,11 @@
+-- ── Availability (swiftc: TypeCheckAvailability.cpp) ──
+-- `@available(*, unavailable)`: not to be used (in an unavailable declaration neither)
+diag unavailable_use "'{name}' is unavailable"
+fact any_platform is AvailabilityArg '*'
+fact unavailable_word is AvailabilityArg 'unavailable'
+fact star_attr is Attribute has any_platform
+fact unavailable_attr is Attribute has unavailable_word
+fact unavailable_decl has star_attr unavailable_attr
+check uses unavailable_decl
+  -> unavailable_use labels
+

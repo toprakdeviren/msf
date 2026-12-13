@@ -1,0 +1,3 @@
+== tests/sema/return_unwrap.swift
+tests/sema/return_unwrap.swift:2:35: error: value of optional type 'Int?' must be unwrapped to a value of type 'Int'
+tests/sema/return_unwrap.swift:3:38: error: cannot convert return expression of type 'Int?' to return type 'String'

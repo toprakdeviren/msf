@@ -1,0 +1,8 @@
+== tests/sema/keypath_nested_self.swift
+tests/sema/keypath_nested_self.swift:4:25: error: cannot convert value of type 'E' to specified type 'String'
+tests/sema/keypath_nested_self.swift:5:25: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/keypath_nested_self.swift:6:25: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/keypath_nested_self.swift:10:37: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/keypath_nested_self.swift:14:37: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/keypath_nested_self.swift:17:20: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/keypath_nested_self.swift:18:20: error: cannot convert value of type 'Int' to specified type 'String'

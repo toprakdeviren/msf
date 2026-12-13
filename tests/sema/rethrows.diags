@@ -1,0 +1,4 @@
+== tests/sema/rethrows.swift
+tests/sema/rethrows.swift:6:25: error: call can throw but is not marked with 'try'
+tests/sema/rethrows.swift:7:18: error: call can throw, but it is not marked with 'try' and the error is not handled
+tests/sema/rethrows.swift:9:23: error: call can throw but is not marked with 'try'

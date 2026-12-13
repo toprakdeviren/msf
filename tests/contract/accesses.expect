@@ -1,0 +1,244 @@
+== tests/contract/accesses.swift
+ref 1:44 Int -> top Swift#164 Swift.Int : Int
+ref 1:56 x -> member accesses#0 accesses.Pt.x : Int
+ref 1:58 + -> member Swift#2016 Swift.Int.+(lhs:rhs:) : (Int, Int) -> Int
+ref 1:60 y -> member accesses#1 accesses.Pt.y : Int
+ref 1:70 x -> member accesses#0 accesses.Pt.x : Int
+ref 1:74 newValue -> file 1:64 newValue : Int
+ref 2:25 Pt -> top accesses#0 accesses.Pt : Pt
+ref 3:22 Int -> top Swift#164 Swift.Int : Int
+ref 3:29 v -> file 3:13 v : Int
+ref 3:31 += -> member Swift#1947 Swift.Int.+=(lhs:rhs:) : (Int, Int) -> ()
+ref 4:9 Box -> top accesses#1 accesses.Box : Box
+ref 5:1 b -> top accesses#3 accesses.b : _
+ref 5:3 pts -> member accesses#3 accesses.Box.pts : Array
+ref 5:6 subscript -> member Swift#199 Swift.Array.subscript(_:) : (Int) -> Element
+ref 5:10 x -> member accesses#0 accesses.Pt.x : Int
+ref 6:1 b -> top accesses#3 accesses.b : _
+ref 6:3 pts -> member accesses#3 accesses.Box.pts : Array
+ref 6:6 subscript -> member Swift#199 Swift.Array.subscript(_:) : (Int) -> Element
+ref 6:10 sum -> member accesses#2 accesses.Pt.sum : Int
+ref 6:14 += -> member Swift#1947 Swift.Int.+=(lhs:rhs:) : (Int, Int) -> ()
+ref 7:1 b -> top accesses#3 accesses.b : _
+ref 7:3 t -> member accesses#4 accesses.Box.t : _
+ref 7:5  -> element 0
+ref 8:1 bump -> top accesses#2 accesses.bump(_:) : (Int) -> ()
+ref 8:7 b -> top accesses#3 accesses.b : _
+ref 8:9 pts -> member accesses#3 accesses.Box.pts : Array
+ref 8:12 subscript -> member Swift#199 Swift.Array.subscript(_:) : (Int) -> Element
+ref 8:16 y -> member accesses#1 accesses.Pt.y : Int
+ref 9:1 b -> top accesses#3 accesses.b : _
+ref 9:3 pts -> member accesses#3 accesses.Box.pts : Array
+ref 9:7 append -> member Swift#215 Swift.Array.append(_:) : (Element) -> ()
+ref 9:14 Pt -> top accesses#0 accesses.Pt : Pt
+ref 10:8 Box -> top accesses#1 accesses.Box : Box
+ref 10:15 Box -> top accesses#1 accesses.Box : Box
+ref 11:1 o -> top accesses#4 accesses.o : Box?
+ref 11:4 pts -> member accesses#3 accesses.Box.pts : Array
+ref 11:7 subscript -> member Swift#199 Swift.Array.subscript(_:) : (Int) -> Element
+ref 11:11 x -> member accesses#0 accesses.Pt.x : Int
+ref 12:45 n -> member accesses#5 accesses.Q.n : Int
+ref 12:47 += -> member Swift#1947 Swift.Int.+=(lhs:rhs:) : (Int, Int) -> ()
+type Pt -> top accesses#0 accesses.Pt : Pt
+type Int -> top Swift#164 Swift.Int : Int
+type Box -> top accesses#1 accesses.Box : Box
+type Q -> top accesses#5 accesses.Q : Q
+type Array -> top Swift#56 Swift.Array : Array
+expr 1:21-1:21 Int { Int=Swift#164 }
+expr 1:19-1:21 Int { Int=Swift#164 }
+expr 1:32-1:32 Int { Int=Swift#164 }
+expr 1:30-1:32 Int { Int=Swift#164 }
+expr 1:56-1:56 Int { Int=Swift#164 }
+expr 1:60-1:60 Int { Int=Swift#164 }
+expr 1:56-1:60 Int { Int=Swift#164 }
+expr 1:70-1:70 Int { Int=Swift#164 }
+expr 1:74-1:74 Int { Int=Swift#164 }
+expr 1:70-1:74 () { }
+expr 2:25-2:25 Pt.Type { Pt=accesses#0 }
+expr 2:25-2:28 Pt { Pt=accesses#0 }
+expr 2:25-2:28 Pt { Pt=accesses#0 }
+expr 2:24-2:29 [Pt] { Array=Swift#56 Pt=accesses#0 }
+expr 2:22-2:29 [Pt] { Array=Swift#56 Pt=accesses#0 }
+expr 2:41-2:41 Int { Int=Swift#164 }
+expr 2:44-2:44 Int { Int=Swift#164 }
+expr 2:40-2:45 (Int, Int) { Int=Swift#164 Int=Swift#164 }
+expr 2:38-2:45 (Int, Int) { Int=Swift#164 Int=Swift#164 }
+expr 3:29-3:29 Int { Int=Swift#164 }
+expr 3:34-3:34 Int { Int=Swift#164 }
+expr 3:29-3:34 () { }
+expr 4:9-4:9 Box.Type { Box=accesses#1 }
+expr 4:9-4:13 Box { Box=accesses#1 }
+expr 4:9-4:13 Box { Box=accesses#1 }
+expr 4:7-4:13 Box { Box=accesses#1 }
+expr 5:1-5:1 Box { Box=accesses#1 }
+expr 5:1-5:3 [Pt] { Array=Swift#56 Pt=accesses#0 }
+expr 5:7-5:7 Int { Int=Swift#164 }
+expr 5:1-5:8 Pt { Pt=accesses#0 }
+expr 5:1-5:10 Int { Int=Swift#164 }
+expr 5:14-5:14 Int { Int=Swift#164 }
+expr 5:1-5:14 () { }
+expr 6:1-6:1 Box { Box=accesses#1 }
+expr 6:1-6:3 [Pt] { Array=Swift#56 Pt=accesses#0 }
+expr 6:7-6:7 Int { Int=Swift#164 }
+expr 6:1-6:8 Pt { Pt=accesses#0 }
+expr 6:1-6:10 Int { Int=Swift#164 }
+expr 6:17-6:17 Int { Int=Swift#164 }
+expr 6:1-6:17 () { }
+expr 7:1-7:1 Box { Box=accesses#1 }
+expr 7:1-7:3 (Int, Int) { Int=Swift#164 Int=Swift#164 }
+expr 7:1-7:5 Int { Int=Swift#164 }
+expr 7:9-7:9 Int { Int=Swift#164 }
+expr 7:1-7:9 () { }
+expr 8:7-8:7 Box { Box=accesses#1 }
+expr 8:7-8:9 [Pt] { Array=Swift#56 Pt=accesses#0 }
+expr 8:13-8:13 Int { Int=Swift#164 }
+expr 8:7-8:14 Pt { Pt=accesses#0 }
+expr 8:7-8:16 Int { Int=Swift#164 }
+expr 8:6-8:16 Int { Int=Swift#164 }
+expr 8:1-8:17 () { }
+expr 8:1-8:17 () { }
+expr 9:1-9:1 Box { Box=accesses#1 }
+expr 9:1-9:3 [Pt] { Array=Swift#56 Pt=accesses#0 }
+expr 9:14-9:14 Pt.Type { Pt=accesses#0 }
+expr 9:14-9:17 Pt { Pt=accesses#0 }
+expr 9:14-9:17 Pt { Pt=accesses#0 }
+expr 9:1-9:18 () { }
+expr 10:15-10:15 Box.Type { Box=accesses#1 }
+expr 10:15-10:19 Box { Box=accesses#1 }
+expr 10:15-10:19 Box { Box=accesses#1 }
+expr 11:1-11:1 Box? { Box=accesses#1 }
+expr 11:1-11:2 Box { Box=accesses#1 }
+expr 11:1-11:4 [Pt] { Array=Swift#56 Pt=accesses#0 }
+expr 11:8-11:8 Int { Int=Swift#164 }
+expr 11:1-11:9 Pt { Pt=accesses#0 }
+expr 11:1-11:11 Int? { Int=Swift#164 }
+expr 11:15-11:15 Int { Int=Swift#164 }
+expr 11:1-11:15 ()? { }
+expr 12:20-12:20 Int { Int=Swift#164 }
+expr 12:18-12:20 Int { Int=Swift#164 }
+expr 12:45-12:45 Int { Int=Swift#164 }
+expr 12:50-12:50 Int { Int=Swift#164 }
+expr 12:45-12:50 () { }
+decl 1:8 Pt : Pt.Type
+decl 1:17 x : Int
+decl 1:28 y : Int
+decl 1:39 sum : Int
+decl 2:8 Box : Box.Type
+decl 2:18 pts : [Pt]
+decl 2:36 t : (Int, Int)
+decl 3:6 bump : (inout Int) -> ()
+decl 3:13 v : Int
+decl 4:5 b : Box
+decl 10:5 o : Box?
+decl 12:8 Q : Q.Type
+decl 12:16 n : Int
+decl 12:37 inc : () -> ()
+decide 1:58 one several -> member Swift#2016 Swift.Int.+(lhs:rhs:) : (Int, Int) -> Int : (Int, Int) -> Int
+  sub Self = Int (owner)
+  arg 1:56 _ -> 0
+  arg 1:60 _ -> 1
+  param 0 lhs 1 : Int
+  param 1 rhs 1 : Int
+decide 2:25 one initializer -> top accesses#0 accesses.Pt : Pt : Pt
+  param 0 x default 0 : Int
+  param 1 y default 0 : Int
+decide 3:31 one several -> member Swift#1947 Swift.Int.+=(lhs:rhs:) : (Int, Int) -> () : (inout Int, Int) -> ()
+  sub Self = Int (owner)
+  arg 3:29 _ -> 0
+  arg 3:34 _ -> 1
+  param 0 lhs inout 1 : Int
+  param 1 rhs 1 : Int
+decide 4:9 one initializer -> top accesses#1 accesses.Box : Box : Box
+  param 0 pts default 0 : Array
+  param 1 t default 0 : ?
+decide 5:3 one -> member accesses#3 accesses.Box.pts : Array : [Pt]
+decide 5:6 one several -> member Swift#199 Swift.Array.subscript(_:) : (Int) -> Element : (Int) -> Pt
+  sub Element = Pt (owner)
+  sub Self = [Pt] (owner)
+  arg 5:7 _ -> 0
+  param 0 _ 1 : Int
+decide 5:10 one -> member accesses#0 accesses.Pt.x : Int : Int
+decide 6:3 one -> member accesses#3 accesses.Box.pts : Array : [Pt]
+decide 6:6 one several -> member Swift#199 Swift.Array.subscript(_:) : (Int) -> Element : (Int) -> Pt
+  sub Element = Pt (owner)
+  sub Self = [Pt] (owner)
+  arg 6:7 _ -> 0
+  param 0 _ 1 : Int
+decide 6:10 one -> member accesses#2 accesses.Pt.sum : Int : Int
+  sub Self = Pt (owner)
+decide 6:14 one several -> member Swift#1947 Swift.Int.+=(lhs:rhs:) : (Int, Int) -> () : (inout Int, Int) -> ()
+  sub Self = Int (owner)
+  arg 6:1 _ -> 0
+  arg 6:17 _ -> 1
+  param 0 lhs inout 1 : Int
+  param 1 rhs 1 : Int
+decide 7:3 one -> member accesses#4 accesses.Box.t : _ : (Int, Int)
+decide 8:1 one -> top accesses#2 accesses.bump(_:) : (Int) -> () : (inout Int) -> ()
+  arg 8:6 _ -> 0
+  param 0 _ inout 1 : Int
+decide 8:9 one -> member accesses#3 accesses.Box.pts : Array : [Pt]
+decide 8:12 one several -> member Swift#199 Swift.Array.subscript(_:) : (Int) -> Element : (Int) -> Pt
+  sub Element = Pt (owner)
+  sub Self = [Pt] (owner)
+  arg 8:13 _ -> 0
+  param 0 _ 1 : Int
+decide 8:16 one -> member accesses#1 accesses.Pt.y : Int : Int
+decide 9:3 one -> member accesses#3 accesses.Box.pts : Array : [Pt]
+decide 9:7 one several -> member Swift#215 Swift.Array.append(_:) : (Element) -> () : (Pt) -> ()
+  sub Element = Pt (owner)
+  sub Self = [Pt] (owner)
+  arg 9:14 _ -> 0
+  param 0 _ 1 : Pt
+decide 9:14 one initializer -> top accesses#0 accesses.Pt : Pt : Pt
+  param 0 x default 0 : Int
+  param 1 y default 0 : Int
+decide 10:15 one initializer -> top accesses#1 accesses.Box : Box : Box
+  param 0 pts default 0 : Array
+  param 1 t default 0 : ?
+decide 11:4 one -> member accesses#3 accesses.Box.pts : Array : [Pt]
+decide 11:7 one several -> member Swift#199 Swift.Array.subscript(_:) : (Int) -> Element : (Int) -> Pt
+  sub Element = Pt (owner)
+  sub Self = [Pt] (owner)
+  arg 11:8 _ -> 0
+  param 0 _ 1 : Int
+decide 11:11 one -> member accesses#0 accesses.Pt.x : Int : Int
+decide 12:47 one several -> member Swift#1947 Swift.Int.+=(lhs:rhs:) : (Int, Int) -> () : (inout Int, Int) -> ()
+  sub Self = Int (owner)
+  arg 12:45 _ -> 0
+  arg 12:50 _ -> 1
+  param 0 lhs inout 1 : Int
+  param 1 rhs 1 : Int
+write 1:70 assign : self file 1:64 . member member accesses#0
+write 3:31 inout : root file 3:13
+write 5:10 assign : root accesses#3 . member member accesses#3 . subscript member Swift#199 . member member accesses#0
+write 6:14 inout : root accesses#3 . member member accesses#3 . subscript member Swift#199 . member member accesses#2
+write 7:5 assign : root accesses#3 . member member accesses#4 . element -
+write 8:6 argument : root accesses#3 . member member accesses#3 . subscript member Swift#199 . member member accesses#1
+write 8:16 operand : root accesses#3 . member member accesses#3 . subscript member Swift#199 . member member accesses#1
+write 9:7 mutating : root accesses#3 . member member accesses#3
+write 11:11 assign : unknown - . member member accesses#3 . subscript member Swift#199 . member member accesses#0
+write 12:47 inout : self file 12:37 . member member accesses#5
+literal 1:21 0
+literal 1:32 0
+literal 1:70 [not known]
+literal 2:24 [not known]
+literal 2:41 1
+literal 2:44 2
+literal 3:34 1
+literal 5:7 0
+literal 5:14 5
+literal 5:1 [not known]
+literal 6:7 0
+literal 6:17 1
+literal 7:9 3
+literal 7:1 [not known]
+literal 8:13 0
+literal 11:8 0
+literal 11:15 1
+literal 11:1 [not known]
+literal 12:20 0
+literal 12:50 1
+conv 10:15 Box -> Box? 02-types.scope:315 unwrap
+  part wrapped Box -> Box 02-types.scope:299 yes [struct]
+conv 11:1 () -> ()? 02-types.scope:315 unwrap
+  part wrapped () -> () 02-types.scope:299 yes

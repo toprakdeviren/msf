@@ -1,0 +1,12 @@
+== tests/sema/compound_metatype_expressions.swift
+tests/sema/compound_metatype_expressions.swift:8:19: error: cannot convert value of type '[Range<Int>]' to specified type 'String'
+tests/sema/compound_metatype_expressions.swift:9:19: error: cannot convert value of type '[String.Index]' to specified type 'String'
+tests/sema/compound_metatype_expressions.swift:10:19: error: cannot convert value of type '[Range<Int>]' to specified type 'String'
+tests/sema/compound_metatype_expressions.swift:11:19: error: cannot convert value of type '[Outer<Int>.Inner<String>]' to specified type 'String'
+tests/sema/compound_metatype_expressions.swift:12:19: error: cannot convert value of type '[any P]' to specified type 'String'
+tests/sema/compound_metatype_expressions.swift:13:19: error: cannot convert value of type '[(Int) -> String]' to specified type 'String'
+tests/sema/compound_metatype_expressions.swift:14:19: error: cannot convert value of type '(UInt64, UInt64).Type' to specified type 'String'
+tests/sema/compound_metatype_expressions.swift:15:19: error: cannot convert value of type '(x: Int, y: Range<Int>).Type' to specified type 'String'
+tests/sema/compound_metatype_expressions.swift:16:25: error: cannot convert value of type 'Range<Int>.Type' to specified type 'String'
+tests/sema/compound_metatype_expressions.swift:17:25: error: cannot convert value of type 'Range<Int>' to specified type 'String'
+tests/sema/compound_metatype_expressions.swift:18:24: error: cannot convert value of type 'UInt8?.Type' to specified type 'String'

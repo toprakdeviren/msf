@@ -1,0 +1,2 @@
+== tests/sema/call_hidden_label.swift
+tests/sema/call_hidden_label.swift:4:3: error: argument passed to call that takes no arguments

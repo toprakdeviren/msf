@@ -1,0 +1,8 @@
+== tests/sema/self_dynamic_member_missing.swift
+tests/sema/self_dynamic_member_missing.swift:18:14: error: type 'Self' has no member 'nosuch'
+tests/sema/self_dynamic_member_missing.swift:19:14: error: type 'Self' has no member 'nosuch'
+tests/sema/self_dynamic_member_missing.swift:20:18: error: cannot convert value of type 'Self.Type' to specified type 'Int'
+tests/sema/self_dynamic_member_missing.swift:21:23: error: cannot convert value of type 'String' to specified type 'Int'
+tests/sema/self_dynamic_member_missing.swift:25:16: error: cannot convert value of type 'T.Type' to specified type 'Int'
+tests/sema/self_dynamic_member_missing.swift:30:23: error: type 'Plain' has no member 'nosuch'
+tests/sema/self_dynamic_member_missing.swift:30:44: error: cannot convert value of type 'Plain.Type' to specified type 'Int'

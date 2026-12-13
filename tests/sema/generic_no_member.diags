@@ -1,0 +1,7 @@
+== tests/sema/generic_no_member.swift
+tests/sema/generic_no_member.swift:3:27: error: value of type 'T' has no member 'nosuch'
+tests/sema/generic_no_member.swift:3:41: error: type 'T' has no member 'nosuch'
+tests/sema/generic_no_member.swift:4:39: error: value of type 'T' has no member 'nosuch'
+tests/sema/generic_no_member.swift:4:53: error: type 'T' has no member 'nosuch'
+tests/sema/generic_no_member.swift:5:39: error: value of type 'T' has no member 'nosuch'
+tests/sema/generic_no_member.swift:6:60: error: value of type 'T' has no member 'nosuch'

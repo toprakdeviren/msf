@@ -1,0 +1,10 @@
+== tests/sema/suppression_copyable.swift
+tests/sema/suppression_copyable.swift:3:30: error: stored property 'a' of 'Copyable'-conforming generic struct 'A' has non-Copyable type 'T'
+tests/sema/suppression_copyable.swift:4:30: error: stored property 'a' of 'Copyable'-conforming generic struct 'B' has non-Copyable type 'T?'
+tests/sema/suppression_copyable.swift:5:29: error: associated value 'a' of 'Copyable'-conforming generic enum 'C' has non-Copyable type 'T'
+tests/sema/suppression_copyable.swift:6:29: error: associated value 'a' of 'Copyable'-conforming generic enum 'D' has non-Copyable type '(Int, T?)'
+tests/sema/suppression_copyable.swift:7:38: error: stored property 'a' of 'Copyable'-conforming generic struct 'E' has non-Copyable type 'T'
+tests/sema/suppression_copyable.swift:8:42: error: stored property 'a' of 'Copyable'-conforming generic struct 'F' has non-Copyable type 'T'
+tests/sema/suppression_copyable.swift:9:44: error: stored property 'a' of 'Copyable'-conforming generic struct 'G' has non-Copyable type 'U'
+tests/sema/suppression_copyable.swift:10:8: error: type 'H<T>' does not conform to protocol 'Equatable'
+tests/sema/suppression_copyable.swift:10:41: error: stored property 'a' of 'Copyable'-conforming generic struct 'H' has non-Copyable type 'T'

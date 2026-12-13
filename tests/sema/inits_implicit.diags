@@ -1,0 +1,3 @@
+== tests/sema/inits_implicit.swift
+tests/sema/inits_implicit.swift:3:14: error: overriding declaration requires an 'override' keyword
+tests/sema/inits_implicit.swift:5:23: error: use the 'required' modifier to override a required initializer

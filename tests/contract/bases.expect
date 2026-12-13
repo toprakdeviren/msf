@@ -1,0 +1,114 @@
+== tests/contract/bases.swift
+ref 1:26 Int -> top Swift#164 Swift.Int : Int
+ref 1:44 Int -> top Swift#164 Swift.Int : Int
+ref 2:12 Base -> top bases#0 bases.Base : Base
+ref 2:31 Int -> top Swift#164 Swift.Int : Int
+ref 2:37 f -> member bases#0 bases.Base.f() : () -> Int
+ref 2:41 + -> member Swift#2016 Swift.Int.+(lhs:rhs:) : (Int, Int) -> Int
+ref 2:43 p -> member bases#1 bases.Base.p : Int
+ref 3:9 Sub -> top bases#1 bases.Sub : Sub
+ref 3:15 f -> member bases#0 bases.Base.f() : () -> Int
+ref 4:42 Int -> top Swift#164 Swift.Int : Int
+ref 4:49 self -> file 4:34 self : A
+ref 4:54 init -> member bases#3 bases.A.init() : () -> Self
+ref 5:10 A -> top bases#3 bases.A : A
+ref 5:37 Self -> file 5:7 Self : _
+ref 5:44 k -> member bases#5 bases.B.k : Int
+ref 5:58 self -> file 5:30 self : B
+ref 6:21 Int -> top Swift#164 Swift.Int : Int
+ref 7:10 G -> top bases#5 bases.G : G
+ref 7:12 String -> top Swift#258 Swift.String : String
+ref 7:34 Int -> top Swift#164 Swift.Int : Int
+ref 7:40 v -> member bases#7 bases.G.v : Int
+ref 8:11 Base -> top bases#0 bases.Base : Base
+ref 8:22 T -> file 8:8 T : Base
+ref 8:28 Int -> top Swift#164 Swift.Int : Int
+ref 8:34 t -> file 8:19 t : T
+ref 8:36 f -> member bases#0 bases.Base.f() : () -> Int
+ref 9:13 Sub -> top bases#1 bases.Sub : Sub
+ref 9:21 Base -> top bases#0 bases.Base : Base
+ref 9:28 s -> file 9:10 s : Sub
+type Base -> top bases#0 bases.Base : Base
+type Int -> top Swift#164 Swift.Int : Int
+type Sub -> top bases#1 bases.Sub : Sub
+type A -> top bases#3 bases.A : A
+type B -> top bases#4 bases.B : B
+type G -> top bases#5 bases.G : G
+type H -> top bases#6 bases.H : H
+type String -> top Swift#258 Swift.String : String
+expr 1:32-1:32 Int { Int=Swift#164 }
+expr 1:50-1:50 Int { Int=Swift#164 }
+expr 2:37-2:39 Int { Int=Swift#164 }
+expr 2:37-2:39 Int { Int=Swift#164 }
+expr 2:43-2:43 Int { Int=Swift#164 }
+expr 2:37-2:43 Int { Int=Swift#164 }
+expr 3:9-3:9 Sub.Type { Sub=bases#1 }
+expr 3:9-3:13 Sub { Sub=bases#1 }
+expr 3:9-3:17 Int { Int=Swift#164 }
+expr 3:7-3:17 Int { Int=Swift#164 }
+expr 4:49-4:49 Self { Self=none }
+expr 4:49-4:59 A { A=bases#3 }
+expr 5:22-5:22 Int { Int=Swift#164 }
+expr 5:20-5:22 Int { Int=Swift#164 }
+expr 5:44-5:44 Int { Int=Swift#164 }
+expr 5:48-5:48 Int { Int=Swift#164 }
+expr 5:44-5:48 () { }
+expr 5:58-5:58 Self { Self=none }
+expr 6:27-6:27 Int { Int=Swift#164 }
+expr 7:40-7:40 Int { Int=Swift#164 }
+expr 8:34-8:34 T { T=file 8:8 }
+expr 8:34-8:38 Int { Int=Swift#164 }
+expr 9:28-9:28 Sub { Sub=bases#1 }
+decl 1:7 Base : Base.Type
+decl 1:19 f : () -> Int
+decl 1:41 p : Int
+decl 2:7 Sub : Sub.Type
+decl 2:24 g : () -> Int
+decl 3:5 x : Int
+decl 4:7 A : A.Type
+decl 4:11 init : () -> Self
+decl 4:34 init : (Int) -> Self
+decl 4:39 y : Int
+decl 5:7 B : B.Type
+decl 5:18 k : Int
+decl 5:30 h : () -> Self
+decl 6:7 G : G.Type
+decl 6:9 T : T.Type
+decl 6:18 v : Int
+decl 7:7 H : H.Type
+decl 7:27 i : () -> Int
+decl 8:6 j : (T) -> Int
+decl 8:8 T : Base
+decl 8:19 t : T
+decl 9:6 m : (Sub) -> Base
+decl 9:10 s : Sub
+decide 2:37 one -> member bases#0 bases.Base.f() : () -> Int : () -> Int
+  sub Self = Sub (owner)
+decide 2:41 one several -> member Swift#2016 Swift.Int.+(lhs:rhs:) : (Int, Int) -> Int : (Int, Int) -> Int
+  sub Self = Int (owner)
+  arg 2:37 _ -> 0
+  arg 2:43 _ -> 1
+  param 0 lhs 1 : Int
+  param 1 rhs 1 : Int
+decide 3:9 one initializer -> top bases#0 bases.Base : Base : Sub
+decide 3:15 one -> member bases#0 bases.Base.f() : () -> Int : () -> Int
+  sub Self = Sub (owner)
+decide 4:54 one -> member bases#3 bases.A.init() : () -> Self : () -> A
+  sub Self = A (owner)
+decide 8:36 one -> member bases#0 bases.Base.f() : () -> Int : () -> Int
+  sub Self = T (owner)
+write 5:44 assign : self file 5:30 . member member bases#5
+literal 1:32 1
+literal 1:50 2
+literal 5:22 0
+literal 5:48 1
+literal 5:44 [not known]
+literal 6:27 0
+conv 2:37 Sub -> Base 02-types.scope:338 reaches [class] base of 2:37
+conv 2:43 Sub -> Base 02-types.scope:338 reaches [class] base of 2:43
+conv 3:9 Sub -> Base 02-types.scope:338 reaches [class] base of 3:15
+conv 4:49 Self -> A 02-types.scope:326 reaches [class] [have parameter] base of 4:54
+conv 5:44 Self -> B 02-types.scope:326 reaches [class] [have parameter] base of 5:44
+conv 7:40 H -> G<String> 02-types.scope:338 reaches [class] base of 7:40
+conv 8:34 T -> Base 02-types.scope:326 reaches [class] [have parameter] base of 8:36
+conv 9:28 Sub -> Base 02-types.scope:338 reaches [class]

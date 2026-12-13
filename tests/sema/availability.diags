@@ -1,0 +1,12 @@
+== tests/sema/availability.swift
+tests/sema/availability.swift:14:3: error: 'new1()' is only available in macOS 99 or newer
+tests/sema/availability.swift:14:11: error: 'old1()' is unavailable in macOS
+tests/sema/availability.swift:14:19: error: 'un1()' is unavailable in macOS
+tests/sema/availability.swift:14:26: warning: 'dep1()' was deprecated in macOS 10.15
+tests/sema/availability.swift:14:34: warning: 'dep2()' was deprecated in macOS 10.15: use x
+tests/sema/availability.swift:14:42: error: 'sw1()' is unavailable
+tests/sema/availability.swift:14:49: error: 'sw2()' is unavailable in Swift
+tests/sema/availability.swift:14:64: error: 'new2()' is only available in macOS 99 or newer
+tests/sema/availability.swift:14:72: warning: 'ren()' is deprecated: renamed to 'z'
+tests/sema/availability.swift:14:79: error: 'un2()' is unavailable in macOS: no
+tests/sema/availability.swift:21:13: error: 'NewT' is only available in macOS 99 or newer

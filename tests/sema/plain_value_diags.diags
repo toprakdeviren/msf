@@ -1,0 +1,4 @@
+== tests/sema/plain_value_diags.swift
+tests/sema/plain_value_diags.swift:3:27: error: cannot convert value of type '(a: Int, b: Int)' to specified type '(x: Int, y: Int)'
+tests/sema/plain_value_diags.swift:5:8: error: cannot force unwrap value of non-optional type 'C'
+tests/sema/plain_value_diags.swift:6:8: error: cannot force unwrap value of non-optional type 'Int'

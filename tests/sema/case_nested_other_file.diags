@@ -1,0 +1,3 @@
+== tests/sema/case_nested_other_file/store.swift
+== tests/sema/case_nested_other_file/slice.swift
+== tests/sema/case_nested_other_file/rep.swift

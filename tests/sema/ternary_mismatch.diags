@@ -1,0 +1,5 @@
+== tests/sema/ternary_mismatch.swift
+tests/sema/ternary_mismatch.swift:3:15: error: result values in '? :' expression have mismatching types 'Int' and 'Double'
+tests/sema/ternary_mismatch.swift:4:15: error: result values in '? :' expression have mismatching types 'Double' and 'Int'
+tests/sema/ternary_mismatch.swift:5:15: error: result values in '? :' expression have mismatching types 'String' and 'Int'
+tests/sema/ternary_mismatch.swift:6:15: error: result values in '? :' expression have mismatching types 'Int' and 'String'

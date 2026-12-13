@@ -1,0 +1,1 @@
+lx: tests/lx/diag_count.lx:12:6: diagnostic '_COUNT' is reserved: the generated headers name their own enumerators _COUNT and _NONE (at '_COUNT')

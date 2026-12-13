@@ -1,0 +1,2 @@
+== tests/sema/own_nested_type_hides.swift
+tests/sema/own_nested_type_hides.swift:3:18: error: cannot find type 'UnknownBase' in scope

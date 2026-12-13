@@ -1,0 +1,30 @@
+lx: spec.lx:4:18: form 'a.b' has a '.': dots separate `kind.form.flag` in references (at 'a.b')
+exit 2
+lx: spec.lx:4:18: flag 'x.y' has a '.': dots separate `kind.form.flag` in references (at 'x.y')
+exit 2
+lx: spec.lx:4:18: value 'v.w' has a '.': dots separate `kind.form.flag` in references (at 'v.w')
+exit 2
+lx: spec.lx:4:7: class or pattern 'a.b' has a '.': dots separate `kind.form.flag` in references (at 'a.b')
+exit 2
+lx: spec.lx:4:9: class or pattern 'p.q' has a '.': dots separate `kind.form.flag` in references (at 'p.q')
+exit 2
+lx: spec.lx:4:6: mode 'm.n' has a '.': dots separate `kind.form.flag` in references (at 'm.n')
+exit 2
+lx: spec.lx:4:7: rules 'r.s' has a '.': dots separate `kind.form.flag` in references (at 'r.s')
+exit 2
+lx: spec.lx:4:11: mode parameter 'p.q' has a '.': dots separate `kind.form.flag` in references (at 'p.q')
+exit 2
+lx: spec.lx:4:11: predicate 'p.q' has a '.': dots separate `kind.form.flag` in references (at 'p.q')
+exit 2
+lx: spec.lx:4:7: decision table 't.u' has a '.': dots separate `kind.form.flag` in references (at 't.u')
+exit 2
+lx: spec.lx:5:8: margin 'm.n' has a '.': dots separate `kind.form.flag` in references (at 'm.n')
+exit 2
+lx: spec.lx:6:3: table entry 'a.b' has a '.': dots separate `kind.form.flag` in references (at 'a.b')
+exit 2
+lx: spec.lx:6:3: capture 'a.b' has a '.': dots separate `kind.form.flag` in references (at 'a.b')
+exit 2
+lx: spec.lx:6:15: mark 'a.b' has a '.': dots separate `kind.form.flag` in references (at 'a.b')
+exit 2
+lx: spec.lx:8:16: variable 'k.v' has a '.': dots separate `kind.form.flag` in references (at 'k.v')
+exit 2

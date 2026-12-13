@@ -1,0 +1,20 @@
+== tests/sema/availability_contexts.swift
+tests/sema/availability_contexts.swift:6:49: error: 'fresh()' is only available in macOS 99 or newer
+tests/sema/availability_contexts.swift:10:3: error: 'fresh()' is only available in macOS 99 or newer
+tests/sema/availability_contexts.swift:16:13: error: 'Fresh' is only available in macOS 99 or newer
+tests/sema/availability_contexts.swift:18:13: error: 'fresh()' is only available in macOS 99 or newer
+tests/sema/availability_contexts.swift:23:30: error: 'fresh()' is only available in macOS 99 or newer
+tests/sema/availability_contexts.swift:24:7: error: 'Fresh' is only available in macOS 99 or newer
+tests/sema/availability_contexts.swift:25:9: error: 'widen()' is only available in macOS 99 or newer
+tests/sema/availability_contexts.swift:30:6: error: 'predicate()' is only available in macOS 99 or newer
+tests/sema/availability_contexts.swift:31:29: error: 'predicate()' is only available in macOS 99 or newer
+tests/sema/availability_contexts.swift:37:34: error: 'later()' is only available in macOS 100.2 or newer
+tests/sema/availability_contexts.swift:42:39: error: 'later()' is only available in macOS 100.2 or newer
+tests/sema/availability_contexts.swift:43:42: error: 'later()' is only available in macOS 100.2 or newer
+tests/sema/availability_contexts.swift:45:7: error: 'later()' is only available in macOS 100.2 or newer
+tests/sema/availability_contexts.swift:52:53: error: cannot find type 'MissingOperand' in scope
+tests/sema/availability_contexts.swift:57:9: error: '<*>(left:right:)' is only available in macOS 99 or newer
+tests/sema/availability_contexts.swift:62:51: error: 'NewType' is only available in macOS 100.2 or newer
+tests/sema/availability_contexts.swift:65:32: error: 'NewType' is only available in macOS 100.2 or newer
+tests/sema/availability_contexts.swift:66:56: error: cannot find type 'MissingPattern' in scope
+tests/sema/availability_contexts.swift:83:3: error: 'fresh()' is only available in macOS 99 or newer

@@ -1,0 +1,74 @@
+-- ── What a type's declaration may hold, and where (swiftc: TypeCheckDeclPrimary.cpp,
+-- TypeCheckStorage.cpp, TypeCheckCaptures.cpp) ──
+diag no_initializers "{other} '{name}' has no initializers"
+diag static_in_protocol_extension "static stored properties not supported in protocol extensions"
+diag nested_in_generic "type '{name}' cannot be nested in generic function '{other}'"
+diag nested_in_closure "type '{name}' cannot be nested in closure in generic context"
+diag closes_over "{other} declaration cannot close over value '{name}' defined in outer scope"
+stored Binding type type value value unless accessors
+-- A stored property, a static one; a type; a value (what a function's body may close over)
+fact stored is Binding
+-- (an observer's `didSet`/`willSet` makes the property stored, not computed)
+fact observed in accessors 'willSet' 'didSet'
+fact computed accessors but observed
+fact static before 'static'
+fact type is TypeDecl
+fact value is Binding, Param, ClosureParam, ClosureHead, OptionalBinding, BindingPattern,
+  CaseCondition, For, Catch
+-- In a protocol's extension (its own members: not in a body, a type in it); in a function or a
+-- closure (the nearest, not in a type in it); in a generic context (any node around with type
+-- parameters, an extension of a generic type); in a type (the nearest), then in a function
+-- around it
+context protocol_extension in Extension when of 'protocol'
+reset TypeDecl, Func, Init, Closure, Accessors for protocol_extension
+context function in Func, Init
+context closure in Closure
+reset Func, Init, Closure, TypeDecl, Extension for function closure
+context generic when GenericParams
+context generic in Extension when of generic
+context in_type in TypeDecl
+context local in Func, Init, Closure after in_type
+check decls stored static but computed
+  protocol_extension -> static_in_protocol_extension
+check decls type
+  closure generic -> nested_in_closure
+  function generic -> nested_in_generic other function
+-- a type's instance member by its bare name from a type nested in it: no instance of it there
+diag nested_instance_member "instance member '{name}' of type '{other}' cannot be used on instance of nested type '{third}'"
+check refs value but static
+  in_type member enclosing outside in_type -> nested_instance_member other owner third path in_type
+check refs value
+  in_type local inside local outside in_type -> closes_over other in_type kind
+-- A class with a stored property that needs a value (no value written, not static, lazy or
+-- wrapped, its type not optional) and no initializer (but a convenience one): not when an
+-- attribute (a macro) or a protocol it inherits (Decodable) may make one
+fact annotated type
+fact valued value
+fact exempt before 'static' 'class' 'lazy' '@'
+fact optional in type ends '?' '!' "Optional"
+-- What a `members` synthesis (06-conformance.scope) reads: the type of each stored property (not a
+-- static, computed, lazy or wrapped one: as written, else as its value gives it), of each case's
+-- arguments; a function type conforms to none, a tuple type too
+membertypes stored but computed exempt in members by type cases EnumElement params
+  never function tuple structural "Sendable" self_conforms "Error"
+fact object 'class' 'actor'
+fact attribute is Attribute
+fact attributed has attribute
+fact synthesized in inheritance "Encodable" "Decodable"
+fact init is Init
+fact initialized has init but convenience in members
+fact needs_value has stored annotated but computed exempt valued optional in members
+check decls type object needs_value but initialized attributed synthesized
+  -> no_initializers other kind
+-- A struct that holds itself, by its stored properties' types (a name; optional; a generic one
+-- with other arguments, `X<X>`: an infinite size)
+fact generic generics
+diag recursive_property "value type '{name}' cannot have a stored property that recursively contains it"
+diag infinite_size "value type '{name}' has infinite size"
+fact value_type 'struct'
+relation contains value_type
+  through stored annotated but computed exempt in members by type
+check cycles contains
+  on -> recursive_property
+  reaching -> infinite_size
+

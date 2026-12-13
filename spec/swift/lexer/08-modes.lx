@@ -1,0 +1,490 @@
+-- ═══════════════════════════════════════════════════════════════════════════
+-- 8. Modes
+-- ═══════════════════════════════════════════════════════════════════════════
+
+mode code                                     -- the file, outside strings
+  '('                                         -> emit punct.lparen
+  ')'                                         -> emit punct.rparen
+  eof                                         -> emit eof
+  include code_rules
+  include curly_code
+
+
+-- The code of \( … ), up to its own ')'. Two modes, so that no guard has to ask "is the
+-- nearest string single-line?": a "…" string pushes interp_line, a """…""" string
+-- interp_multi. The context is in the mode's name. What they report is held by the string
+-- below them (section 10).
+mode interp_line                              -- a line break ends it
+  '('                                         -> emit punct.lparen, push paren_line
+  ')'                                         -> emit interp_end, pop
+  nl | eof                                    -> emit interp_end.unterminated empty,
+                                                 diag interp_no_close at open, pop, rescan
+  include code_rules
+  include curly_interp
+  hold diagnostics
+
+mode interp_multi                             -- may span lines
+  '('                                         -> emit punct.lparen, push paren_multi
+  ')'                                         -> emit interp_end, pop
+  eof                                         -> emit interp_end.unterminated empty,
+                                                 diag interp_no_close at open, pop, rescan
+  -- a string inside that a line break cut (it marked cut_string here) ends the
+  -- interpolation there; the literal goes on from the line break, erroneous (measured:
+  -- swiftc 6.4.2, `\(a'b)` on a line of a """ literal)
+  nl  when cut_string                         -> emit interp_end.unterminated empty,
+                                                 diag interp_no_close at open, diag unterm_string at start,
+                                                 pop, mark erroneous, rescan
+  include code_rules
+  include curly_interp
+  hold diagnostics
+
+
+-- A ( … ) inside an interpolation: the interpolation's ')' is the one that is not inside.
+mode paren_line
+  '('                                         -> emit punct.lparen, push paren_line
+  ')'                                         -> emit punct.rparen, pop
+  nl | eof                                    -> pop, rescan       -- ends the interpolation
+  include code_rules
+  include curly_interp
+
+mode paren_multi
+  '('                                         -> emit punct.lparen, push paren_multi
+  ')'                                         -> emit punct.rparen, pop
+  eof                                         -> pop, rescan
+  nl  when cut_string                         -> pop, mark cut_string, rescan   -- to the interpolation
+  include code_rules
+  include curly_interp
+
+
+rules code_rules                              -- shared by code, interp_* and paren_*
+
+  -- the start of the file
+  bom   when before is bof   eager            -> emit whitespace.bom
+                                                 -- U+FEFF is an identifier-head: eager
+  '#!'  when content_start                    -> push line_comment region comment.hashbang
+
+  -- conflict regions: an opener at a line start, its closer at a later line start
+  '<<<<<<< '  when line_start and after is (0x00..0xFF* nl '>>>>>>> ')
+                                              -> push conflict_git region comment.conflict,
+                                                 diag conflict_marker at start+1
+  '>>>> '     when line_start and after is (0x00..0xFF* nl '<<<<' U+000A)
+                                              -> push conflict_p4 region comment.conflict,
+                                                 diag conflict_marker at start+1
+
+  -- comments; '//' and '/*' are also operator characters: eager, and operators are cut there.
+  -- A doc comment is any that starts `///` or `/**`: `////`, `/***` and `/**/` too (swiftc
+  -- attaches each to the declaration after it; swift-syntax calls `/**/` a plain one).
+  -- `/**/` is one token: its `*/` is the `*` of `/**` and the `/` after
+  '///'                               eager   -> push line_comment region comment.doc_line
+  '//'                                eager   -> push line_comment region comment.line
+  '/**/'                              eager   -> emit comment.doc_block
+  '/**'  unless after is '/'          eager   -> push block_comment region comment.doc_block
+  '/*'                                eager   -> push block_comment region comment.block
+
+  -- names; keywords before the identifier: `class` is a keyword, `classX` is longer
+  each keyword k  unless k is contextual      -> emit keyword keyword=k
+  each keyword k  when k is contextual        -> emit identifier.plain keyword=k
+  identifier                                  -> emit identifier.plain
+  '$' decimal_digit+                          -> emit identifier.dollar_num
+  '$' ident_char+                             -> emit identifier.dollar_ident
+  '$'                                         -> emit unknown, diag lone_dollar
+  '`' body:raw_ident_char+ '`'  unless body is (space+ | operator_chars)
+                                              -> emit identifier.backtick
+                                                 -- measured L-08: `+`, `..<`, `  ` are not names
+  '`'                                         -> emit punct.backtick
+  placeholder                                 -> emit identifier.placeholder, diag editor_placeholder
+
+  -- numbers: valid ones; after a '.' digits are a tuple index (a.0.1), never a fraction
+  dec                                         -> emit int_lit
+  '0x' hex                                    -> emit int_lit
+  '0o' oct                                    -> emit int_lit
+  '0b' bin                                    -> emit int_lit
+  dec '.' dec               unless prev is punct.period     -> emit float_lit
+  dec '.' dec e sign? dec   unless prev is punct.period     -> emit float_lit
+  dec e sign? dec                             -> emit float_lit
+  '0x' hex p sign? dec                        -> emit float_lit
+  '0x' hex '.' hex p sign? dec  unless prev is punct.period -> emit float_lit
+      -- 0xFF.description, 0x1.fp: no exponent digits → no float → '0xFF' then '.description'
+
+  -- numbers: invalid ones. The token runs to the end of the
+  -- identifier-character run; the first error is reported. A fallback rule loses every tie,
+  -- but a longer one wins: 1abc is one token, 1.5abc is 1.5 and abc.
+  '0x' bad:(ident_char except hex_digit) ident_char*      fallback
+                                              -> emit int_lit.invalid, diag num_digit_hex at bad arg scalar(bad)
+  '0o' bad:(ident_char except octal_digit) ident_char*    fallback
+                                              -> emit int_lit.invalid, diag num_digit_oct at bad arg scalar(bad)
+  '0b' bad:(ident_char except binary_digit) ident_char*   fallback
+                                              -> emit int_lit.invalid, diag num_digit_bin at bad arg scalar(bad)
+  -- at the end of the file: swiftc says the digit it lacks is '' (`0x`)
+  '0x'                  when after is eof     -> emit int_lit.invalid, diag num_digit_hex at end
+  '0o'                  when after is eof     -> emit int_lit.invalid, diag num_digit_oct at end
+  '0b'                  when after is eof     -> emit int_lit.invalid, diag num_digit_bin at end
+  '0x'                                        fallback -> emit int_lit.invalid, diag num_digit_hex at end arg scalar(end)
+  '0o'                                        fallback -> emit int_lit.invalid, diag num_digit_oct at end arg scalar(end)
+  '0b'                                        fallback -> emit int_lit.invalid, diag num_digit_bin at end arg scalar(end)
+  '0x' hex bad:(ident_char except hex_digit, '_', 'p', 'P') ident_char*   fallback
+                                              -> emit int_lit.invalid, diag num_digit_hex at bad arg scalar(bad)
+  '0o' oct bad:(ident_char except octal_digit, '_') ident_char*           fallback
+                                              -> emit int_lit.invalid, diag num_digit_oct at bad arg scalar(bad)
+  '0b' bin bad:(ident_char except binary_digit, '_') ident_char*          fallback
+                                              -> emit int_lit.invalid, diag num_digit_bin at bad arg scalar(bad)
+
+  -- exponent errors: after the marker the digits follow in the same word, or after
+  -- a sign in the next; the word runs on, its first wrong character is reported. One set per
+  -- mantissa: a named pattern cannot carry the tuple-index guard.
+  dec e sign? f:'_' ident_char*                                         fallback
+                                              -> emit float_lit.invalid, diag num_exponent_first_char at f arg scalar(f)
+  dec e sign? dec? bad:(ident_char except decimal_digit, '_') ident_char*  fallback
+                                              -> emit float_lit.invalid, diag num_digit_exp at bad arg scalar(bad)
+  dec e sign?                                                           fallback
+                                              -> emit float_lit.invalid, diag num_exponent at end
+  dec '.' dec e sign? f:'_' ident_char*   unless prev is punct.period  fallback
+                                              -> emit float_lit.invalid, diag num_exponent_first_char at f arg scalar(f)
+  dec '.' dec e sign? dec? bad:(ident_char except decimal_digit, '_') ident_char*
+                                          unless prev is punct.period  fallback
+                                              -> emit float_lit.invalid, diag num_digit_exp at bad arg scalar(bad)
+  dec '.' dec e sign?                     unless prev is punct.period  fallback
+                                              -> emit float_lit.invalid, diag num_exponent at end
+  '0x' hex p sign? f:'_' ident_char*                                    fallback
+                                              -> emit float_lit.invalid, diag num_exponent_first_char at f arg scalar(f)
+  '0x' hex p sign? dec? bad:(ident_char except decimal_digit, '_') ident_char*  fallback
+                                              -> emit float_lit.invalid, diag num_digit_exp at bad arg scalar(bad)
+  '0x' hex p sign?                                                      fallback
+                                              -> emit float_lit.invalid, diag num_exponent at end
+  -- a hex fraction that starts with a letter is a number only when its marker is followed
+  -- by a digit or a sign; else it is member access: 0x1.fpx is 0x1 . fpx
+  '0x' hex '.' fr:hex p s:sign? f:'_' ident_char*
+      unless prev is punct.period  when fr is (decimal_digit any*) or #s > 0   fallback
+                                              -> emit float_lit.invalid, diag num_exponent_first_char at f arg scalar(f)
+  '0x' hex '.' fr:hex p s:sign? d:dec? bad:(ident_char except decimal_digit, '_') ident_char*
+      unless prev is punct.period  when fr is (decimal_digit any*) or #s > 0 or #d > 0   fallback
+                                              -> emit float_lit.invalid, diag num_digit_exp at bad arg scalar(bad)
+  '0x' hex '.' fr:hex p s:sign?
+      unless prev is punct.period  when fr is (decimal_digit any*) or #s > 0   fallback
+                                              -> emit float_lit.invalid, diag num_exponent at end
+  '0x' hex '.' decimal_digit (hex_digit | '_')*  unless prev is punct.period  fallback
+                                              -> emit float_lit.invalid, diag num_hex_float_exponent at end
+  -- the decimal run last: every rule above starts the same way (0x…, 1e…) and must win a
+  -- tie with it (fallback rules among themselves: the first written)
+  dec bad:(ident_char except decimal_digit, '_', 'e', 'E') ident_char*    fallback
+                                              -> emit int_lit.invalid, diag num_digit_dec at bad arg scalar(bad)
+
+  -- operators, and the punctuation spelled with operator characters
+  '!'   when left_bound  eager                -> emit punct.exclaim_postfix   -- a!, a!=b: one byte
+  '?'   when left_bound  eager                -> emit punct.question_postfix  -- a?, a?.b
+  '='                                         -> emit punct.equal,
+                                                 diag equal_whitespace if left_bound != right_bound
+  '->'                                        -> emit punct.arrow
+  '.'   when right_bound and not left_bound   -> emit punct.period_prefix
+  '.'                                         -> emit punct.period
+  '?'                                         -> emit punct.question_infix
+  '&'   when right_bound and not left_bound   -> emit punct.amp_prefix
+  o:operator_run  cut_at ('//' | '/*' | placeholder_ahead)  when o is (any* '*/' any*)
+                                              -> emit unknown, diag unexpected_comment_end at first('*/')
+  operator_run    cut_at ('//' | '/*' | placeholder_ahead)
+                                              -> emit operator op=lookup(operators) form=fixity
+
+  -- simple punctuation
+  '['                                         -> emit punct.lbracket
+  ']'                                         -> emit punct.rbracket
+  '{'                                         -> emit punct.lbrace
+  '}'                                         -> emit punct.rbrace
+  ','                                         -> emit punct.comma
+  ';'                                         -> emit punct.semi
+  '::'                                        -> emit punct.colon_colon
+  ':'                                         -> emit punct.colon
+  '@'                                         -> emit punct.at
+  '\'                                         -> emit punct.backslash
+  '#'                                         -> emit punct.pound
+
+  -- strings. A raw opener with """ is single-line when its closer follows on the same
+  -- line: #"""# is the string ".
+  h:'#'* '"""' nl                             -> emit string_begin.multiline hashes=#h,
+                                                 push string_multi(#h)
+  h:'#'* '"""'
+      unless #h > 0 and after is ('#'{#h} | line_byte* '"' '#'{#h})
+                                                 -- bytes, not scalars: ill-formed UTF-8 does not stop it
+                                              -> emit string_begin.multiline hashes=#h,
+                                                 diag ml_content_newline at end if not after is eof,
+                                                 push string_multi(#h)
+  h:'#'* '"'                                  -> emit string_begin hashes=#h, push string_line(#h)
+  "'"                                         -> emit string_begin.single_quote, push string_line_sq(0)
+
+  -- regex literals. #/…/# is one wherever it is; a bare /…/ is one only where the parser
+  -- marks it (an expression starts there, in Swift 6: swift/parser, `hint`), when it ends
+  -- on its line. The opener is the '/' alone: what the rule asks of the text after it is asked
+  -- with `after is`, and the text is read in the regex's mode (the first '/' no '\' hides
+  -- ends it in every one)
+  -- `#/` with its line's end after it is a multi-line one; any other ends on its line
+  h:'#'+ '/'  when after is nl                -> emit regex_begin.extended, push regex_extended(#h)
+  h:'#'+ '/'                                  -> emit regex_begin.extended, push regex_extended_line(#h)
+  -- forced, with a tab or a control character on its way (a tab first included): the '/' is
+  -- an unknown token, reported at its start, and what is up to that character is passed over
+  -- (swiftc ends the literal there as one unknown token, which its parser measures as the '/'
+  -- alone: measured h21b)
+  '/'  when hinted and after is (U+0009 | unprintable | (' ' | regex_closer) regex_text* (U+0009 | unprintable))
+       eager
+                                              -> emit unknown, diag unprintable_ascii,
+                                                 diag regex_lead_tab at start+1 if after is U+0009,
+                                                 push regex_cut region whitespace
+
+  -- tentative (the '/' is bound to what follows: `/a`): a regex when it closes on its line,
+  -- its parentheses balance (rx_balanced), and its closing '/' opens no comment
+  '/'  when hinted and after is (rx_text_balanced '/') and not after is (rx_text_balanced rx_comment_slash)
+       eager
+                                              -> emit regex_begin.bare, push regex_bare
+  -- forced, bound on both sides (a binary operator: `return/a)"/`): no balance asked
+  '/'  when hinted and left_bound and after is (rx_text_bound '/') and not after is (rx_text_bound rx_comment_slash)
+       eager
+                                              -> emit regex_begin.bare, push regex_bare
+  -- forced: where an expression starts, a '/' that is bound to nothing (a binary operator
+  -- could not be there: a space, a tab, a closer after it) is a regex all the same, and
+  -- reported; it ends before a closing '/' that opens a comment, and without its '/' on the
+  -- line it runs to the line's end (swiftc: tryLexRegexLiteral, MustBeRegex)
+  '/'  when hinted and after is (rx_text_space_trail '/') and not after is (rx_text_space_trail rx_comment_slash)
+       eager
+                                              -> emit regex_begin.bare, diag regex_lead_space at start+1,
+                                                 push regex_bare_spaced
+  '/'  when hinted and after is (rx_text_space '/') and not after is (rx_text_space rx_comment_slash)
+       eager
+                                              -> emit regex_begin.bare, diag regex_lead_space at start+1,
+                                                 push regex_bare
+  '/'  when hinted and after is (rx_text_closer_trail '/') and not after is (rx_text_closer_trail rx_comment_slash)
+       eager
+                                              -> emit regex_begin.bare, push regex_bare_spaced
+  '/'  when hinted and after is (rx_text_closer '/') and not after is (rx_text_closer rx_comment_slash)
+       eager
+                                              -> emit regex_begin.bare, push regex_bare
+  -- forced, with ill-formed UTF-8 in it: a regex all the same, reported once, at its start
+  -- (swiftc)
+  '/'  when hinted and after is (rx_text_bad_utf8 '/') and not after is (rx_text_bad_utf8 rx_comment_slash)
+       eager
+                                              -> emit regex_begin.bare, diag invalid_utf8, push regex_bare
+  '/'  when hinted and after is ' '  eager
+                                              -> emit regex_begin.bare, diag regex_lead_space at start+1,
+                                                 diag unterm_regex, push regex_bare_cut
+  '/'  when hinted and after is regex_closer  eager
+                                              -> emit regex_begin.bare, diag unterm_regex, push regex_bare_cut
+
+  -- curly quotes: not Swift; swiftc recovers as from a string quote
+  -- how far '“' reaches is in curly_code (the file) and curly_interp (an interpolation)
+  '”'                                         -> emit unknown, diag curly_quote
+  '“'                                         -> emit unknown, diag curly_quote
+
+  -- whitespace and line breaks
+  space_no_nul+                               -> emit whitespace merge
+  U+0000                                      -> emit whitespace merge, diag nul_char
+  U+00A0+                                     -> emit whitespace.nbsp, diag nbsp
+  nl                                          -> emit newline
+
+  -- nothing else matched: skipped as whitespace, with swiftc's diagnostic
+  ident_char+                     fallback    -> emit unknown, diag ident_bad_start
+                                                 -- a continue-only character at the head
+  (0xFE | 0xFF) 0x00..0xFF*       fallback    -> emit whitespace.invalid, diag utf16_source
+                                                 -- swiftc lexes nothing more
+  0xF4 0x90..0xBF cont cont       fallback    -> emit whitespace.invalid, diag invalid_char
+                                                 -- a whole sequence above U+10FFFF
+  any                             fallback    -> emit whitespace.invalid, diag invalid_char
+  bad_utf8                        fallback    -> emit whitespace.invalid, diag invalid_utf8
+
+
+-- "…" or #"…"# on one line; h is the number of '#'
+mode string_line(h)
+  '\' '#'{h} '('                              -> emit interp_begin, push interp_line open=end-1
+  '"' '#'{h}                                  -> emit string_end hashes=h,
+                                                 diag raw_too_many_hash at end if h > 0 and after is '#',
+                                                 drop held if erroneous, pop
+                                                 -- #"a"## : the extra '#' is the next token
+  include escapes(h)
+  line_text+                                  -> emit string_segment merge
+  '"'                                         -> emit string_segment merge     -- too few '#' after it
+  "'"                                         -> emit string_segment merge
+  U+0000                                      -> emit string_segment merge, diag nul_char
+  unprintable                                 -> emit string_segment merge, diag unprintable_ascii
+  bad_utf8                        fallback    -> emit string_segment merge, diag invalid_utf8, mark erroneous
+  nl | eof                                    -> emit string_end.unterminated empty hashes=h,
+                                                 diag unterm_string at open, drop held, pop,
+                                                 mark cut_string, rescan
+
+-- '…': invalid in Swift, lexed like a string; only a closed one is reported
+mode string_line_sq(h)
+  '\' '#'{h} '('                              -> emit interp_begin, push interp_line open=end-1
+  "'" '#'{h}                                  -> emit string_end.single_quote hashes=h,
+                                                 diag single_quote at open,
+                                                 drop held if erroneous, pop
+  include escapes(h)
+  line_text+                                  -> emit string_segment merge
+  '"'                                         -> emit string_segment merge
+  "'"                                         -> emit string_segment merge
+  U+0000                                      -> emit string_segment merge, diag nul_char
+  unprintable                                 -> emit string_segment merge, diag unprintable_ascii
+  bad_utf8                        fallback    -> emit string_segment merge, diag invalid_utf8, mark erroneous
+  nl | eof                                    -> emit string_end.single_quote.unterminated empty,
+                                                 diag unterm_string at open, drop held, pop,
+                                                 mark cut_string, rescan
+
+-- """…""" (with '#'s). The content starts on the line after the opener.
+mode string_multi(h)
+  '\' '#'{h} '('                              -> emit interp_begin, push interp_multi open=end-1
+  '"""' '#'{h}                                -> emit string_end.multiline hashes=h,
+                                                 check multiline_layout if not erroneous,
+                                                 diag ml_escaped_last_nl at last_line if last_line and not erroneous,
+                                                 diag raw_too_many_hash at end if h > 0 and after is '#',
+                                                 drop held if erroneous, pop
+                                                 -- a line continuation; on the last line it is
+                                                 -- an error, in a raw string it applies (measured)
+  '\' '#'{h} inline_space*  when after is nl  -> emit string_segment merge,
+                                                 mark last_line if h == 0 and after is (nl inline_space* '"""')
+  include escapes(h)
+  multi_text+                                 -> emit string_segment merge
+  '"'                                         -> emit string_segment merge
+  nl                                          -> emit string_segment merge
+  U+0000                                      -> emit string_segment merge, diag nul_char
+  unprintable_ml                              -> emit string_segment merge, diag unprintable_ascii
+  bad_utf8                        fallback    -> emit string_segment merge, diag invalid_utf8, mark erroneous
+  eof                                         -> emit string_end.multiline.unterminated empty hashes=h,
+                                                 diag unterm_multiline at open, drop held, pop
+
+
+-- Escapes, shared by the string modes. With h '#'s, an escape is '\' and h '#'s; fewer '#'
+-- is plain text. An invalid escape does not take the character after it.
+rules curly_code                              -- '“' … up to a closer on its line
+  '“' curly_text* c:('”' | curly_value)       -> emit unknown, diag curly_quote at c, diag curly_quote
+  '“' curly_text* ('"' | '\' '"' | quote_value)
+                                              -> emit unknown, diag curly_quote
+
+rules curly_interp                            -- the same in an interpolation: no quote byte
+  '“' curly_text_interp* c:('”' | curly_value)
+                                              -> emit unknown, diag curly_quote at c, diag curly_quote
+  '“' curly_text_interp* quote_value          -> emit unknown, diag curly_quote
+
+
+rules escapes(h)
+  '\' '#'{h} 'n'                              -> emit string_segment.escape code=10
+  '\' '#'{h} 't'                              -> emit string_segment.escape code=9
+  '\' '#'{h} 'r'                              -> emit string_segment.escape code=13
+  '\' '#'{h} '0'                              -> emit string_segment.escape code=0
+  '\' '#'{h} '"'                              -> emit string_segment.escape code=34
+  '\' '#'{h} "'"                              -> emit string_segment.escape code=39
+  '\' '#'{h} '\'                              -> emit string_segment.escape code=92
+  '\' '#'{h} 'u{' d:hex_digit+ '}'  when #d <= 8 and is_scalar(hex_value(d))
+                                              -> emit string_segment.escape code=hex_value(d)
+  '\' '#'{h} 'u{' d:hex_digit+ '}'  when #d <= 8
+                                              -> emit string_segment merge, diag unicode_escape_scalar,
+                                                 mark erroneous
+  '\' '#'{h} 'u{' hex_digit* '}'              -> emit string_segment merge, diag unicode_escape_digits at end,
+                                                 mark erroneous
+  '\' '#'{h} 'u{' hex_digit*                  -> emit string_segment merge, diag unicode_escape_brace at end,
+                                                 mark erroneous
+  '\' '#'{h} u:'u'                            -> emit string_segment merge, diag unicode_escape_no_brace at u,
+                                                 mark erroneous
+  '\' '#'{h} x:'#'  when h > 0                -> emit string_segment merge,
+                                                 diag escape_too_many_hash at x, diag invalid_escape at x,
+                                                 mark erroneous
+  '\' '#'{h}                                  -> emit string_segment merge, diag invalid_escape at end,
+                                                 mark erroneous
+  '\'                                         -> emit string_segment merge         -- too few '#': text
+
+
+-- A regex's text, cut into its pieces (03-tokens.lx): what is no piece of its shape is text,
+-- merged. A closing '/' is where each mode says; a '/' any other is text, and `\` hides the
+-- character after it. The groups are not matched here: a ')' is one token wherever it is, and
+-- the parser pairs them.
+rules regex_shape
+  '(?<'   when after is (rx_name '>')         -> emit regex_open.named, push regex_group_name
+  '(?P<'  when after is (rx_name '>')         -> emit regex_open.named, push regex_group_name
+  "(?'"   when after is (rx_name "'")         -> emit regex_open.named, push regex_group_name
+  '(?' | '(*'                                 -> emit regex_open.group
+  '('                                         -> emit regex_open.capture
+  ')'                                         -> emit regex_close
+  '|'                                         -> emit regex_alt
+  ('?' | '*') rx_lazy?                        -> emit regex_quant.optional
+  '+' rx_lazy?                                -> emit regex_quant
+  rx_count0 rx_lazy?                          -> emit regex_quant.optional
+  rx_count rx_lazy?                           -> emit regex_quant
+  rx_class                                    -> emit regex_text merge
+
+mode regex_group_name                         -- the name of `(?<name>`, and what closes it
+  rx_name                                     -> emit regex_name.label
+  any                                         -> emit regex_name.close, pop
+
+-- #/…/#, closed by a '/' and as many '#'
+mode regex_extended(h)
+  '/' '#'{h}                                  -> emit regex_end, pop
+  '\' (any | nl)                              -> emit regex_text merge
+  include regex_shape
+  eof                                         -> emit regex_end.unterminated empty, pop, rescan
+  any | nl                        fallback    -> emit regex_text merge
+  bad_utf8                        fallback    -> emit regex_text merge
+
+-- #/…/# on one line: an escape hides no line break
+mode regex_extended_line(h)
+  '/' '#'{h}                                  -> emit regex_end, pop
+  '\' (scalar except line_break, unprintable) -> emit regex_text merge
+  include regex_shape
+  nl | eof                                    -> emit regex_end.unterminated empty,
+                                                 diag unterm_regex at open, pop, rescan
+  -- a control character ends it, reported at its start
+  unprintable                                 -> emit regex_control,
+                                                 diag unprintable_ascii at open, pop
+  (scalar except line_break, unprintable)  fallback  -> emit regex_text merge
+  -- ill-formed UTF-8: reported once, at its start
+  bad_utf8                        fallback    -> emit regex_text merge,
+                                                 diag invalid_utf8 at open if not erroneous, mark erroneous
+
+-- what a bare regex's modes read alike: the opener's rule has found where it ends
+rules regex_bare_text
+  '\' (scalar except line_break)              -> emit regex_text merge
+  include regex_shape
+  rx_open                                     -> emit regex_text merge   -- an open class at the end
+  (scalar except line_break, unprintable)  fallback  -> emit regex_text merge
+  bad_utf8                        fallback    -> emit regex_text merge
+
+mode regex_bare                               -- /…/
+  '/'                                         -> emit regex_end, pop
+  include regex_bare_text
+
+mode regex_bare_spaced                        -- /…/ with a space before its '/': reported
+  '/'                                         -> emit regex_end, diag regex_trail_space at start-1, pop
+  include regex_bare_text
+
+mode regex_bare_cut                           -- /… with no '/' on its line: up to the line's end, or to
+                                              -- a '/' that opens a comment
+  '/' | nl | eof | unprintable                -> emit regex_end.unterminated empty, pop, rescan
+  include regex_bare_text
+
+
+mode regex_cut                                -- what a forced regex had up to a control character
+  U+0009 | unprintable                        -> end region
+  any                                         -> continue
+
+
+mode line_comment                             -- up to the line break
+  nl | eof                                    -> end region, rescan
+  U+0000                                      -> diag nul_char
+  bad_utf8                        fallback    -> diag invalid_utf8
+  any                                         -> continue
+
+
+mode block_comment                            -- nests: the stack counts the levels
+  '/*'                                        -> push block_comment
+  '*/'                                        -> pop             -- the outermost pop ends the region
+  U+0000                                      -> diag nul_char
+  bad_utf8                        fallback    -> diag invalid_utf8
+  eof   when before is U+000A                 -> diag unterm_block_comment at start-1, end region
+                                                 -- on a final LF
+  eof                                         -> diag unterm_block_comment, end region
+  any                                         -> continue
+
+
+mode conflict_git                             -- up to the end of the closer's line
+  nl '>>>>>>> ' line_byte*                    -> end region
+  eof                                         -> end region   -- not reached: the opener looked ahead
+  0x00..0xFF                                  -> continue
+
+mode conflict_p4                              -- perforce; with CRLF it is no marker
+  nl '<<<<'   when after is U+000A            -> end region
+  eof                                         -> end region
+  0x00..0xFF                                  -> continue
+
+

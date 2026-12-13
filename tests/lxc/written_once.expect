@@ -1,0 +1,95 @@
+lx: spec.lx:2:1: lines is written twice (at 'lines')
+exit 2
+lx: spec.lx:2:7: class or pattern 'c' is declared twice (at 'c')
+exit 2
+lx: spec.lx:2:9: class or pattern 'c' is declared twice (at 'c')
+exit 2
+lx: spec.lx:2:7: token kind 'x' is declared twice (at 'x')
+exit 2
+lx: spec.lx:2:6: diagnostic 'd' is declared twice (at 'd')
+exit 2
+lx: spec.lx:2:6: mode or rules 'code' is declared twice (at 'code')
+exit 2
+lx: spec.lx:2:7: mode or rules 'm' is declared twice (at 'm')
+exit 2
+lx: spec.lx:2:11: predicate 'p' is declared twice (at 'p')
+exit 2
+lx: spec.lx:3:7: decision table 't' is declared twice (at 't')
+exit 2
+lx: spec.lx:5:8: margin 'm' is declared twice (at 'm')
+exit 2
+lx: spec.lx:3:1: table 'operators' is declared twice (at 'operators')
+exit 2
+lx: spec.lx:1:11: mode parameter 'h' is declared twice (at 'h')
+exit 2
+lx: spec.lx:1:29: 'special' is declared twice in z: a kind's forms, flags and table entries are one namespace (at 'special')
+exit 2
+lx: spec.lx:1:17: 'a' is declared twice in z: a kind's forms, flags and table entries are one namespace (at 'a')
+exit 2
+lx: spec.lx:3:3: 'p' is declared twice in punct: a kind's forms, flags and table entries are one namespace (at 'p')
+exit 2
+lx: spec.lx:3:19: 'p' is declared twice in punct: a kind's forms, flags and table entries are one namespace (at 'p')
+exit 2
+lx: spec.lx:3:3: 'p' is declared twice in punct: a kind's forms, flags and table entries are one namespace (at 'p')
+exit 2
+lx: spec.lx:1:17: value is written twice (at 'value')
+exit 2
+lx: spec.lx:1:12: keyword 'a' is declared twice (at 'a')
+exit 2
+lx: spec.lx:3:10: keyword 'b' is declared twice (at 'b')
+exit 2
+lx: spec.lx:3:12: a contextual keyword is written twice (at 'a')
+exit 2
+lx: spec.lx:3:8: a kind in trivia is written twice (at 'w')
+exit 2
+lx: spec.lx:2:26: a kind in leading_newline is written twice (at 'w')
+exit 2
+lx: spec.lx:7:15: a form is written twice (at 'x.a.b')
+exit 2
+lx: spec.lx:7:15: a flag is written twice (at 'x.f.f')
+exit 2
+lx: spec.lx:7:15: an entry is written twice (at 'punct.p.q')
+exit 2
+lx: spec.lx:6:23: a form is written twice (at 'x.b.a')
+exit 2
+lx: spec.lx:7:23: an entry (.entry, keyword=, op=) is written twice (at 'op')
+exit 2
+lx: spec.lx:7:24: form= is written twice (at 'form')
+exit 2
+lx: spec.lx:7:21: the kind's value is written twice (at 'n')
+exit 2
+lx: spec.lx:7:23: merge is written twice (at 'merge')
+exit 2
+lx: spec.lx:7:23: empty is written twice (at 'empty')
+exit 2
+lx: spec.lx:7:28: open= is written twice (at 'open')
+exit 2
+lx: spec.lx:7:26: region is written twice (at 'region')
+exit 2
+lx: spec.lx:7:26: as is written twice (at 'as')
+exit 2
+lx: spec.lx:7:34: unterminated is written twice (at 'unterminated')
+exit 2
+lx: spec.lx:8:26: at is written twice (at 'at')
+exit 2
+lx: spec.lx:8:35: arg is written twice (at 'arg')
+exit 2
+lx: spec.lx:7:13: eager is written twice (at 'eager')
+exit 2
+lx: spec.lx:7:16: fallback is written twice (at 'fallback')
+exit 2
+lx: spec.lx:7:19: cut_at is written twice (at 'cut_at')
+exit 2
+lx: spec.lx:7:3: an eof alternative is written twice (at 'eof')
+exit 2
+lx: spec.lx:8:3: hold diagnostics is written twice (at 'hold')
+exit 2
+lx: spec.lx:4:3: a row after else is never read (at 'else')
+exit 2
+lx: spec.lx:3:3: a row after else is never read (at 'hinted')
+exit 2
+lx: spec.lx:4:3: closer is written twice (at 'closer')
+exit 2
+lx: spec.lx:4:3: after is written twice (at 'after')
+exit 2
+exit 0

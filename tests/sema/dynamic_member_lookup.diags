@@ -1,0 +1,9 @@
+== tests/sema/dynamic_member_lookup.swift
+tests/sema/dynamic_member_lookup.swift:31:25: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/dynamic_member_lookup.swift:34:28: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/dynamic_member_lookup.swift:36:27: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/dynamic_member_lookup.swift:38:27: error: cannot convert value of type 'Binding<Int>' to specified type 'String'
+tests/sema/dynamic_member_lookup.swift:39:24: error: cannot convert value of type 'String' to specified type 'Int'
+tests/sema/dynamic_member_lookup.swift:42:24: error: value of type 'Wrapper' has no dynamic member 'nosuch' using key path from root type 'Pet'
+tests/sema/dynamic_member_lookup.swift:45:24: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/dynamic_member_lookup.swift:48:27: error: cannot convert value of type 'Int' to specified type 'String'

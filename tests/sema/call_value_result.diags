@@ -1,0 +1,3 @@
+== tests/sema/call_value_result.swift
+tests/sema/call_value_result.swift:5:17: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/call_value_result.swift:7:17: error: cannot convert value of type 'Int' to specified type 'String'

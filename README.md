@@ -1,318 +1,492 @@
-# msf — Mini Swift Frontend
+# MSF — MiniSwift Frontend
 
-A single-header C library that takes Swift source code and produces a fully typed abstract syntax tree. No LLVM, no codegen, no runtime — just the frontend.
+**An independent, spec-driven Swift frontend written in C11.**
+
+MSF is an embeddable library for compilers, language tools, and applications that need to understand Swift source code. It provides lexical analysis, parsing, and semantic analysis through a unified C API.
+
+No LLVM. No code generation backend. No runtime. Just the frontend.
+
+Rather than embedding language definitions directly into the frontend engines, MSF describes lexical, syntactic, and structural semantic rules in declarative specifications. A dedicated specification compiler generates the tables consumed by the frontend, while algorithmic engines handle name resolution, type inference, overload resolution, and conformance analysis.
+
+The result is more than a syntax tree: it includes structured semantic information that downstream consumers can inspect without having to reconstruct the frontend's decisions.
+
+## Quick start
+
+```sh
+git clone https://github.com/toprakdeviren/msf.git
+cd msf
+make
+```
+
+Analyze a Swift source file:
+
+```sh
+./build/msf main.swift
+```
+
+Or embed MSF directly in a C application:
 
 ```c
 #include <msf.h>
+#include <stdio.h>
+#include <string.h>
 
-MSFResult *r = msf_analyze("let x: Int = 1 + 2", "main.swift");
+int main(void) {
+    const char *source = "let answer = 42\n"
+                         "answer = 43\n";
 
-const ASTNode *root = msf_root(r);
-for (const ASTNode *c = root->first_child; c; c = c->next_sibling)
-    printf("%s\n", ast_kind_name(c->kind));
+    const MsfResult *result = NULL;
+    MsfError error;
 
-msf_dump_json(r, stdout);
-msf_result_free(r);
-```
+    if (msf_analyze(msf_named_text("main.swift",
+                                   source, strlen(source)),
+                    NULL, &result, &error) != MSF_OK) {
+        fprintf(stderr, "%s\n", error.message);
+        return 1;
+    }
 
-## What it does
+    for (size_t i = 0; i < result->diagnostic_count; i++) {
+        const MsfDiagnostic *d = &result->diagnostics[i];
 
-msf implements the first three stages of a Swift compiler:
+        printf("%s:%u:%u: %s\n",
+               d->path, d->line, d->column, d->message);
+    }
 
-```
-Source code
-     |
-     v
- +--------+     +--------+     +--------+
- | Lexer  | --> | Parser | --> |  Sema  |
- | tokens |     |  AST   |     | types  |
- +--------+     +--------+     +--------+
-                                    |
-                                    v
-                              Typed AST
-```
-
-**Lexer** — Tokenizes Swift source into keywords, identifiers, literals, operators. SWAR fast-path for ASCII identifiers, memchr-based SIMD string scanning, binary-search keyword detection (sorted table, O(log 67)).
-
-**Parser** — Recursive descent with Pratt precedence climbing for expressions. Produces an immutable AST. Handles the full Swift grammar: generics, closures, pattern matching, custom operators, `async`/`await`, property wrappers.
-
-**Sema** — Three-pass semantic analysis:
-1. **Declare** — Forward-registers all symbols (enables mutual references)
-2. **Resolve** — Bottom-up type inference with overload resolution
-3. **Conform** — Protocol conformance checking with conditional conformance support
-
-The output is a typed AST where every node has a resolved `TypeInfo*`. You can walk it, serialize it (text / JSON / S-expression), or feed it to your own backend.
-
-Single-file analysis is just the entry point. msf also:
-
-- **Analyzes a whole module** — many files compiled as one unit, so a type declared in one file resolves from its siblings (`MSFModule`).
-- **Resolves cross-module imports with no SDK present** — a module's public type surface is extracted from its `.swiftinterface` into a compact, portable `.msfvocab` that loads anywhere, including the browser (WASM) and Windows (`MSFVocab`).
-- **Discovers a project's module graph** — points it at an Xcode or SwiftPM directory and it finds the targets, their source files, and their dependency order (`MSFProject`).
-
-## Build
-
-```bash
-make              # debug build
-make release      # optimized build (-O2)
-make test         # run the test suite (300+ assertions)
-make wasm         # WebAssembly build (requires emcc)
-```
-
-Produces `libMiniSwiftFrontend.a` — link against it and `#include <msf.h>`.
-
-**Requirements:** C11 compiler (Clang, GCC, MSVC). No external dependencies.
-
-**Platforms:** macOS, Linux, WebAssembly. Core analysis (`msf_analyze`, `MSFModule`, `MSFVocab`) also builds on Windows; project discovery (`MSFProject`) is POSIX-only (uses `dirent.h`).
-
-## API
-
-`msf.h` is the only header you include. It is organized in numbered sections: 1–8 cover everyday use (analyze, read, errors, dump); the lower half (9–16, *Backend ABI*) exposes the runtime shapes a compiler backend needs. Read-only consumers (editors, linters, pretty-printers) only need 1–8.
-
-### One-shot analysis
-
-```c
-MSFResult *r = msf_analyze(source_code, filename);
-```
-
-Does everything: tokenize, parse, type-check. Returns an opaque result you can query. The result owns its own copy of the source, so you may free your buffer immediately. Two variants predeclare names that live outside the file:
-
-```c
-// Names known to be in scope (sibling files, an SDK's .swiftinterface, ...)
-MSFResult *r = msf_analyze_in_module(code, "View.swift", type_names, n);
-
-// Resolve the file's `import X` against a loaded vocabulary (see below)
-MSFResult *r = msf_analyze_with_vocab(code, "View.swift", vocab);
-```
-
-### Inspect the result
-
-```c
-const ASTNode  *root   = msf_root(r);           // AST root node
-const Source   *src    = msf_source(r);          // source descriptor
-const Token    *tokens = msf_tokens(r);          // token array
-size_t          count  = msf_token_count(r);     // token count
-```
-
-### Check errors
-
-```c
-for (uint32_t i = 0; i < msf_error_count(r); i++)
-    fprintf(stderr, "%u:%u: %s\n",
-            msf_error_line(r, i),
-            msf_error_col(r, i),
-            msf_error_message(r, i));
-```
-
-`msf_error_start_offset()` / `msf_error_end_offset()` give the `[start, end)` byte range for LSP-style highlighting. Analysis never fails silently: a best-effort AST is produced even when errors exist.
-
-### Serialize the AST
-
-```c
-msf_dump_text(r, stdout);    // indented plain text
-msf_dump_json(r, stdout);    // JSON (editors, web UI)
-msf_dump_sexpr(r, stdout);   // S-expression (testing, diffing)
-```
-
-### Read type information
-
-```c
-char buf[64];
-const ASTNode *node = root->first_child;
-printf("type: %s\n", type_to_string(node->type, buf, sizeof(buf)));
-// "type: Int"
-```
-
-Use `type_kind_of(node->type)` to switch over a canonical `TypeKind`; builtin types (`Int`, `String`, ...) are singleton pointers you can also compare with `==` (e.g. `node->type == TY_BUILTIN_INT`). `type_equal()` / `type_equal_deep()` compare two types, and convenience predicates — `type_is_named()`, `type_is_any()`, `type_is_anyobject()`, `type_is_never()` — cover common checks.
-
-### Cleanup
-
-```c
-msf_result_free(r);  // frees everything at once
-```
-
-### Lexing on its own (optional)
-
-Need tokens without a full analysis? The lexer is a standalone stage:
-
-```c
-Source src = { code, strlen(code), "main.swift" };
-TokenStream ts;
-token_stream_init(&ts, 0);
-lexer_tokenize(&src, &ts, /*skip_ws=*/1, NULL);
-for (size_t i = 0; i < ts.count; i++)
-    printf("%s: %s\n", token_type_name(ts.tokens[i].type),
-           token_text(&src, &ts.tokens[i]));
-token_stream_free(&ts);
-```
-
-### Whole-module analysis
-
-A Swift module is a set of files compiled together — a type declared in one file is visible to its siblings. `MSFModule` analyzes them as a unit: all files are parsed, their declarations collected into one shared symbol table, then each file is resolved against it. No text concatenation; each file keeps its own source and tokens.
-
-```c
-MSFModule *m = msf_module_new();
-msf_module_add_file(m, codeA, "A.swift");
-msf_module_add_file(m, codeB, "B.swift");
-msf_module_analyze(m);
-
-for (uint32_t i = 0; i < msf_module_error_count(m); i++)
-    fprintf(stderr, "%s:%u:%u: %s\n",
-            msf_module_error_file(m, i), msf_module_error_line(m, i),
-            msf_module_error_col(m, i),  msf_module_error_message(m, i));
-
-msf_module_free(m);
-```
-
-After analysis, each file's typed AST is available individually (`msf_module_file_root` / `_source` / `_tokens`) so a backend can lower every file into one shared output. `msf_module_set_vocabulary()` resolves the module's `import`s against a vocabulary (below).
-
-### Module vocabulary — resolve imports with no SDK
-
-A *vocabulary* is the set of public type names a module exports (`import SwiftUI` → `View`, `Text`, ...). msf extracts it by parsing a module's textual `.swiftinterface` with its own parser, then serializes it to a portable `.msfvocab` text format. This decouples type resolution from the host SDK: generate once on a machine that has the SDK, then load the artifact anywhere — browser (WASM), Windows — where no SDK or `xcrun` exists.
-
-```c
-// Generate (on a machine with the SDK):
-MSFVocab *v = msf_vocab_new();
-msf_vocab_add_interface(v, "SwiftUI", swiftui_interface_src);
-char *text = msf_vocab_serialize(v);          // write to SwiftUI.msfvocab
-
-// Load anywhere and resolve against it:
-MSFVocab *loaded = msf_vocab_parse(text);
-MSFResult *r = msf_analyze_with_vocab(code, "View.swift", loaded);
-```
-
-`msf_vocab_builtin()` returns the SDK vocabulary baked into the library at build time (`make sdk-vocab`). The vocabulary also records per-type members (`msf_vocab_find_member`), protocol conformances, and the inter-module dependency graph (`msf_vocab_import_closure`).
-
-### Project discovery — Xcode / SwiftPM
-
-Point msf at a project directory and it discovers the module graph — one module per Xcode target / SwiftPM target — each with its Swift source files and dependency order. Discovery is generic: it reads only the project's own metadata (synchronized-folder Xcode targets, `.target`/`.executableTarget`/`.testTarget` in `Package.swift`), with no project special-cased.
-
-```c
-MSFProject *proj = msf_project_open("/path/to/MyApp");
-for (size_t i = 0; i < msf_project_module_count(proj); i++) {
-    MSFModule *m = msf_project_analyze_module(proj, i);   // whole-module
-    printf("%s: %u diagnostics\n",
-           msf_project_module_name(proj, i), msf_module_error_count(m));
-    msf_module_free(m);
+    msf_result_free(result);
+    return 0;
 }
-msf_project_free(proj);
 ```
 
-`msf_project_compile_order()` returns dependency order, and `msf_project_analyze_module_resolved()` chains a shared vocabulary across modules so cross-module references resolve. Helpers harvest type names from bundled `.xcframework`s, CocoaPods/Carthage dependencies, and the project's own ObjC headers. (Filesystem-backed, so a native-host feature — the WASM build returns an empty project.)
+Compile and link:
 
-### Backend ABI (sections 9–16)
+```sh
+cc -std=c11 -Ibuild/include hello.c build/libmsf.a -lm -lpthread
+```
 
-For compiler backends that lower the typed AST into code, the lower half of `msf.h` exposes the runtime shapes `msf_analyze()` writes: the `ASTNode.modifiers` bitmask (`MOD_*`), the `TypeArena` allocator, generic `where`-clause constraints, generic substitution (`type_substitute`), the conformance table (`ConformanceTable`), and associated-type bindings. A related helper, `msf_parse_expression()`, re-parses a bare expression string (e.g. a `\( … )` string-interpolation segment) against an analyzed result, so a backend lowering interpolations needs no parser of its own. Read-only consumers can ignore all of this.
+One public header. One static library. No separate dependency installation.
+
+## Architecture
+
+MSF separates the description of a language from the mechanisms used to analyze it.
+
+```mermaid
+flowchart TD
+    subgraph Build["Build time"]
+        LX["Lexer specifications (.lx)"]
+        SY["Parser specifications (.syntax)"]
+        SC["Semantic specifications (.scope)"]
+
+        LX --> LXC["lxc — Specification compiler"]
+        SY --> LXC
+        SC --> LXC
+
+        LXC --> LT["Lexer tables"]
+        LXC --> PT["Parser tables"]
+        LXC --> ST["Semantic rule tables"]
+    end
+
+    subgraph Frontend["Analysis time"]
+        SOURCE["Swift source"] --> L["Lexer"]
+        L --> P["Parser"]
+        P --> S["Semantic analysis"]
+        S --> RESULT["Analysis result"]
+
+        CONTEXT["Modules, SDK interfaces, configuration"] --> S
+    end
+
+    LT -.-> L
+    PT -.-> P
+    ST -.-> S
+```
+
+### Language specifications
+
+Swift's lexical, syntactic, and structural semantic definitions live under [`spec/swift/`](spec/swift/).
+
+These specifications describe token patterns, lexical modes, grammar productions, syntax tree structure, scope boundaries, declaration visibility, and semantic rules.
+
+### Specification compiler
+
+`lxc`, located in [`tools/lxc/`](tools/lxc/), compiles the specifications into C tables during the build.
+
+The specification languages themselves are described in [`spec/formats/`](spec/formats/). The compiler reads these formats using its own generated bootstrap tables, maintained in [`tools/lxc/boot/`](tools/lxc/boot/).
+
+The bootstrap fixed point can be checked with:
+
+```sh
+make check-boot
+```
+
+### Frontend engines
+
+The lexer and parser execute generated tables rather than relying on a conventional collection of handwritten Swift grammar productions.
+
+Semantic analysis combines generated structural rules with algorithmic engines responsible for:
+
+- Name binding and declaration lookup
+- Type representation and inference
+- Constraint solving and overload resolution
+- Generic substitution
+- Type conversions
+- Protocol conformance and witness resolution
+- Semantic validation and diagnostics
+
+Declarative rules describe language knowledge where appropriate. Algorithms remain algorithms.
+
+### Frontend driver
+
+The driver coordinates source inputs, analysis stages, module boundaries, imports, SDK interfaces, module indexes, conditional compilation, and parallel processing.
+
+The public API exposes the resulting syntax and semantic information without exposing the internal machinery of the frontend.
+
+## Language specifications
+
+The following excerpts illustrate how language definitions are represented in MSF.
+
+### Lexer — `.lx`
+
+Token patterns are expressed independently of the scanning engine:
+
+```text
+pattern identifier   = ident_head ident_char*
+pattern operator_run = operator_head operator_char* | '.' (operator_char | '.')*
+pattern dec          = decimal_digit (decimal_digit | '_')*
+```
+
+Lexical modes describe state transitions, token emission, and diagnostics. For example, string interpolation:
+
+```text
+mode interp_line
+  '('      -> emit punct.lparen, push paren_line
+  ')'      -> emit interp_end, pop
+  nl | eof -> emit interp_end.unterminated empty,
+              diag interp_no_close at open, pop, rescan
+  include code_rules
+  include curly_interp
+  hold diagnostics
+```
+
+See [`spec/swift/lexer/`](spec/swift/lexer/).
+
+### Parser — `.syntax`
+
+Grammar rules describe syntax productions, named nodes, labeled fields, and contextual parsing behavior:
+
+```text
+rule type_decl -> node TypeDecl =
+    decl_head (^'struct' type_rest
+             | ^'class'  with in_class type_rest
+             | ^'actor'  with in_actor type_rest
+             | ^'enum'   with in_enum  type_rest)
+  | decl_head ^'protocol' name:name generics:primary_associated?
+      inheritance:protocol_inheritance? where:where_clause?
+      members:with requirements members
+
+rule type_rest =
+    name:name generics:generic_params? inheritance:inheritance?
+    where:where_clause? members:without requirements members
+```
+
+The grammar defines not only which constructs are recognized, but also how their syntax trees are structured.
+
+See [`spec/swift/parser/`](spec/swift/parser/).
+
+### Semantic rules — `.scope`
+
+Structural semantic rules describe scopes, declaration visibility, synthesized members, and validation behavior:
+
+```text
+scope File unordered
+scope Func unordered over generics params thrown result where body
+scope If ordered over conditions then
+
+declare Func name everywhere overloads
+declare Binding pattern as pattern after Binding past value
+declare OptionalBinding pattern as pattern after OptionalBinding
+  except Guard else hides refers without value
+```
+
+Rules can also describe synthesized property wrapper members:
+
+```text
+twins Var "_" when Attribute value "wrappedValue"
+twins Var "$" when Attribute value "wrappedValue" member "projectedValue"
+```
+
+And semantic restrictions:
+
+```text
+inherits 'class' from final diag inherit_final
+```
+
+These rules are consumed by the semantic engines. They complement, rather than replace, the algorithms required for type checking and constraint solving.
+
+See [`spec/swift/sema/`](spec/swift/sema/).
+
+## Public API
+
+Applications include a single public header:
+
+```c
+#include <msf.h>
+```
+
+The three analysis entry points share the same input, options, error, and result model:
+
+```c
+msf_lex(input, options, &result, &error);
+msf_parse(input, options, &result, &error);
+msf_analyze(input, options, &result, &error);
+```
+
+Choose the analysis stage you need. There is no mandatory session or builder object.
+
+### Inputs
+
+Inputs are lightweight value descriptors. They can represent source text, files, directories, or collections of other inputs.
+
+```c
+msf_text(source, length)
+msf_named_text("main.swift", source, length)
+msf_file("main.swift")
+msf_directory("Sources")
+msf_inputs(items, count)
+```
+
+Module boundaries can be specified explicitly:
+
+```c
+MsfInput modules[] = {
+    msf_module("Core", msf_directory("Sources/Core")),
+    msf_module("App",  msf_directory("Sources/App"))
+};
+
+MsfInput input = msf_inputs(modules, 2);
+```
+
+A directory is a source input, not a package manager or project dependency resolver.
+
+### Options
+
+`MsfOptions` controls analysis configuration, including:
+
+- Swift language mode and concurrency checking
+- Library parsing mode
+- SDK interfaces and module indexes
+- Target platform and conditional compilation
+- Worker count
+- Diagnostics-only analysis
+
+Pass `NULL` to use the default configuration.
+
+### Results
+
+The result contains per-file source information, tokens, syntax trees, diagnostics, and semantic records.
+
+Semantic information includes:
+
+| Category | Information |
+| --- | --- |
+| Types | Inferred types, function types, generic types |
+| Declarations | Identity, ownership, visibility, declared types |
+| References | Name resolution and declaration candidates |
+| Decisions | Overload selection and resolution state |
+| Substitutions | Generic parameter bindings |
+| Calls | Argument-to-parameter mappings |
+| Conversions | Source and destination types, conversion relationships |
+| Conformances | Protocol requirements, witnesses, associated type bindings |
+| Literals | Literal values and string interpolation |
+| Additional records | Captures, accesses, wrappers, overrides, opaque types, pattern tests |
+
+The API provides read-only result data and queries for semantic information that requires interpretation of internal storage.
+
+For example:
+
+```c
+MsfType type = msf_node_type(file, node);
+```
+
+The public header documents the available queries and their contracts.
+
+### Errors and ownership
+
+Analysis completion and source-code validity are separate concepts.
+
+`MSF_OK` means that the requested analysis completed successfully. It does not mean that the Swift source contains no errors. Source errors are reported through diagnostics.
+
+The result owns its associated analysis data. Result-backed pointers, strings, types, and declaration identities must not outlive the result.
+
+Release the entire result with:
+
+```c
+msf_result_free(result);
+```
+
+See [`examples/`](examples/) for complete C examples.
+
+## Modules and SDK interfaces
+
+MSF supports analysis across multiple source files and explicitly defined modules.
+
+Files retain their own source buffers, tokens, syntax trees, and diagnostics while participating in shared module analysis.
+
+External declarations can be loaded from textual Swift module interfaces (`.swiftinterface`) or serialized module indexes (`.lxmodule`).
+
+This allows module information to be separated from the analysis environment. An SDK does not need to be embedded into the frontend library.
+
+Resolving external modules requires the corresponding interface or index information. MSF does not provide implementations of the imported frameworks.
+
+## Command-line interface
+
+```sh
+# Analyze source
+./build/msf main.swift
+
+# Parse without semantic analysis
+./build/msf -parse main.swift
+
+# Inspect tokens
+./build/msf -lex main.swift
+
+# Dump the syntax tree
+./build/msf -dump-parse main.swift
+
+# Inspect expression types
+./build/msf -dump-types -sdk /path/to/sdk main.swift
+
+# Analyze multiple files in one module
+./build/msf -module-name App a.swift b.swift
+
+# Analyze using multiple workers
+./build/msf -j 4 App/*.swift
+```
+
+Diagnostics are written to standard error; inspection output is written to standard output.
+
+## Building and testing
+
+### Requirements
+
+- A C11 compiler
+- Make
+- Python 3 for public header amalgamation
+- Emscripten for WebAssembly builds
+
+The required Unicode processing components are included in [`third_party/decoder/`](third_party/decoder/). No separate Decoder installation is necessary.
+
+### Build
+
+```sh
+make
+```
+
+Main build artifacts:
+
+| Artifact | Description |
+| --- | --- |
+| `build/include/msf.h` | Self-contained public C header |
+| `build/libmsf.a` | Static frontend library |
+| `build/msf` | Command-line frontend |
+| `build/wasm/libmsf.a` | WebAssembly library, built separately |
+
+Install the native library, header, and CLI:
+
+```sh
+make install PREFIX=/usr/local
+```
+
+Build for WebAssembly:
+
+```sh
+make wasm
+```
+
+Internal frontend and vendored dependency symbols are isolated from the native public library interface.
+
+### Platform status
+
+| Platform | Status |
+| --- | --- |
+| macOS | Native build, installation, and test execution verified |
+| Linux | Native build configuration provided; current release verification pending |
+| WebAssembly | Emscripten build verified; runtime verification pending |
+
+The public header supports C and C++ consumers.
+
+### Tests
+
+```sh
+make check
+```
+
+Individual test targets cover lexer behavior, parsing, specification compilation, bootstrap consistency, semantic analysis, solver invariants, module analysis, and the public API.
+
+```sh
+make check-boot
+make check-emit
+make test-lxc
+make test-parse
+make test-frontend
+make test-cli
+make test-solve-invariants
+```
+
+Tests that require SDK interfaces can be run with:
+
+```sh
+make test-sema SDK_DIR=/path/to/sdk
+```
+
+SDK-dependent tests are skipped when the required SDK information is unavailable.
+
+## Current status
+
+MSF is under active development. Its goal is to model Swift language behavior accurately and expose the resulting semantic decisions through a reusable frontend.
+
+Full compatibility with `swiftc` is not claimed. Known parser and semantic analysis failures remain in the test suite.
+
+MSF does not currently provide:
+
+- SIL, LLVM IR, or machine code generation
+- A Swift runtime or framework implementations
+- SwiftPM or Xcode project dependency resolution
+- Complete Swift language and SDK compatibility
+
+This release replaces the previous handwritten frontend architecture with a specification-driven design. The public C API and library layout have changed and are not source-compatible with the previous release.
 
 ## Project structure
 
-```
-include/
-  msf.h                 Public API (the only header you include)
+```text
+spec/
+  formats/       Specification language definitions
+  swift/
+    lexer/       Swift lexical specifications
+    parser/      Swift grammar specifications
+    sema/        Swift semantic specifications
+
+tools/
+  lxc/           Specification compiler and bootstrap tables
+  msfdump/       Frontend inspection and testing tools
 
 src/
-  msf.c                 Pipeline entry point + whole-module (MSFModule)
-  vocab.c               Module vocabulary (.swiftinterface → .msfvocab)
-  project.c             Xcode / SwiftPM project discovery
-  internal/             Module APIs (not public)
-    msf.h               Cross-module internal declarations
-    ast.h               AST arena, modifiers, serialization
-    lexer.h             Tokenization, diagnostics
-    type.h              Type arena, constraints, substitution
-    sema.h              Semantic analysis lifecycle
-    limits.h            Compile-time constants
-    builtin_names.h     Swift type/protocol name constants
+  lexer/         Lexical analysis engine
+  parser/        Parsing engine
+  sema/          Semantic analysis engines
+  driver/        Analysis and module coordination
+  api/           Public API implementation
+  internal/      Internal interfaces
 
-  lexer/                Lexer module
-    lexer.c             Core dispatch loop
-    token.c             Token utilities, stream management
-    helpers.c           Multi-char operator table, string token helpers
-    diag.c              Diagnostic recording
-    private.h           Lexer-internal declarations
-    char_tables.h       Character classification + keyword tables
-    unicode_ranges.h    Unicode identifier/operator range tables
-    scan/
-      comment.c         Line and block comment scanners
-      string.c          String literal scanners (regular, triple, raw)
-      symbol.c          Operator, regex, punctuation dispatch
-      fast.c            SWAR identifier scan, number scan, string body scan
-
-  parser/               Parser module
-    core.c              Token navigation, node allocation, modifiers
-    top.c               Top-level dispatch (parse_decl_stmt)
-    stmt.c              Statement parsers (if, for, switch, ...)
-    type.c              Type expression parsing
-    pattern.c           Pattern matching
-    private.h           Parser-internal declarations
-    decl/
-      decl.c            Block, import, typealias, enum, nominal types
-      func.c            func, init, deinit, subscript
-      var.c             var/let, computed properties, observers
-      operator.c        Operator and precedence group declarations
-    expression/
-      pratt.c           Pratt precedence climbing
-      prefix.c          Literals, identifiers, collections, closures
-      postfix.c         Calls, member access, subscript, optional chain
-      pre.c             Precedence table, custom operator lookup
-      closure.c         Closure body and capture list
-
-  ast/                  AST module
-    ast.c               Arena allocator, tree ops, kind names
-    ast_dump.c          Text, JSON, S-expression serialization
-
-  type/                 Type module
-    type.c              Type arena, builtin singletons
-    equal.c             Structural type equality
-    str.c               Type-to-string conversion
-    sub.c               Generic type substitution
-
-  semantic/             Semantic analysis module
-    core.c              Intern pool, symbol table, scope management
-    declare.c           Forward declaration pass
-    type_resolution.c   AST type node resolution
-    conformance.c       Builtin member lookup table
-    conformance_table.c Protocol conformance tracking
-    generics.c          Generic constraint checking
-    member_index.c      Per-type member index (vocab-backed lookup)
-    builder.c           @resultBuilder transformation
-    private.h           Sema-internal declarations
-    module_stubs.h      SDK module type stubs
-    resolve/
-      resolver.c        Top-level node dispatch, sema_analyze
-      declaration.c     Declaration type resolution
-      access.c          Access control
-      protocol.c        Protocol requirement helpers
-      expression/
-        dispatch.c      Expression case dispatcher
-        binary.c        Binary operator resolution
-        call.c          Call expression, overload resolution
-        member.c        Member access, implicit members
-        helpers.c       Shared expression helpers
-
-  unicode/              Vendored Unicode library (NFC normalization)
-    include/decoder.h   UTF-8 decode + normalization API
-    src/                Decoder + generated normalization tables
-
-generated/              Codegen output (committed): AST/type kind tables,
-                        keyword map, baked-in SDK vocabulary (.h)
-tests/                  Test suite (300+ assertions)
-docs/                   Tutorial series (English + Turkish)
-data/                   AST node definitions
+include/         Public header source
+cli/             Command-line frontend
+examples/        C API examples
+tests/           Test suites and fixtures
+third_party/     Vendored dependencies
 ```
 
-## Design decisions
-
-**Arena allocation** — AST nodes and TypeInfo values are allocated from chunk-based arenas. No per-node malloc/free. Everything is released at once via `msf_result_free()`.
-
-**Zero-copy tokens** — Tokens store byte offset + length into the source. No string copies. The source must outlive the result.
-
-**Pointer identity for builtins** — `TY_BUILTIN_INT`, `TY_BUILTIN_STRING`, etc. are singleton pointers. Type checks use `==` instead of `strcmp`.
-
-**String interning** — All identifier strings are interned (FNV-1a hash + NFC normalization). Symbol lookup uses pointer equality.
-
-**Table-driven dispatch** — Character classification (256-byte lookup), type resolution (function pointer table indexed by AST kind), builtin member lookup.
-
-**SDK-free resolution** — Cross-module and SDK type resolution runs off a portable vocabulary, so analysis works with no toolchain installed — on any OS, and in the browser.
+Generated frontend tables and the amalgamated public header are produced during the build.
 
 ## License
 
-Released under the [MIT License](LICENSE).
+MSF is released under the [MIT License](LICENSE).
+
+The vendored Decoder components include their own [license](third_party/decoder/LICENSE), [notices](third_party/decoder/NOTICE), and [source provenance](third_party/decoder/PROVENANCE.txt).

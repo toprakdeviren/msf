@@ -1,0 +1,4 @@
+== tests/sema/metatype_value_convert.swift
+tests/sema/metatype_value_convert.swift:2:14: error: cannot convert value of type '[Int.Type]' to specified type 'Int'
+tests/sema/metatype_value_convert.swift:4:14: error: cannot convert value of type '((Int) -> Int).Type' to specified type 'Int'
+tests/sema/metatype_value_convert.swift:5:14: error: cannot convert value of type '[String].Type' to specified type 'Int'

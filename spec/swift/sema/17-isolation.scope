@@ -1,0 +1,278 @@
+-- ── Isolation (swiftc: TypeCheckConcurrency.cpp) ──
+-- A member of an `actor`, or of a `@MainActor` type, is isolated to it (not a static one, not a
+-- `nonisolated` one). A synchronous context that is not isolated (a `nonisolated` initializer or
+-- function, a `deinit`, an actor's initializer in an extension: one that delegates) may not call
+-- an isolated instance method
+diag main_call_sync "call to main actor-isolated instance method '{name}' in a synchronous nonisolated context [#ActorIsolatedCall]"
+diag main_call_sync_warn warning "call to main actor-isolated instance method '{name}' in a synchronous nonisolated context [#ActorIsolatedCall]"
+diag actor_call_sync "call to actor-isolated instance method '{name}' in a synchronous nonisolated context [#ActorIsolatedCall]"
+fact mainactor_attr is Attribute 'MainActor'
+fact preconcurrency_attr is Attribute 'preconcurrency'
+fact preconcurrency_decl is Func, Init has preconcurrency_attr
+-- `nonisolated func f()`: its modifier a kid (`nonisolated_word`: one before a binding)
+fact nonisolated_kid 'nonisolated'
+fact mainactor_typed is TypeDecl, Extension has mainactor_attr
+fact mainactor_inherited inherits mainactor_typed known
+context iso_main in TypeDecl, Extension when mainactor_typed
+context iso_main_inherited in TypeDecl, Extension when mainactor_inherited
+context iso_actor in TypeDecl, Extension when of 'actor'
+context iso_nonisolated in Func, Init when 'nonisolated'
+context iso_deinit in Deinit
+context iso_isolated in Deinit when 'isolated'
+context iso_init in Init
+context iso_extension in Extension
+context iso_closure in Closure
+reset TypeDecl, Extension for iso_main iso_main_inherited iso_actor iso_extension
+reset Func, Init, Deinit, Accessor, Accessors, TypeDecl, Extension
+  for iso_nonisolated iso_deinit iso_isolated iso_init iso_closure
+check calls a_func but static nonisolated_word nonisolated_kid
+  iso_closure -> none
+  concurrent -> none
+  iso_isolated -> none
+  enforced enclosing iso_main iso_nonisolated preconcurrency_decl -> main_call_sync_warn labels
+  strict enclosing iso_main iso_nonisolated preconcurrency_decl -> main_call_sync_warn labels
+  enclosing iso_main iso_nonisolated preconcurrency_decl -> none
+  enclosing iso_main iso_nonisolated -> main_call_sync labels
+  enforced enclosing iso_main iso_deinit preconcurrency_decl -> main_call_sync_warn labels
+  strict enclosing iso_main iso_deinit preconcurrency_decl -> main_call_sync_warn labels
+  enclosing iso_main iso_deinit preconcurrency_decl -> none
+  enclosing iso_main iso_deinit -> main_call_sync labels
+  enforced enclosing iso_main_inherited iso_nonisolated preconcurrency_decl -> main_call_sync_warn labels
+  strict enclosing iso_main_inherited iso_nonisolated preconcurrency_decl -> main_call_sync_warn labels
+  enclosing iso_main_inherited iso_nonisolated preconcurrency_decl -> none
+  enclosing iso_main_inherited iso_nonisolated -> main_call_sync labels
+  enforced enclosing iso_main_inherited iso_deinit preconcurrency_decl -> main_call_sync_warn labels
+  strict enclosing iso_main_inherited iso_deinit preconcurrency_decl -> main_call_sync_warn labels
+  enclosing iso_main_inherited iso_deinit preconcurrency_decl -> none
+  enclosing iso_main_inherited iso_deinit -> main_call_sync labels
+  enclosing iso_actor iso_extension iso_init -> actor_call_sync labels
+  -> none
+-- From outside: a synchronous function not in a type, or in one no isolation reaches (`iso_typed`:
+-- what it, its declaration, its extensions inherit, on and on) calling a `@MainActor` method, or
+-- an actor's (not `async`: the `async` call's own diagnostics)
+diag main_global_sync "call to main actor-isolated global function '{name}' in a synchronous nonisolated context [#ActorIsolatedCall]"
+diag main_global_sync_warn warning "call to main actor-isolated global function '{name}' in a synchronous nonisolated context [#ActorIsolatedCall]"
+fact mainactor_func is Func has mainactor_attr
+fact actor_type of 'actor'
+fact actor_member around actor_type
+-- a type isolated by what it inherits (a `@MainActor` class, protocol; one not read: not known), or
+-- by a global actor's attribute other than MainActor's (any attribute: not known which)
+fact isolation_inherited inherits mainactor_typed
+fact type_attribute is Attribute
+fact attributed_type is TypeDecl, Extension has type_attribute
+context iso_main_func in Func when mainactor_func
+context iso_typed in TypeDecl, Extension when isolation_inherited attributed_type
+reset TypeDecl, Extension for iso_typed
+check calls a_func mainactor_func but static nonisolated_word nonisolated_kid async
+  unknown -> none
+  concurrent -> none
+  iso_closure -> none
+  iso_main_func -> none
+  iso_main -> none
+  iso_actor -> none
+  iso_typed -> none
+  enforced member preconcurrency_decl -> main_call_sync_warn labels
+  strict member preconcurrency_decl -> main_call_sync_warn labels
+  member preconcurrency_decl -> none
+  enforced preconcurrency_decl -> main_global_sync_warn labels
+  strict preconcurrency_decl -> main_global_sync_warn labels
+  preconcurrency_decl -> none
+  member -> main_call_sync labels
+  -> main_global_sync labels
+-- (from a `@MainActor` type or function: that context's words; at the top, too: swiftc's
+-- top-level code is nonisolated there; not in an `async let`'s value, nor where awaited; in a
+-- closure given to a call: not known, its place may make it async: `Task { … }`)
+context iso_given in Call, Trailing, Arg
+reset Func, Init, Deinit, Accessor, Accessors, TypeDecl, Extension for iso_given
+diag actor_call_main "call to actor-isolated instance method '{name}' in a synchronous main actor-isolated context [#ActorIsolatedCall]"
+check calls a_func actor_member but static nonisolated_word nonisolated_kid async
+  async_bound -> none
+  awaited -> none
+  concurrent -> none
+  iso_closure iso_given -> none
+  iso_main_func -> actor_call_main labels
+  iso_main -> actor_call_main labels
+  iso_main_inherited -> actor_call_main labels
+  iso_actor -> none
+  iso_typed -> none
+  -> actor_call_sync labels
+-- an actor's property (not a `let`, not static, not `nonisolated`): from its methods on another
+-- instance than `self` (`o.n`), from a `@Sendable` closure in it
+diag actor_prop_other "actor-isolated property '{name}' can not be referenced on a nonisolated actor instance"
+diag actor_prop_sendable "actor-isolated property '{name}' can not be referenced from a Sendable closure"
+fact sendable_attr is Attribute 'Sendable'
+fact sendable_closure is Closure has sendable_attr
+context iso_sendable in Closure when sendable_closure
+reset Func, Init, Deinit, Accessor, Accessors, TypeDecl, Extension for iso_sendable
+diag actor_prop_outside "actor-isolated property '{name}' cannot be accessed from outside of the actor"
+diag actor_prop_nonisolated "actor-isolated property '{name}' can not be referenced from a nonisolated context"
+check uses a_binding actor_member but static nonisolated_word let_before
+  enclosing iso_sendable -> actor_prop_sendable
+  iso_closure -> none
+  unknown -> none
+  concurrent awaited -> none
+  concurrent enclosing -> none
+  concurrent other -> actor_prop_outside
+  concurrent -> none
+  other iso_actor -> actor_prop_other
+  enclosing -> none
+  iso_main -> none
+  other -> actor_prop_nonisolated
+  -> none
+-- Concurrency checked completely (`strict`: swiftc's -strict-concurrency=complete): a closure that
+-- may run concurrently (`@Sendable` written, or given where such a function type is: the solver's
+-- `concurrent`) referring to a `var` of the function around it (not one `nonisolated(unsafe)`);
+-- one a write changes (`n += 1`) is a mutation, one a write may change (not known) neither. Where
+-- a `@preconcurrency` declaration's parameter places it, a warning; elsewhere (`@Sendable` written,
+-- `let f: @Sendable () -> Void = { … }`, a parameter of another) one Swift 6 makes an error
+diag captured_var_concurrent warning "reference to captured var '{name}' in concurrently-executing code [#SendableClosureCaptures]"
+diag captured_var_mutation warning "mutation of captured var '{name}' in concurrently-executing code [#SendableClosureCaptures]"
+diag captured_var_concurrent_6 warning "reference to captured var '{name}' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]"
+diag captured_var_mutation_6 warning "mutation of captured var '{name}' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]"
+diag captured_var_concurrent_err "reference to captured var '{name}' in concurrently-executing code [#SendableClosureCaptures]"
+diag captured_var_mutation_err "mutation of captured var '{name}' in concurrently-executing code [#SendableClosureCaptures]"
+
+fact relaxed_place concurrent by preconcurrency_decl
+fact checked_place concurrent unless preconcurrency_decl
+context iso_relaxed in Closure when relaxed_place
+context iso_checked in Closure when sendable_closure checked_place
+-- the function or closure around such a closure: what it declares is captured
+context captured_around in Func, Init, Deinit, Accessor, Accessors, Closure after iso_checked
+context captured_around in Func, Init, Deinit, Accessor, Accessors, Closure after iso_relaxed
+reset Func, Init, Deinit, Accessor, Accessors, TypeDecl, Extension for iso_relaxed iso_checked
+reset TypeDecl, Extension for captured_around
+-- A declaration of the function around it (not a type's member, not `nonisolated(unsafe)`) such a
+-- closure captures, of a type known by its shape not to be Sendable (a function type not
+-- `@Sendable`, an array of them): once a closure, at its first reference there
+diag capture_nonsendable warning "capture of '{name}' with non-Sendable type '{other}' in a '@Sendable' closure [#SendableClosureCaptures]"
+diag capture_nonsendable_6 warning "capture of '{name}' with non-Sendable type '{other}' in a '@Sendable' closure; this is an error in the Swift 6 language mode [#SendableClosureCaptures]"
+diag capture_nonsendable_err "capture of '{name}' with non-Sendable type '{other}' in a '@Sendable' closure [#SendableClosureCaptures]"
+-- a type with a global actor's (`@MainActor`) or macro's attribute: not known
+fact custom_attributed is TypeDecl has mainactor_attr attributed Attribute global_actor macro_decl
+fact unsendable_type lacks "Sendable" unless custom_attributed
+fact sendable_func is Func has sendable_attr
+check refs unsendable_type but nonisolated_word sendable_func
+  member -> none
+  enforced iso_checked outside iso_checked inside captured_around first iso_checked -> capture_nonsendable_err other type labels
+  strict iso_checked outside iso_checked inside captured_around first iso_checked -> capture_nonsendable_6 other type labels
+  strict iso_relaxed outside iso_relaxed inside captured_around first iso_relaxed -> capture_nonsendable other type labels
+  -> none
+-- a local function (not `@Sendable`) such a closure refers to: at its declaration, once
+diag local_func_sendable warning "concurrently-executed local function '{name}' must be marked as '@Sendable'"
+diag local_func_sendable_6 warning "concurrently-executed local function '{name}' must be marked as '@Sendable'; this is an error in the Swift 6 language mode"
+diag local_func_sendable_err "concurrently-executed local function '{name}' must be marked as '@Sendable'"
+check refs a_func but sendable_func
+  member -> none
+  enforced iso_checked outside iso_checked inside captured_around -> local_func_sendable_err at target labels
+  strict iso_checked outside iso_checked inside captured_around -> local_func_sendable_6 at target labels
+  strict iso_relaxed outside iso_relaxed inside captured_around -> local_func_sendable at target labels
+  -> none
+check refs a_binding var_before but nonisolated_word
+  enforced changed iso_checked outside iso_checked inside captured_around -> captured_var_mutation_err
+  enforced unchanged iso_checked outside iso_checked inside captured_around -> captured_var_concurrent_err
+  strict changed iso_checked outside iso_checked inside captured_around -> captured_var_mutation_6
+  strict unchanged iso_checked outside iso_checked inside captured_around -> captured_var_concurrent_6
+  strict changed iso_relaxed outside iso_relaxed inside captured_around -> captured_var_mutation
+  strict unchanged iso_relaxed outside iso_relaxed inside captured_around -> captured_var_concurrent
+  -> none
+-- A closure given where a synchronous function type is: one whose value may run concurrently
+-- (`@Sendable`, not where a `@preconcurrency` declaration's parameter places it: swiftc makes
+-- `DispatchQueue.main.async { … }` main actor-isolated) is nonisolated; any other is as the
+-- context around it (top-level code: nonisolated). One given where an `async` one is (`Task { …
+-- }`), one of a type isolated to a global actor (`@MainActor () -> Void`), one with an attribute,
+-- one not placed: not known
+fact attributed_closure is Closure has type_attribute
+fact sync_concurrent_place concurrent without 'async'
+fact sync_checked_place concurrent unless preconcurrency_decl without 'async' but attributed_closure
+fact plain_sync_place placed without 'async' but sync_concurrent_place attributed_closure
+fact opaque_closure is Closure but sync_checked_place plain_sync_place
+context iso_checked_sync in Closure when sync_checked_place
+context iso_inherits in Closure when plain_sync_place
+context iso_opaque in Closure when opaque_closure
+reset once iso_checked_sync iso_inherits iso_opaque
+reset Func, Init, Deinit, Accessor, Accessors, TypeDecl, Extension
+  for iso_checked_sync iso_inherits iso_opaque
+check calls a_func mainactor_func but static nonisolated_word nonisolated_kid async
+  enforced iso_checked_sync member preconcurrency_decl -> main_call_sync_warn labels
+  strict iso_checked_sync member preconcurrency_decl -> main_call_sync_warn labels
+  iso_checked_sync member preconcurrency_decl -> none
+  enforced iso_checked_sync preconcurrency_decl -> main_global_sync_warn labels
+  strict iso_checked_sync preconcurrency_decl -> main_global_sync_warn labels
+  iso_checked_sync preconcurrency_decl -> none
+  iso_checked_sync member -> main_call_sync labels
+  iso_checked_sync -> main_global_sync labels
+  iso_opaque -> none
+  iso_inherits concurrent -> none
+  iso_inherits iso_main_func -> none
+  iso_inherits iso_main -> none
+  iso_inherits iso_actor -> none
+  iso_inherits iso_typed -> none
+  iso_inherits iso_nonisolated -> none
+  iso_inherits iso_deinit -> none
+  enforced iso_inherits member preconcurrency_decl -> main_call_sync_warn labels
+  strict iso_inherits member preconcurrency_decl -> main_call_sync_warn labels
+  iso_inherits member preconcurrency_decl -> none
+  enforced iso_inherits preconcurrency_decl -> main_global_sync_warn labels
+  strict iso_inherits preconcurrency_decl -> main_global_sync_warn labels
+  iso_inherits preconcurrency_decl -> none
+  iso_inherits member -> main_call_sync labels
+  iso_inherits -> main_global_sync labels
+  -> none
+-- Global and static stored mutable variables (`-strict-concurrency=complete` / Swift 6): in
+-- library mode, a nonisolated stored `var` at top level or `static var` on a non-isolated type
+-- is shared mutable state (`#MutableGlobalVariable`); in script mode (`main.swift`), top-level
+-- `var`s are `@MainActor`-isolated (SE-0343), as are explicitly `@MainActor` `var`s.
+diag mutable_global_var warning "var '{name}' is not concurrency-safe because it is nonisolated global shared mutable state; this is an error in the Swift 6 language mode [#MutableGlobalVariable]"
+diag mutable_global_var_err "var '{name}' is not concurrency-safe because it is nonisolated global shared mutable state [#MutableGlobalVariable]"
+diag mutable_static_var warning "static property '{name}' is not concurrency-safe because it is nonisolated global shared mutable state; this is an error in the Swift 6 language mode [#MutableGlobalVariable]"
+diag mutable_static_var_err "static property '{name}' is not concurrency-safe because it is nonisolated global shared mutable state [#MutableGlobalVariable]"
+fact mainactor_binding is Binding before 'MainActor'
+fact isolated_binding is Binding attributed Attribute global_actor
+check decls stored var_before but computed nonisolated_word wrapped mainactor_binding isolated_binding
+  in_code -> none
+  in_members iso_main -> none
+  in_members iso_actor -> none
+  in_members iso_typed -> none
+  in_members enforced static -> mutable_static_var_err
+  in_members strict static -> mutable_static_var
+  in_members -> none
+  script -> none
+  enforced -> mutable_global_var_err
+  strict -> mutable_global_var
+  -> none
+diag main_var_mutated "main actor-isolated var '{name}' can not be mutated from a nonisolated context"
+diag main_var_referenced "main actor-isolated var '{name}' can not be referenced from a nonisolated context"
+check refs mainactor_binding var_before but nonisolated_word
+  strict iso_checked_sync changed -> main_var_mutated
+  strict iso_checked_sync unchanged -> main_var_referenced
+  iso_closure -> none
+  concurrent awaited unchanged -> none
+  strict iso_nonisolated changed -> main_var_mutated
+  strict iso_nonisolated unchanged -> main_var_referenced
+  strict iso_deinit changed -> main_var_mutated
+  strict iso_deinit unchanged -> main_var_referenced
+  iso_main_func -> none
+  iso_main -> none
+  iso_main_inherited -> none
+  iso_actor -> none
+  iso_typed -> none
+  strict in_code changed -> main_var_mutated
+  strict in_code unchanged -> main_var_referenced
+  -> none
+check refs a_binding var_before but nonisolated_word wrapped mainactor_binding isolated_binding
+  strict script top iso_checked_sync changed -> main_var_mutated
+  strict script top iso_checked_sync unchanged -> main_var_referenced
+  iso_closure -> none
+  concurrent awaited unchanged -> none
+  strict script top iso_nonisolated changed -> main_var_mutated
+  strict script top iso_nonisolated unchanged -> main_var_referenced
+  strict script top iso_deinit changed -> main_var_mutated
+  strict script top iso_deinit unchanged -> main_var_referenced
+  iso_main_func -> none
+  iso_main -> none
+  iso_main_inherited -> none
+  iso_actor -> none
+  iso_typed -> none
+  strict script top in_code changed -> main_var_mutated
+  strict script top in_code unchanged -> main_var_referenced
+  -> none

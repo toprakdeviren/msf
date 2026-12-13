@@ -1,0 +1,8 @@
+exit 0
+ntypeds = 70
+exit 0
+1
+exit 0
+unfound_ops = {0, 4}
+lx: operators.scope:2: operators: more than 4 spellings with a diag of their own
+exit 2

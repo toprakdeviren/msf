@@ -1,0 +1,4 @@
+== tests/sema/member_generic_literal_base.swift
+tests/sema/member_generic_literal_base.swift:2:12: error: value of type '[Int]' has no member 'nosuch'
+tests/sema/member_generic_literal_base.swift:4:11: error: value of type '[String : Double]' has no member 'nosuch'
+tests/sema/member_generic_literal_base.swift:7:3: error: value of type 'Regex<Substring>' has no subscripts

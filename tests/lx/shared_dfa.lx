@@ -1,0 +1,32 @@
+-- Shared DFA: `code` and `other` share >=80% of their rules (one DFA), while `other` has a
+-- longer `'a'+` rule. In `code`, scanning stops after `'a'` instead of scanning to the end.
+lines nl
+pattern nl = U+000A
+token x
+token y
+token d
+token newline
+token eof
+
+rules common
+  '0' -> emit d
+  '1' -> emit d
+  '2' -> emit d
+  '3' -> emit d
+  '4' -> emit d
+  '5' -> emit d
+  '6' -> emit d
+  '7' -> emit d
+  '8' -> emit d
+  '9' -> emit d
+  nl  -> emit newline
+
+mode code
+  include common
+  'a' -> emit x
+  eof -> emit eof
+
+mode other
+  include common
+  'a'+ -> emit y
+  eof  -> pop

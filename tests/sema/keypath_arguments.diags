@@ -1,0 +1,13 @@
+== tests/sema/keypath_arguments.swift
+tests/sema/keypath_arguments.swift:10:16: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_arguments.swift:11:24: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_arguments.swift:12:28: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_arguments.swift:14:31: error: cannot assign value of type 'KeyPath<S, Int>' to type 'KeyPath<S, String>'
+tests/sema/keypath_arguments.swift:15:31: error: cannot assign value of type 'KeyPath<S, Int>' to type 'KeyPath<S, String>'
+tests/sema/keypath_arguments.swift:16:28: error: cannot assign value of type 'KeyPath<S, Int>' to type 'KeyPath<R, Int>'
+tests/sema/keypath_arguments.swift:17:29: error: cannot assign value of type 'KeyPath<S, String>' to type 'KeyPath<S, Int>'
+tests/sema/keypath_arguments.swift:18:8: error: cannot convert value of type 'KeyPath<S, String>' to expected argument type 'KeyPath<S, Int>'
+tests/sema/keypath_arguments.swift:19:8: error: cannot convert value of type 'KeyPath<S, String>' to expected argument type 'KeyPath<S, Int>'
+tests/sema/keypath_arguments.swift:20:8: error: cannot convert value of type 'KeyPath<R, Int>' to expected argument type 'KeyPath<S, Int>'
+tests/sema/keypath_arguments.swift:21:16: error: cannot convert value of type 'KeyPath<S, String>' to expected argument type 'KeyPath<S, Int>'
+tests/sema/keypath_arguments.swift:23:15: error: cannot convert value of type 'KeyPath<S, String>' to expected argument type 'KeyPath<S, Int>'

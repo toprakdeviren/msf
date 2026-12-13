@@ -1,0 +1,6 @@
+== tests/sema/closure_one_expression.swift
+tests/sema/closure_one_expression.swift:4:36: error: cannot convert value of type 'C' to closure result type 'Self'
+tests/sema/closure_one_expression.swift:8:9: error: cannot convert value of type 'String' to closure result type 'Int'
+tests/sema/closure_one_expression.swift:9:16: error: cannot convert value of type 'String' to closure result type 'Int'
+tests/sema/closure_one_expression.swift:10:24: error: cannot convert value of type 'String' to closure result type 'Int'
+tests/sema/closure_one_expression.swift:11:31: error: cannot convert value of type 'String' to closure result type 'Int'

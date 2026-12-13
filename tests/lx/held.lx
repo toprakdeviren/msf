@@ -1,0 +1,41 @@
+-- hold diagnostics: the file's frame releases what it holds at the end; the
+-- engine's own diagnostic (no rule matched) is held like any other, and drop held keeps it.
+
+lines nl
+
+token word
+token open
+token close
+token quote
+token newline
+token eof
+
+trivia newline
+class lower = 'a'..'z'
+pattern nl = U+000A
+
+diag inner_diag   error   "inside"
+diag str_diag     error   "string"
+
+mode code
+  lower+    -> emit word
+  '('       -> emit open, push inner
+  '"'       -> emit quote, push str
+  "'"       -> emit quote, push dropping
+  nl        -> emit newline
+  eof       -> emit eof
+
+mode str                                     -- releases what it holds when it closes
+  '"'       -> emit quote, diag str_diag at start, pop
+  '('       -> emit open, push inner
+  lower+    -> emit word
+
+mode dropping                                -- drops what it holds
+  "'"       -> emit quote, drop held, pop
+  '('       -> emit open, push inner
+  lower+    -> emit word
+
+mode inner                                   -- '?' matches no rule here
+  ')'       -> emit close, pop
+  'x'       -> emit word, diag inner_diag at start
+  hold diagnostics

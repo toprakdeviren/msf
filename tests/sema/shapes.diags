@@ -1,0 +1,18 @@
+== tests/sema/shapes.swift
+tests/sema/shapes.swift:5:7: error: class 'NoInit' has no initializers
+tests/sema/shapes.swift:18:7: error: class 'OnlyConvenience' has no initializers
+tests/sema/shapes.swift:20:40: error: missing argument for parameter 'x' in call
+tests/sema/shapes.swift:27:7: error: actor 'Counter' has no initializers
+tests/sema/shapes.swift:38:7: error: value type 'Loop' cannot have a stored property that recursively contains it
+tests/sema/shapes.swift:41:17: error: value type 'A1' cannot have a stored property that recursively contains it
+tests/sema/shapes.swift:42:17: error: value type 'B1' cannot have a stored property that recursively contains it
+tests/sema/shapes.swift:43:8: error: value type 'Outer' has infinite size
+tests/sema/shapes.swift:44:18: error: value type 'Opt' cannot have a stored property that recursively contains it
+tests/sema/shapes.swift:45:21: error: value type 'Gen<T>' cannot have a stored property that recursively contains it
+tests/sema/shapes.swift:50:14: error: static stored properties not supported in protocol extensions
+tests/sema/shapes.swift:58:10: error: type 'Local' cannot be nested in generic function 'generic'
+tests/sema/shapes.swift:60:12: error: type 'InClosure' cannot be nested in closure in generic context
+tests/sema/shapes.swift:75:11: error: type 'Inner' cannot be nested in generic function 'method()'
+tests/sema/shapes.swift:84:23: error: struct declaration cannot close over value 'x' defined in outer scope
+tests/sema/shapes.swift:84:27: error: struct declaration cannot close over value 'y' defined in outer scope
+tests/sema/shapes.swift:92:23: error: class declaration cannot close over value 'p' defined in outer scope

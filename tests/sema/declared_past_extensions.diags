@@ -1,0 +1,3 @@
+== tests/sema/declared_past_extensions/a.swift
+== tests/sema/declared_past_extensions/b.swift
+tests/sema/declared_past_extensions/b.swift:4:33: error: cannot convert value of type 'Base.Element' to specified type 'Int'

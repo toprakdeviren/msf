@@ -1,0 +1,2 @@
+== tests/sema/case_pattern_labels.swift
+tests/sema/case_pattern_labels.swift:7:17: error: missing argument labels 'w:h:' in call

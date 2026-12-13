@@ -1,0 +1,7 @@
+== tests/sema/function_value_words.swift
+tests/sema/function_value_words.swift:6:31: error: cannot convert value of type '(inout Int) -> ()' to specified type '(Int) -> Void'
+tests/sema/function_value_words.swift:7:36: error: cannot convert value of type '(Int...) -> ()' to specified type '([Int]) -> Void'
+tests/sema/function_value_words.swift:8:30: error: cannot convert value of type '(Int...) -> ()' to specified type '(Int) -> Void'
+tests/sema/function_value_words.swift:12:44: error: invalid conversion from throwing function of type '((Int) throws -> Int?) throws -> [Int]' to non-throwing function type '((Int) -> Int?) -> [Int]'
+tests/sema/function_value_words.swift:15:38: error: invalid conversion from throwing function of type '(() throws -> Int) throws -> Int' to non-throwing function type '(() -> Int) -> Int'
+tests/sema/function_value_words.swift:17:28: error: cannot convert value of type '(Int...) -> Void' to specified type '([Int]) -> Void'

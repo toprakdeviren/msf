@@ -1,0 +1,6 @@
+   0    1:1    pos=0     len=1    open                                              '<'
+   1    1:2    pos=1     len=2    big                                               'aa'
+   2    1:4    pos=3     len=1    open                                              '<'
+   3    1:5    pos=4     len=0    big                                               ''
+   4    1:5    pos=4     len=0    eof                                               ''
+-- 4 bytes, valid UTF-8: yes, plain runs skipped 0 bytes

@@ -1,0 +1,28 @@
+== tests/sema/unused_uses.swift
+tests/sema/unused_uses.swift:5:7: warning: initialization of immutable value 'a' was never used; consider replacing with assignment to '_' or removing it
+tests/sema/unused_uses.swift:6:7: warning: variable 'b' was written to, but never read
+tests/sema/unused_uses.swift:20:10: warning: value 'z' was defined but never used; consider replacing with boolean test
+tests/sema/unused_uses.swift:21:13: warning: value 'y' was defined but never used; consider replacing with boolean test
+tests/sema/unused_uses.swift:22:7: warning: immutable value 'i' was never used; consider replacing with '_' or removing it
+tests/sema/unused_uses.swift:23:11: warning: immutable value 'q' was never used; consider replacing with '_' or removing it
+tests/sema/unused_uses.swift:25:7: warning: variable 'm' was never mutated; consider changing to 'let' constant
+tests/sema/unused_uses.swift:33:7: warning: variable 'u' was never mutated; consider changing to 'let' constant
+tests/sema/unused_uses.swift:44:7: warning: initialization of immutable value 'r' was never used; consider replacing with assignment to '_' or removing it
+tests/sema/unused_uses.swift:50:10: warning: variable 'v' was never mutated; consider changing to 'let' constant
+tests/sema/unused_uses.swift:51:13: warning: variable 'g' was never mutated; consider changing to 'let' constant
+tests/sema/unused_uses.swift:53:13: warning: value 'w' was defined but never used; consider replacing with boolean test
+tests/sema/unused_uses.swift:54:25: warning: immutable value 'q' was never used; consider replacing with '_' or removing it
+tests/sema/unused_uses.swift:55:33: warning: variable 'y' was never used; consider replacing with '_' or removing it
+tests/sema/unused_uses.swift:55:56: warning: immutable value 's' was never used; consider replacing with '_' or removing it
+tests/sema/unused_uses.swift:56:11: warning: immutable value 'j' was never used; consider replacing with '_' or removing it
+tests/sema/unused_uses.swift:57:11: warning: variable 'm' was never mutated; consider removing 'var' to make it constant
+tests/sema/unused_uses.swift:58:35: warning: immutable value 'err' was never used; consider replacing with '_' or removing it
+tests/sema/unused_uses.swift:59:8: warning: immutable value 'aa' was never used; consider replacing with '_' or removing it
+tests/sema/unused_uses.swift:59:12: warning: immutable value 'bb' was never used; consider replacing with '_' or removing it
+tests/sema/unused_uses.swift:60:8: warning: variable 'cc' was never mutated; consider changing to 'let' constant
+tests/sema/unused_uses.swift:60:12: warning: variable 'dd' was never used; consider replacing with '_' or removing it
+tests/sema/unused_uses.swift:64:7: warning: initialization of immutable value 'unusedFn' was never used; consider replacing with assignment to '_' or removing it
+tests/sema/unused_uses.swift:66:21: warning: immutable value 'b' was never used; consider replacing with '_' or removing it
+tests/sema/unused_uses.swift:72:7: warning: variable 'x1' was written to, but never read
+tests/sema/unused_uses.swift:77:7: warning: variable 'arr2' was written to, but never read
+tests/sema/unused_uses.swift:80:27: warning: immutable value 'cell' was never used; consider replacing with '_' or removing it

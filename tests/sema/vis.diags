@@ -1,0 +1,3 @@
+== tests/sema/vis/a.swift
+== tests/sema/vis/b.swift
+tests/sema/vis/b.swift:2:16: error: cannot find 'h' in scope

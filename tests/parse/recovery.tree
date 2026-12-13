@@ -1,0 +1,158 @@
+(File
+  (Var
+    'let'
+    (Binding
+      'a'
+      (Initializer '1')))
+  (Error ')' 'foo')
+  (Var
+    'let'
+    (Binding
+      'b'
+      (Initializer '2')))
+  (Var
+    'let'
+    (Binding
+      'c'
+      (Initializer '3')))
+  (Func
+    'f'
+    (Params)
+    (Block
+      (Error ']' 'x')
+      (Return)))
+  (Error '}')
+  (Postfix
+    'foo'
+    (Call))
+  (Postfix
+    'bar'
+    (Call))
+  (Var
+    'let'
+    (Binding
+      'd'
+      (Initializer '4')))
+  (Var
+    'let'
+    (Binding
+      'e'
+      'b'
+      (Initializer '5')))
+  (Postfix
+    'print'
+    (Call
+      'e'
+      'd'
+      (Error)))
+  (Var
+    'let'
+    (Binding
+      'f'
+      (Initializer
+        (ImplicitMember '5'))))
+  (Var
+    'let'
+    (Binding
+      'g'
+      (Initializer '1')))
+  '2'
+  (Var
+    'let'
+    (Error '`' '`' '=' '6'))
+  (Infix
+    '_'
+    (Assign)
+    '0')
+  (MacroExpansion 'x')
+  (Var
+    'let'
+    (Binding
+      'h'
+      (Initializer
+        (Error '1e+x'))))
+  (Prefix '+' '2')
+  (Var
+    'let'
+    (Binding
+      'i'
+      (TypeAnnotation
+        (TypeComponent
+          (ModuleSelector 'Swift')
+          'Int'))
+      (Initializer '7')))
+  (Var
+    'let'
+    (Binding
+      'r'
+      (Initializer
+        (Regex
+          (RegexBranch)))))
+  (Postfix
+    'f'
+    (Call
+      'a'
+      'b'
+      (Error 'c')))
+  (Var
+    'let'
+    (Binding
+      'j'
+      (Initializer
+        (Tuple
+          '1'
+          '2'
+          (Error ']')))))
+  (Var
+    'let'
+    (Binding
+      'k'
+      (TypeAnnotation
+        (CollectionType
+          (FunctionType
+            (TupleType 'Int' 'Int')
+            'Int')))
+      (Initializer
+        (Collection
+          (Error '+')
+          (Error '-')
+          '3'))))
+  (Var
+    'let'
+    (Binding
+      'l'
+      (Initializer
+        (KeyPath 'Foo'))))
+  (Var
+    'let'
+    (Binding
+      'm'
+      (Initializer
+        (Prefix
+          '/'
+          (Collection
+            (Postfix
+              (Tuple
+                (Error ']'))
+              (PostfixOp '/'))))))))
+tests/parse/recovery.swift:4:1: error: expected expression
+tests/parse/recovery.swift:5:10: error: consecutive statements on a line must be separated by ';'
+tests/parse/recovery.swift:7:3: error: expected expression
+tests/parse/recovery.swift:10:1: error: extraneous '}' at top level
+tests/parse/recovery.swift:11:6: error: consecutive statements on a line must be separated by ';'
+tests/parse/recovery.swift:13:7: error: found an unexpected second identifier in constant declaration; is there an accidental break?
+tests/parse/recovery.swift:14:9: error: expected ',' separator
+tests/parse/recovery.swift:15:9: error: '.5' is not a valid floating point literal; it must be written '0.5'
+tests/parse/recovery.swift:16:13: error: consecutive statements on a line must be separated by ';'
+tests/parse/recovery.swift:17:5: error: expected pattern
+tests/parse/recovery.swift:19:13: error: consecutive statements on a line must be separated by ';'
+tests/parse/recovery.swift:19:14: error: unary operator cannot be separated from its operand
+tests/parse/recovery.swift:22:5: error: expected ',' separator
+tests/parse/recovery.swift:23:14: error: expected ',' separator
+tests/parse/recovery.swift:23:14: error: expected expression in list of expressions
+tests/parse/recovery.swift:24:31: error: expected expression after unary operator
+tests/parse/recovery.swift:24:32: error: expected expression in container literal
+tests/parse/recovery.swift:24:34: error: expected expression after unary operator
+tests/parse/recovery.swift:24:35: error: expected expression in container literal
+tests/parse/recovery.swift:26:12: error: expected expression in list of expressions
+tests/parse/recovery.swift:26:15: error: expected ']' in container literal expression

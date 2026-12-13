@@ -1,0 +1,40 @@
+(File
+  (Var
+    'let'
+    (Binding
+      'y'
+      (Initializer
+        (Tuple
+          '1'
+          '2'
+          (Error ']')))))
+  (Var
+    'let'
+    (Binding
+      'z'
+      (Initializer
+        (Collection
+          'y'
+          (Tuple
+            (Error ']'))
+          '3'))))
+  (Var
+    'let'
+    (Binding
+      'x'
+      (Initializer
+        (Postfix
+          'f'
+          (Call
+            (Postfix
+              'g'
+              (Call
+                '1'
+                (Collection
+                  'a'
+                  (Tuple 'b'))))))))))
+tests/parse/eof_nested_list.swift:3:14: error: expected ',' separator
+tests/parse/eof_nested_list.swift:3:14: error: expected expression in list of expressions
+tests/parse/eof_nested_list.swift:4:14: error: expected expression in list of expressions
+tests/parse/eof_nested_list.swift:4:19: error: expected ']' in container literal expression
+tests/parse/eof_nested_list.swift:5:24: error: expected expression in list of expressions

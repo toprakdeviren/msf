@@ -1,0 +1,3 @@
+== tests/sema/self_dynamic_class.swift
+tests/sema/self_dynamic_class.swift:5:29: error: cannot convert return expression of type 'C' to return type 'Self'
+tests/sema/self_dynamic_class.swift:14:43: error: cannot convert return expression of type 'F' to return type 'Self'

@@ -1,0 +1,9 @@
+== tests/sema/uninferred_statement.swift
+tests/sema/uninferred_statement.swift:11:16: error: generic parameter 'T' could not be inferred
+tests/sema/uninferred_statement.swift:13:9: error: generic parameter 'T' could not be inferred
+tests/sema/uninferred_statement.swift:15:18: error: generic parameter 'Key' could not be inferred
+tests/sema/uninferred_statement.swift:16:12: error: generic parameter 'K' could not be inferred
+tests/sema/uninferred_statement.swift:24:12: error: generic parameter 'T' could not be inferred
+tests/sema/uninferred_statement.swift:29:12: error: generic parameter 'K' could not be inferred
+tests/sema/uninferred_statement.swift:32:16: error: generic parameter 'K' could not be inferred
+tests/sema/uninferred_statement.swift:34:11: error: generic parameter 'T' could not be inferred

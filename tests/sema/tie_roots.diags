@@ -1,0 +1,6 @@
+== tests/sema/tie_roots.swift
+tests/sema/tie_roots.swift:12:21: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/tie_roots.swift:19:35: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/tie_roots.swift:25:18: error: cannot convert value of type '[Self.Element]' to specified type 'Int'
+tests/sema/tie_roots.swift:28:29: error: cannot convert value of type 'Bool' to specified type 'String'
+tests/sema/tie_roots.swift:35:26: error: cannot convert value of type 'Double' to specified type 'String'

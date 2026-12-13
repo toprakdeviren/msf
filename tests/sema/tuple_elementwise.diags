@@ -1,0 +1,3 @@
+== tests/sema/tuple_elementwise.swift
+tests/sema/tuple_elementwise.swift:7:71: error: cannot convert return expression of type '(p: Int, q: Int)' to return type '(x: Int, y: Int)'
+tests/sema/tuple_elementwise.swift:8:47: error: cannot convert return expression of type '(Int, Int)' to return type '(Int, String)'

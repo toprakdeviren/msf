@@ -1,0 +1,19 @@
+-- ── Result builders (swiftc: BuilderTransform.cpp) ──
+-- `@resultBuilder struct ListBuilder`: a function with an attribute naming it (`@ListBuilder func make()`)
+-- has a body the type makes: `"a"` is `ListBuilder.buildExpression("a")`, `if b { … } else { … }`
+-- a closure given to a parameter with the attribute (`func make(@ListBuilder _ c: () -> [String])`,
+-- `make { "a" }`) has its body made so too, into its function type's result;
+-- `buildEither(first:)` / `buildEither(second:)` of each block, an `if` with no else
+-- `buildOptional` of its block (optional), a `for` `buildArray` of its blocks, each block
+-- `buildBlock` of its parts, the whole `buildFinalResult` (where the type has it); where the
+-- type has `buildPartialBlock`, a block's parts fold through it (`first:`, then
+-- `accumulated:next:`, SE-0348) instead of `buildBlock`; an `if #available` block's value goes
+-- through `buildLimitedAvailability` (where the type has it)
+fact builder_attribute is Attribute 'resultBuilder'
+fact result_builder is TypeDecl has builder_attribute
+builder result_builder in Func attribute Attribute body body result result if If loop For block Block
+  given Param
+  expression "buildExpression" combine "buildBlock" optional "buildOptional"
+  either "buildEither" "first" "second" array "buildArray" "Array" final "buildFinalResult"
+  partial "buildPartialBlock" "first" "accumulated" "next"
+  limited "buildLimitedAvailability" Availability

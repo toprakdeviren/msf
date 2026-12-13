@@ -1,0 +1,5 @@
+== tests/sema/open_generic_conversion.swift
+tests/sema/open_generic_conversion.swift:12:35: error: cannot convert return expression of type 'H<T>' to return type 'H<String>'
+tests/sema/open_generic_conversion.swift:13:36: error: cannot convert return expression of type 'H<T>' to return type 'H<String>'
+tests/sema/open_generic_conversion.swift:14:41: error: cannot convert return expression of type 'H<T>' to return type 'H<String>'
+tests/sema/open_generic_conversion.swift:14:46: error: cannot convert value of type 'String' to expected argument type 'T'

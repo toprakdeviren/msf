@@ -1,0 +1,3 @@
+== tests/sema/assoc_result_nested.swift
+tests/sema/assoc_result_nested.swift:8:52: error: cannot convert return expression of type '[Int]' to return type '[String]'
+tests/sema/assoc_result_nested.swift:10:63: error: cannot convert value of type '(Int, Int)' to specified type '(String, Int)'

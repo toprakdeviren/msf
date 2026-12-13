@@ -1,0 +1,168 @@
+-- swift/parser — Swift's syntax, as rules over spec/swift/lexer's tokens.
+--
+-- PEG: a choice takes its first alternative that matches. A token is named by its spelling
+-- ('let', '(', 'get') or its kind (identifier, operator.prefix, punct.question_postfix);
+-- both are resolved against the lexer's tables. ^ keeps a spelled token as a leaf.
+-- Flags: no_trailing (a condition: `if x {` has no trailing closure), in_pattern (a case
+-- pattern: `let x` is a binding, `=` is no assignment), bare_regex (set by the caller: Swift 6,
+-- a bare /…/ is a regex where an expression starts).
+
+leaves identifier keyword int_lit float_lit string_segment operator regex_name regex_close
+start file
+-- the groups `matched` skips in one step; as `balanced` reads them
+pairs '(' ')' '[' ']' '{' '}'
+
+-- what swiftc's parser reports while it builds the tree (`report`); the flags: nested (in a
+-- body, a type, a closure: not at file scope), local (in a function's or closure's body),
+-- function_params (a function type's parameters: `(Int) -> Int`), requirements (a
+-- protocol's members), interface (set by the caller: a .swiftinterface, read as swiftc reads
+-- one, `{ get }` and a `deinit` with no body allowed), signatures (set by the caller: a
+-- function's, an initializer's, a deinitializer's body skipped, its braces matched: what a
+-- module's table needs is their signatures)
+diag expected_expression "expected expression"
+diag expected_pattern "expected pattern"
+diag second_identifier_let "found an unexpected second identifier in constant declaration; is there an accidental break?"
+diag second_identifier_var "found an unexpected second identifier in variable declaration; is there an accidental break?"
+diag expected_comma "expected ',' separator"
+diag expected_arg_label "expected argument label before colon"
+diag expected_func_keyword "expected 'func' keyword in instance method declaration"
+diag expected_func_lparen expected "expected '(' in argument list of function declaration"
+diag expected_var_keyword "expected 'var' keyword in property declaration"
+diag second_identifier_func "found an unexpected second identifier in function declaration; is there an accidental break?"
+diag expected_param_name "expected parameter name followed by ':'"
+diag expected_comma_line after "expected ',' separator"
+-- swiftc warns of a trailing closure in a condition (if, guard, while, for, switch)
+diag confusable_trailing warning "trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning"
+diag expected_in_list "expected expression in list of expressions"
+diag expected_rbracket expected "expected ']' in container literal expression"
+diag expected_in_container "expected expression in container literal"
+diag expected_after_unary "expected expression after unary operator"
+diag unary_separated "unary operator cannot be separated from its operand"
+diag expected_initial_value expected "expected initial value after '='"
+diag leading_dot_float "'.{next}' is not a valid floating point literal; it must be written '0.{next}'"
+diag expected_member_name "expected member name following '.'"
+diag expected_macro_identifier expected "expected a macro identifier for a pound literal expression"
+diag postfix_start "operator with postfix spacing cannot start a subexpression"
+diag expected_block_end "expected '}' at end of brace statement"
+diag expected_closure_end "expected '}' at end of closure"
+diag expected_switch_end "expected '}' at end of 'switch' statement"
+diag expected_accessors_end "expected '}' at end of variable get/set clause"
+diag expected_struct_end "expected '}' in struct"
+diag expected_class_end "expected '}' in class"
+diag expected_actor_end "expected '}' in actor"
+diag expected_enum_end "expected '}' at end of enum"
+diag expected_protocol_end "expected '}' in protocol"
+diag expected_extension_end "expected '}' at end of extension"
+diag expected_rparen_list "expected ')' in expression list"
+diag expected_rbracket_list "expected ']' in expression list"
+diag expected_endif "expected #else or #endif at end of conditional compilation block"
+diag brace_in_config "unexpected '}' in conditional compilation block"
+diag consecutive_statements after "consecutive statements on a line must be separated by ';'"
+diag consecutive_declarations after "consecutive declarations on a line must be separated by ';'"
+diag expected_declaration "expected declaration"
+diag extraneous_brace "extraneous '}' at top level"
+diag file_scope "declaration is only valid at file scope"
+diag operator_file_scope "'operator' may only be declared at file scope"
+diag access_local "attribute '{token}' can only be used in a non-local scope"
+diag function_type_label "function types cannot have argument labels; use '_' before '{token}'"
+diag getter_body expected "expected '{' to start getter definition"
+diag deinit_body expected "expected '{' for deinitializer"
+diag selector_name expected "expected identifier after module selector"
+diag expected_type expected "expected type"
+diag param_type_expected expected "expected parameter type following ':'"
+diag element_type_expected expected "expected element type"
+diag rbracket_array_type expected "expected ']' in array type"
+diag expected_key_in_dictionary "expected key expression in dictionary literal"
+diag condition_initializer "variable binding in a condition requires an initializer"
+diag availability_mixed "#available and #unavailable cannot be in the same statement"
+diag unavailable_wildcard "platform wildcard '*' is always implicit in #unavailable"
+diag available_outside "#available may only be used as condition of an 'if', 'guard' or 'while' statement"
+diag unavailable_outside "#unavailable may only be used as condition of an 'if', 'guard' or 'while' statement"
+diag expected_case_colon expected "expected ':' after 'case'"
+diag expected_default_colon expected "expected ':' after 'default'"
+diag func_identifier "expected identifier in function declaration"
+diag func_number_name "function name can only start with a letter or underscore, not a number"
+diag keyword_identifier "keyword '{token}' cannot be used as an identifier here"
+diag class_constraint "'class' constraint can only appear on protocol declarations"
+diag class_first "'class' must come first in the requirement list"
+diag expected_type_result expected "expected type for function result"
+diag expected_type_subscript expected "expected subscripting element type"
+diag extra_rbracket expected "unexpected ']' in type; did you mean to write an array type?"
+diag extra_colon expected "unexpected ':' in type; did you mean to write a dictionary type?"
+diag init_outside "initializers may only be declared within a type"
+diag deinit_outside "deinitializers may only be declared within a class, actor, or noncopyable type"
+diag subscript_outside "'subscript' functions may only be declared within a type"
+diag static_var_outside "static properties may only be declared on a type"
+diag class_var_outside "class properties may only be declared on a type"
+diag static_func_outside "static methods may only be declared on a type"
+diag class_func_outside "class methods may only be declared on a type"
+diag associatedtype_outside "associated types can only be defined in a protocol; define a type or introduce a 'typealias' to satisfy an associated type requirement"
+diag lbrace_if expected "expected '{' after 'if' condition"
+diag lbrace_while expected "expected '{' after 'while' condition"
+diag lbrace_for expected "expected '{' to start the body of for-each loop"
+diag lbrace_switch expected "expected '{' after 'switch' subject expression"
+diag lbrace_else expected "expected '{' or 'if' after 'else'"
+diag lbrace_guard expected "expected '{' after 'guard' else"
+diag else_guard expected "expected 'else' after 'guard' condition"
+diag case_outside "'case' label can only appear inside a 'switch' statement"
+diag default_outside "'default' label can only appear inside a 'switch' statement"
+diag typealias_value expected "expected '=' in type alias declaration"
+diag dollar_name "cannot declare entity named '{token}'; the '$' prefix is reserved for implicitly-synthesized declarations"
+diag unnamed_param "unnamed parameters must be written with the empty name '_'"
+diag inout_before_name "'inout' before a parameter name is not allowed, place it before the parameter type instead"
+
+
+-- ═══════════════════════════════════════════════════════════════════════════
+-- 1. Files, statements
+-- ═══════════════════════════════════════════════════════════════════════════
+
+rule file -> node File = (';' | statement | stray_case | error_statement | extraneous_brace)* eof
+
+rule statements = (';' | statement | stray_case | error_statement)*
+
+-- recovery: a statement that cannot be read is an Error of its tokens up to the end of its
+-- line, a ';' or a '}' (a group in it whole), and the parse goes on (swiftc: "expected
+-- expression" at its start, then the next line); a '}' that closes nothing at file scope too
+-- what swiftc's lexer makes a tok::unknown and its parser takes in silently (the lexer has
+-- reported it): an unknown character, an unterminated string, a regex a control character ended
+rule bad_token = unknown | unterminated_string | bad_regex
+rule unterminated_string -> node Error = string_begin (string_segment | interpolation)*
+                                         string_end.unterminated
+rule error_statement -> node Error = &error_token report expected_expression error_token stmt_skip
+-- after a statement in error swiftc skips to the next statement's keyword, a declaration or the
+-- block's '}', across lines and ';' (skipUntilDeclStmtRBrace: a line that starts with a name is
+-- passed over)
+rule stmt_skip = (matched '(' | matched '[' | matched '{'
+                  | !('}' | eof | stmt_start | decl_start) ^any)*
+rule stmt_start = 'return' | 'throw' | 'defer' | 'if' | 'guard' | 'while' | 'do' | 'repeat' | 'for'
+                | 'break' | 'continue' | 'fallthrough' | 'switch' | 'case' | 'default'
+                | '#' ('if' | 'elseif' | 'else' | 'endif' | 'warning' | 'error' | 'sourceLocation')
+                | identifier ':' ('for' | 'while' | 'repeat' | 'do' | 'switch' | 'if' | '{')
+rule error_token = matched '(' | matched '[' | matched '{' | !(';' | '}' | eof) ^any
+rule extraneous_brace -> node Error = report extraneous_brace ^'}'
+-- recovery: a switch's case where no switch is (its `{` lost): swiftc reports it and reads the
+-- case on
+rule stray_case -> node Error = (&'case' report case_outside | &'default' report default_outside)
+                                switch_case
+-- recovery: a statement's `{` left out: swiftc reports it and looks for a `{` on the line, past
+-- what is there (parseBraceItemList: skipUntilTokenOrEndOfLine); with none, the statement has
+-- no body, and the lines after are the block's around it
+rule line_skip = (!newline !'{' !'}' !eof (matched '(' | matched '[' | ^any))*
+
+-- a statement ends at a ';', a line break, a '}', the end, or the next case of a switch
+-- (`case 0: a() case 1: b()`; swiftc: consecutive statements on a line need a ';')
+rule statement = (if_config | pound_directive | declaration | labeled | control | expression)
+                 statement_end
+rule statement_end = sameline bad_token* (';' | newline | &'}' | &eof | &('case' | 'default')
+                   -- recovery: another statement on the line; swiftc reports it and goes on
+                   -- (a type's members: declarations)
+                   | when local report consecutive_statements
+                   | when in_members report consecutive_declarations
+                   | report consecutive_statements)
+                   | ';' | newline | &'}' | &eof | &('case' | 'default')
+
+rule code_block -> node Block = '{' without no_trailing without in_pattern without requirements
+                               without in_list with nested with local without in_members
+                               statements ('}' | &eof report expected_block_end)
+
+

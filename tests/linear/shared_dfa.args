@@ -1,0 +1,1 @@
+-b tests/linear/shared_dfa.lx -l {list}

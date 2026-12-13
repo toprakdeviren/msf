@@ -1,0 +1,3 @@
+== tests/sema/optional_equal_requirement.swift
+tests/sema/optional_equal_requirement.swift:7:9: error: operator function '==' requires that 'K' conform to 'Equatable'
+tests/sema/optional_equal_requirement.swift:8:9: error: operator function '==' requires that 'P' conform to 'Equatable'

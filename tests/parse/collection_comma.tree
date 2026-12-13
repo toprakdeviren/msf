@@ -1,0 +1,57 @@
+(File
+  (Func
+    't'
+    (Params)
+    (Block
+      (Postfix
+        'f'
+        (Call
+          (Arg
+            'using'
+            (Closure
+              (Collection
+                'weak'
+                'self'
+                (Error '_' 'in' 'print'))))))
+      (Postfix
+        'g'
+        (Trailing
+          (Closure
+            (Collection
+              'weak'
+              'self'
+              (Error ',' 'unowned' 'x' 'y' 'in' 'print')))))
+      (Postfix
+        'h'
+        (Trailing
+          (Closure
+            (Collection
+              'weak'
+              'self'
+              (Error 'in' 'print')))))))
+  (Var
+    'let'
+    (Binding
+      'ok'
+      (Initializer
+        (Postfix
+          (TypeExpression
+            (CollectionType
+              'String'
+              (Type 'any' 'Sendable')))
+          (Call)))))
+  (Var
+    'let'
+    (Binding
+      'ok2'
+      (Initializer
+        (Postfix
+          (TypeExpression
+            (CollectionType
+              (FunctionType
+                (TupleType 'Int')
+                'Int')))
+          (Call))))))
+tests/parse/collection_comma.swift:3:20: error: expected ',' separator
+tests/parse/collection_comma.swift:6:13: error: expected ',' separator
+tests/parse/collection_comma.swift:7:13: error: expected ',' separator

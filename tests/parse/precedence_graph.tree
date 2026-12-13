@@ -1,0 +1,43 @@
+(File
+  (PrecedenceGroup
+    'LowerMiddle'
+    (PrecedenceAttribute 'higherThan' 'AdditionPrecedence')
+    (PrecedenceAttribute 'lowerThan' 'MultiplicationPrecedence'))
+  (PrecedenceGroup
+    'Middle'
+    (PrecedenceAttribute 'higherThan' 'LowerMiddle')
+    (PrecedenceAttribute 'lowerThan' 'MultiplicationPrecedence'))
+  (PrecedenceGroup
+    'UpperMiddle'
+    (PrecedenceAttribute 'higherThan' 'Middle')
+    (PrecedenceAttribute 'lowerThan' 'MultiplicationPrecedence'))
+  (OperatorDecl
+    (Modifier 'infix')
+    '<+>'
+    'LowerMiddle')
+  (OperatorDecl
+    (Modifier 'infix')
+    '<*>'
+    'Middle')
+  (OperatorDecl
+    (Modifier 'infix')
+    '<^>'
+    'UpperMiddle')
+  (Var
+    'let'
+    (Binding
+      'x'
+      (Initializer
+        (Infix
+          'a'
+          '<*>'
+          (Infix 'b' '<^>' 'c')))))
+  (Var
+    'let'
+    (Binding
+      'y'
+      (Initializer
+        (Infix
+          (Infix 'a' '<^>' 'b')
+          '<*>'
+          'c')))))

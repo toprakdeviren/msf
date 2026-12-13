@@ -1,0 +1,6 @@
+lx: duplicate.lx:3:6: a diagnostic can have at most one {arg} (at 'trouble')
+exit 2
+lx: missing.lx:6: diagnostic 'trouble' needs an {arg} placeholder to take an argument
+exit 2
+lx: margin.lx:7: diagnostic 'several' needs an {arg} placeholder to take an argument
+exit 2

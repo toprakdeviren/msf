@@ -1,0 +1,7 @@
+== tests/sema/levels_tie.swift
+tests/sema/levels_tie.swift:4:13: error: function cannot be declared public because its parameter uses a fileprivate type
+tests/sema/levels_tie.swift:5:13: error: function cannot be declared public because its parameter uses a private type
+tests/sema/levels_tie.swift:6:13: error: function cannot be declared public because its parameter uses a fileprivate type
+tests/sema/levels_tie.swift:7:13: error: function cannot be declared public because its parameter uses a private type
+tests/sema/levels_tie.swift:9:13: error: function cannot be declared public because its parameter uses a private type
+tests/sema/levels_tie.swift:10:13: error: function cannot be declared public because its parameter uses a private type

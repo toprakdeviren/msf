@@ -1,0 +1,4 @@
+   0    1:1    pos=0     len=6    block                                             '<\nxab>'
+   1    3:1    pos=7     len=0    eof                                               ''
+diag 2:2 pos=3 error closer: invalid closing margin
+-- 7 bytes, valid UTF-8: yes, plain runs skipped 5 bytes

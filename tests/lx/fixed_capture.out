@@ -1,0 +1,14 @@
+   0    1:1    pos=0     len=5    word                           n=3                '<abc>'
+   1    1:6    pos=5     len=1    gap                                               ' '
+   2    1:7    pos=6     len=6    word                           n=2                'abxyz!'
+   3    1:13   pos=12    len=1    gap                                               ' '
+   4    1:14   pos=13    len=6    word                           n=2                '?xyzé'
+   5    1:20   pos=19    len=1    gap                                               ' '
+   6    1:21   pos=20    len=5    word                           n=2                '[abc]'
+   7    1:26   pos=25    len=1    gap                                               '\n'
+   8    2:1    pos=26    len=0    eof                                               ''
+diag 1:2 pos=1 error captured: capture starts here
+diag 1:7 pos=6 error captured: capture starts here
+diag 1:18 pos=17 error captured: capture starts here
+diag 1:23 pos=22 error captured: capture starts here
+-- 26 bytes, valid UTF-8: yes, plain runs skipped 0 bytes

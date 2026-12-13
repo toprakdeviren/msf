@@ -1,0 +1,67 @@
+(File
+  (TypeDecl
+    'struct'
+    'A'
+    (Members
+      (Var
+        'var'
+        (Binding
+          'w'
+          (TypeAnnotation)))
+      (Var
+        'var'
+        (Binding
+          'v'
+          (TypeAnnotation)
+          (Initializer '1')))
+      (Func
+        'f'
+        (Params)
+        (Result)
+        (Block '1'))))
+  (TypeDecl
+    'enum'
+    'E'
+    (Inheritance)
+    (Members
+      (EnumCase
+        (EnumElement 'a'))))
+  (TypeDecl
+    'struct'
+    'B'
+    (Inheritance 'P')
+    (Members))
+  (TypeDecl
+    'class'
+    'C'
+    (Inheritance 'class')
+    (Members))
+  (Var
+    'let'
+    (Binding
+      'q'
+      (TypeAnnotation 'if')))
+  (TypeDecl
+    'protocol'
+    'P'
+    (Inheritance 'class')
+    (Members))
+  (TypeDecl
+    'protocol'
+    'Q'
+    (Inheritance 'AnyObject' 'class')
+    (Members))
+  (TypeDecl
+    'struct'
+    'S'
+    (Inheritance 'class')
+    (Members)))
+tests/parse/missing_type.swift:4:9: error: expected type
+tests/parse/missing_type.swift:5:10: error: expected type
+tests/parse/missing_type.swift:6:15: error: expected type for function result
+tests/parse/missing_type.swift:8:10: error: expected type
+tests/parse/missing_type.swift:11:11: error: expected type
+tests/parse/missing_type.swift:12:10: error: 'class' constraint can only appear on protocol declarations
+tests/parse/missing_type.swift:13:8: error: expected type
+tests/parse/missing_type.swift:15:24: error: 'class' must come first in the requirement list
+tests/parse/missing_type.swift:16:11: error: 'class' constraint can only appear on protocol declarations

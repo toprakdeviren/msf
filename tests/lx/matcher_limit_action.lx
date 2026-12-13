@@ -1,0 +1,21 @@
+-- The matcher's step limit inside a rule's actions: a condition the matcher cannot decide (an
+-- `after is` that counts with a capture, where (('a' | 'a' 'a')* 'b') tries every way of
+-- reading the a's). No action runs on it (the word before it is made, the one after is not):
+-- the run stops there, and says so.
+
+lines nl
+
+token word
+token newline
+token eof
+
+diag long_tail error "a long tail"
+
+class lower = 'a'..'z'
+pattern nl = U+000A
+
+mode code
+  h:'#'* '!'  -> emit word, diag long_tail if after is (('a' | 'a' 'a')* 'b' '#'{#h}), emit word
+  lower+      -> emit word
+  nl          -> emit newline
+  eof         -> emit eof

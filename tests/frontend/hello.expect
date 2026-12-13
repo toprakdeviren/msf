@@ -1,0 +1,2 @@
+main.swift:3:20: error: invalid escape sequence in literal
+main.swift:2:1: error: cannot assign to value: 'answer' is a 'let' constant

@@ -1,0 +1,52 @@
+(File
+  (Func
+    't'
+    (Params
+      (Param 'x' 'E'))
+    (Block
+      (If
+        (Conditions
+          (CaseCondition
+            (BindingPattern
+              'let'
+              (Postfix
+                (ImplicitMember 'a')
+                (Call
+                  'v'
+                  (Error '=' 'x' 'print')))))))))
+  (Func
+    'u'
+    (Params
+      (Param 'x' 'E'))
+    (Block
+      (Switch
+        'x'
+        (Case
+          (CaseLabel
+            (Postfix
+              (ImplicitMember 'b')
+              (Call
+                (BindingPattern 'let' 'value')
+                (Postfix
+                  'print'
+                  (Call 'value'))
+                (Error 'default' ':' 'break'))))))))
+  (TypeDecl
+    'enum'
+    'N'
+    (Members
+      (IfConfig
+        (Condition
+          (Postfix
+            'os'
+            (Call 'iOS')))
+        (EnumCase
+          (EnumElement
+            'cellular'
+            (TupleType 'Int')))))))
+tests/parse/case_pattern.swift:3:20: error: expected ',' separator
+tests/parse/case_pattern.swift:7:1: error: variable binding in a condition requires an initializer
+tests/parse/case_pattern.swift:6:11: error: expected '{' after 'if' condition
+tests/parse/case_pattern.swift:10:20: error: expected ',' separator
+tests/parse/case_pattern.swift:10:20: error: expected argument label before colon
+tests/parse/case_pattern.swift:13:10: error: expected ':' after 'case'

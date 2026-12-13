@@ -1,0 +1,18 @@
+-- `push` + `rescan`: entering a new mode without consuming input.
+lines nl
+pattern nl = U+000A
+class letter = 'a'..'z'
+token word
+token start
+token whitespace
+token newline
+token eof
+mode code
+  '<'                                         -> push inner, rescan
+  letter+                                     -> emit word
+  ' '+                                        -> emit whitespace merge
+  nl                                          -> emit newline
+  eof                                         -> emit eof
+mode inner
+  '<'                                         -> emit start, pop
+  eof                                         -> pop

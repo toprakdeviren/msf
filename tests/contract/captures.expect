@@ -1,0 +1,146 @@
+== tests/contract/captures.swift
+ref 3:24 Int -> top Swift#164 Swift.Int : Int
+ref 6:20 self -> file 3:8 self : Counter
+ref 7:7 total -> file 5:9 total : Int
+ref 7:13 += -> member Swift#1947 Swift.Int.+=(lhs:rhs:) : (Int, Int) -> ()
+ref 7:16 step -> file 4:9 step : Int
+ref 8:15 self -> file 6:20 self : _
+ref 8:21 count -> member captures#0 captures.Counter.count : Int
+ref 8:27 ?? -> top Swift#43 Swift.??(optional:defaultValue:) : (T?, () throws -> T) -> T
+ref 8:33 + -> member Swift#2016 Swift.Int.+(lhs:rhs:) : (Int, Int) -> Int
+ref 8:35 total -> file 5:9 total : Int
+ref 11:24 Void -> top Swift#299 Swift.Void : Void
+ref 11:33 self -> file 11:8 self : Counter
+ref 11:38 count -> member captures#0 captures.Counter.count : Int
+ref 11:44 += -> member Swift#1947 Swift.Int.+=(lhs:rhs:) : (Int, Int) -> ()
+ref 12:28 Int -> top Swift#164 Swift.Int : Int
+ref 12:45 self -> file 12:8 self : Counter
+ref 12:54 count -> member captures#0 captures.Counter.count : Int
+ref 14:17 Int -> top Swift#164 Swift.Int : Int
+ref 16:19 Int -> top Swift#164 Swift.Int : Int
+ref 16:25 x -> file 15:7 x : Int
+ref 16:27 += -> member Swift#1947 Swift.Int.+=(lhs:rhs:) : (Int, Int) -> ()
+ref 16:40 x -> file 15:7 x : Int
+ref 17:13 inner -> file 16:8 inner() : () -> Int
+ref 17:21 + -> member Swift#2016 Swift.Int.+(lhs:rhs:) : (Int, Int) -> Int
+ref 17:23 x -> file 15:7 x : Int
+ref 18:10 f -> file 17:7 f : _
+type Counter -> top captures#0 captures.Counter : Counter
+type Int -> top Swift#164 Swift.Int : Int
+type Void -> alias top Swift#299 Swift.Void : Void = ()
+expr 2:15-2:15 Int { Int=Swift#164 }
+expr 2:13-2:15 Int { Int=Swift#164 }
+expr 4:16-4:16 Int { Int=Swift#164 }
+expr 4:14-4:16 Int { Int=Swift#164 }
+expr 5:17-5:17 Int { Int=Swift#164 }
+expr 5:15-5:17 Int { Int=Swift#164 }
+expr 6:20-6:20 Counter { Counter=captures#0 }
+expr 7:7-7:7 Int { Int=Swift#164 }
+expr 7:16-7:16 Int { Int=Swift#164 }
+expr 7:7-7:16 () { }
+expr 8:15-8:15 Counter? { Counter=captures#0 }
+expr 8:15-8:19 Counter { Counter=captures#0 }
+expr 8:15-8:21 Int? { Int=Swift#164 }
+expr 8:30-8:30 Int { Int=Swift#164 }
+expr 8:15-8:30 Int { Int=Swift#164 }
+expr 8:14-8:31 Int { Int=Swift#164 }
+expr 8:35-8:35 Int { Int=Swift#164 }
+expr 8:14-8:35 Int { Int=Swift#164 }
+expr 6:12-9:5 () -> Int { Int=Swift#164 }
+expr 11:33-11:33 Counter { Counter=captures#0 }
+expr 11:33-11:38 Int { Int=Swift#164 }
+expr 11:47-11:47 Int { Int=Swift#164 }
+expr 11:33-11:47 Void { Void=alias Swift#299 }
+expr 11:31-11:49 () -> Void { Void=alias Swift#299 }
+expr 12:45-12:45 Counter { Counter=captures#0 }
+expr 12:54-12:54 Int { Int=Swift#164 }
+expr 12:34-12:60 () -> Int { Int=Swift#164 }
+expr 15:11-15:11 Int { Int=Swift#164 }
+expr 15:9-15:11 Int { Int=Swift#164 }
+expr 16:25-16:25 Int { Int=Swift#164 }
+expr 16:30-16:30 Int { Int=Swift#164 }
+expr 16:25-16:30 () { }
+expr 16:40-16:40 Int { Int=Swift#164 }
+expr 17:13-17:19 Int { Int=Swift#164 }
+expr 17:13-17:19 Int { Int=Swift#164 }
+expr 17:23-17:23 Int { Int=Swift#164 }
+expr 17:13-17:23 Int { Int=Swift#164 }
+expr 17:11-17:25 () -> Int { Int=Swift#164 }
+expr 17:9-17:25 () -> Int { Int=Swift#164 }
+expr 18:10-18:12 Int { Int=Swift#164 }
+expr 18:10-18:12 Int { Int=Swift#164 }
+decl 1:7 Counter : Counter.Type
+decl 2:7 count : Int
+decl 3:8 make : () -> () -> Int
+decl 4:9 step : Int
+decl 5:9 total : Int
+decl 6:20 self : Counter?
+decl 11:8 bump : () -> () -> Void
+decl 12:8 implicit : () -> () -> Int
+decl 12:45 self : Counter
+decl 14:6 outer : () -> Int
+decl 15:7 x : Int
+decl 16:8 inner : () -> Int
+decl 17:7 f : () -> Int
+decide 7:13 one several -> member Swift#1947 Swift.Int.+=(lhs:rhs:) : (Int, Int) -> () : (inout Int, Int) -> ()
+  sub Self = Int (owner)
+  arg 7:7 _ -> 0
+  arg 7:16 _ -> 1
+  param 0 lhs inout 1 : Int
+  param 1 rhs 1 : Int
+decide 8:21 one -> member captures#0 captures.Counter.count : Int : Int
+decide 8:27 one several -> top Swift#43 Swift.??(optional:defaultValue:) : (T?, () throws -> T) -> T : (consuming Int?, () throws -> Int) throws -> Int
+  sub T = Int (own)
+  arg 8:15 _ -> 0
+  arg 8:30 _ -> 1
+  param 0 optional 1 : Int?
+  param 1 defaultValue function byname 1 : Int
+decide 8:33 one several -> member Swift#2016 Swift.Int.+(lhs:rhs:) : (Int, Int) -> Int : (Int, Int) -> Int
+  sub Self = Int (owner)
+  arg 8:14 _ -> 0
+  arg 8:35 _ -> 1
+  param 0 lhs 1 : Int
+  param 1 rhs 1 : Int
+decide 11:38 one -> member captures#0 captures.Counter.count : Int : Int
+decide 11:44 one several -> member Swift#1947 Swift.Int.+=(lhs:rhs:) : (Int, Int) -> () : (inout Int, Int) -> ()
+  sub Self = Int (owner)
+  arg 11:33 _ -> 0
+  arg 11:47 _ -> 1
+  param 0 lhs inout 1 : Int
+  param 1 rhs 1 : Int
+decide 16:27 one several -> member Swift#1947 Swift.Int.+=(lhs:rhs:) : (Int, Int) -> () : (inout Int, Int) -> ()
+  sub Self = Int (owner)
+  arg 16:25 _ -> 0
+  arg 16:30 _ -> 1
+  param 0 lhs inout 1 : Int
+  param 1 rhs 1 : Int
+decide 17:13 one -> file 16:8 inner() : () -> Int : () -> Int
+decide 17:21 one several -> member Swift#2016 Swift.Int.+(lhs:rhs:) : (Int, Int) -> Int : (Int, Int) -> Int
+  sub Self = Int (owner)
+  arg 17:13 _ -> 0
+  arg 17:23 _ -> 1
+  param 0 lhs 1 : Int
+  param 1 rhs 1 : Int
+decide 18:10 one -> file 17:7 f : _ : () -> Int
+capture 6:12 file 3:8 self : Counter [item valued self_capture weak_capture in_ref_member]
+capture 6:12 file 5:9 total : Int
+capture 6:12 file 4:9 step : Int
+capture 11:31 file 11:8 self : Counter
+capture 12:34 file 12:8 self : Counter [item valued self_capture unowned_capture in_ref_member]
+capture 16:3 file 15:7 x : Int
+capture 17:11 file 16:8 inner() : () -> Int
+capture 17:11 file 15:7 x : Int
+write 7:13 inout : root file 5:9
+write 11:44 inout : root file 11:8 . member member captures#0
+write 16:27 inout : root file 15:7
+literal 2:15 0
+literal 4:16 2
+literal 5:17 0
+literal 8:30 0
+literal 11:47 1
+literal 15:11 1
+literal 16:30 1
+conv 6:20 Counter -> Counter? 02-types.scope:315 unwrap
+  part wrapped Counter -> Counter 02-types.scope:299 yes [class]
+conv 8:15 Int -> Int? 02-types.scope:315 unwrap
+  part wrapped Int -> Int 02-types.scope:299 yes [struct]

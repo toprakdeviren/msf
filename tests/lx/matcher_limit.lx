@@ -1,0 +1,20 @@
+-- The matcher's step limit: `after is` counts with a capture, so the matcher answers it, and
+-- (('a' | 'a' 'a')* 'b') tries every way of reading the a's before it fails (2^n). The limit is
+-- reached: the run stops and says so, it does not take the rule for not matching.
+
+lines nl
+
+token bang
+token word
+token newline
+token eof
+
+class lower = 'a'..'z'
+pattern nl = U+000A
+
+mode code
+  h:'#'* '!'  when after is (('a' | 'a' 'a')* 'b' '#'{#h})  -> emit bang
+  '#'* '!'                                              -> emit word
+  lower+      -> emit word
+  nl          -> emit newline
+  eof         -> emit eof

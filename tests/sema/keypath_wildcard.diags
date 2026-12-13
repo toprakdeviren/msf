@@ -1,0 +1,6 @@
+== tests/sema/keypath_wildcard.swift
+tests/sema/keypath_wildcard.swift:6:8: error: value of type 'P' has no member 'zzz'
+tests/sema/keypath_wildcard.swift:9:13: error: value of type 'P' has no member 'nosuch'
+tests/sema/keypath_wildcard.swift:11:14: error: value of type 'P' has no member 'nosuch2'
+tests/sema/keypath_wildcard.swift:12:16: error: key path cannot refer to instance method 'method()'
+tests/sema/keypath_wildcard.swift:13:12: error: key path cannot refer to instance method 'method()'

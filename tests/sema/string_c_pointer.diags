@@ -1,0 +1,2 @@
+== tests/sema/string_c_pointer.swift
+tests/sema/string_c_pointer.swift:9:27: error: cannot convert value of type 'String' to expected argument type 'UnsafePointer<Int32>'

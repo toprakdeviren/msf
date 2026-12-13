@@ -1,0 +1,3 @@
+== tests/sema/binary_operands.swift
+tests/sema/binary_operands.swift:4:11: error: binary operator '<' cannot be applied to operands of type 'Int' and 'String'
+tests/sema/binary_operands.swift:12:11: error: binary operator '+' cannot be applied to operands of type 'Int' and 'Double'

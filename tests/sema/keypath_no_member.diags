@@ -1,0 +1,6 @@
+== tests/sema/keypath_no_member.swift
+tests/sema/keypath_no_member.swift:3:22: error: value of type 'S' has no member 'zz'
+tests/sema/keypath_no_member.swift:4:22: error: value of type 'S' has no member 'zz'
+tests/sema/keypath_no_member.swift:5:18: error: value of type 'S' has no member 'zz'
+tests/sema/keypath_no_member.swift:6:28: error: value of type 'S' has no member 'nope'
+tests/sema/keypath_no_member.swift:7:22: error: value of type 'Int' has no member 'zz'

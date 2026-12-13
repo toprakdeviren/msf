@@ -1,0 +1,132 @@
+(File
+  (Postfix
+    'foo'
+    (Trailing
+      (Closure '$0')))
+  (Postfix
+    'bar'
+    (Call '1')
+    (Trailing
+      (Closure
+        (ClosureHead 'x')
+        'x')
+      (LabeledClosure
+        'completion'
+        (Closure))))
+  (If
+    (Conditions
+      (Postfix
+        'f'
+        (Call)))
+    (Block
+      (Postfix
+        'g'
+        (Call))))
+  (If
+    (Conditions
+      (Postfix
+        'x'
+        (Member 'contains')
+        (Call
+          (Arg
+            'where'
+            (Closure
+              (Infix '$0' '>' '1'))))))
+    (Block))
+  (Guard
+    (Conditions
+      (OptionalBinding
+        'let'
+        'y'
+        (Postfix
+          'z'
+          (Member 'first')
+          (Call
+            (Arg
+              'where'
+              (Closure
+                (Postfix
+                  '$0'
+                  (Member 'ok'))))))))
+    (Block
+      (Return)))
+  (For
+    'x'
+    (Postfix
+      'xs'
+      (Member 'filter')
+      (Trailing
+        (Closure
+          (Infix '$0' '>' '1'))))
+    (Block))
+  (Guard
+    (Conditions
+      (CaseCondition
+        (Postfix
+          (ImplicitMember 't')
+          (Call
+            (BindingPattern 'let' 't')))
+        (Postfix
+          'v'
+          (Member 'first')
+          (Trailing
+            (Closure
+              (Infix
+                '$0'
+                (Cast 'is' 'T'))))
+          (Force)
+          (Member 'b')
+          (Call))))
+    (Block
+      (Return)))
+  (Var
+    'var'
+    (Binding
+      'w'
+      (Initializer '0')
+      (Accessors
+        (Accessor
+          'didSet'
+          (Block
+            (Postfix
+              'print'
+              (Call 'w')))))))
+  (Var
+    'let'
+    (Binding
+      'c'
+      (Initializer
+        (Closure
+          (ClosureHead
+            (Captures
+              (Capture 'weak' 'self'))
+            (ClosureParam 'a' 'Int')
+            'async'
+            'throws'
+            (Result 'Int'))
+          'a'))))
+  (Do
+    (Block
+      (Try
+        'try'
+        (Postfix
+          'f'
+          (Call))))
+    (Catch
+      (Block)))
+  (Var
+    'let'
+    (Binding
+      'r'
+      (Initializer
+        (Postfix
+          'a'
+          (Member 'map')
+          (Trailing
+            (Closure '$0'))
+          (Member 'filter')
+          (Trailing
+            (Closure
+              (Infix '$0' '>' '0'))))))))
+tests/parse/closures.swift:6:20: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+tests/parse/closures.swift:7:32: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning

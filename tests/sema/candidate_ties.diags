@@ -1,0 +1,5 @@
+== tests/sema/candidate_ties.swift
+tests/sema/candidate_ties.swift:8:25: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/candidate_ties.swift:14:21: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/candidate_ties.swift:28:21: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/candidate_ties.swift:34:21: error: cannot convert value of type 'Int' to specified type 'String'

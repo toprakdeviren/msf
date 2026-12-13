@@ -1,0 +1,5 @@
+== stdout
+== stderr
+tests/frontend/App/broken.swift:1:27: error: expected ',' separator
+tests/frontend/App/broken.swift:1:27: error: expected parameter name followed by ':'
+== exit 1

@@ -1,0 +1,2 @@
+== tests/sema/assoc_inferred.swift
+tests/sema/assoc_inferred.swift:7:26: error: cannot convert value of type 'Int' to specified type 'String'

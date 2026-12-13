@@ -1,0 +1,3 @@
+== tests/sema/closure_result.swift
+tests/sema/closure_result.swift:3:27: error: cannot convert value of type 'Int' to closure result type 'Void'
+tests/sema/closure_result.swift:6:30: error: cannot convert value of type 'String' to closure result type 'Void'

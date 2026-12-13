@@ -1,0 +1,4 @@
+== tests/sema/non_optional_chain.swift
+tests/sema/non_optional_chain.swift:5:8: error: cannot use optional chaining on non-optional value of type 'S'
+tests/sema/non_optional_chain.swift:6:6: error: initializer for conditional binding must have Optional type, not 'Int'
+tests/sema/non_optional_chain.swift:7:9: error: initializer for conditional binding must have Optional type, not 'Int'

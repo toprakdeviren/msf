@@ -1,0 +1,29 @@
+-- ── A function's end (swiftc: SIL's DiagnoseUnreachable / missing return) ──
+-- A function with a result (not Void, Never, a tuple) whose body ends in a declaration falls
+-- off its end
+diag missing_return_global sil "missing return in global function expected to return '{other}'"
+diag missing_return_method sil "missing return in instance method expected to return '{other}'"
+diag missing_return_static sil "missing return in static method expected to return '{other}'"
+diag missing_return_local sil "missing return in local function expected to return '{other}'"
+fact result_written result
+fact no_value in result 'Void' 'Never' '('
+fact falls_through is Var
+fact body_falls last falls_through in body
+context local_fn in Func, Init, Closure, Accessor, Accessors
+context in_members in TypeDecl, Extension
+reset Func, Init, Closure, Accessor, Accessors, TypeDecl, Extension for local_fn in_members
+check decls result_written body_falls but no_value
+  local_fn -> missing_return_local at end body other text result
+  in_members static_func -> missing_return_static at end body other text result
+  in_members -> missing_return_method at end body other text result
+  -> missing_return_global at end body other text result
+-- A class/actor method's result type may name covariant `Self` only at the top level (`Self`,
+-- `Self?`, `Self!`, `Optional<Self>`), not nested inside another type (`() -> Self`, `[Self]`, …)
+diag nested_covariant_self "covariant 'Self' or 'Self?' can only appear at the top level of method result type"
+fact ref_type is TypeDecl, Extension of 'class' 'actor'
+fact in_ref_member around ref_type
+fact self_in_result is Func in result "Self"
+fact top_self_result is Func in result typed optional "Self"
+check decls self_in_result in_ref_member but top_self_result
+  in_members -> nested_covariant_self
+

@@ -1,0 +1,9 @@
+== tests/sema/optional_place_message.swift
+tests/sema/optional_place_message.swift:5:23: error: cannot convert return expression of type 'Int' to return type 'String'
+tests/sema/optional_place_message.swift:6:32: error: cannot convert return expression of type 'Int' to return type 'String?'
+tests/sema/optional_place_message.swift:7:38: error: cannot assign value of type 'Int' to type 'String'
+tests/sema/optional_place_message.swift:7:45: error: cannot convert value of type 'Int' to expected argument type 'String'
+tests/sema/optional_place_message.swift:8:29: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/optional_place_message.swift:8:58: error: cannot convert value of type 'Int' to expected argument type 'String'
+tests/sema/optional_place_message.swift:9:43: error: cannot assign value of type 'B<Int>' to type 'B<String>'
+tests/sema/optional_place_message.swift:10:26: error: cannot convert key path type 'WritableKeyPath<P, Int>' to contextual type 'Int'

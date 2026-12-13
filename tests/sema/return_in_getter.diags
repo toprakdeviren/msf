@@ -1,0 +1,2 @@
+== tests/sema/return_in_getter.swift
+tests/sema/return_in_getter.swift:7:49: error: cannot convert return expression of type 'Int' to return type 'String'

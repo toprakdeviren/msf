@@ -1,0 +1,21 @@
+-- A keyword becomes part of a C name (PREFIXKW_WORD): the generated header's own _COUNT is
+-- refused where it is declared. Another spelling of a keyword (`SPELLING = WORD`) is not a C
+-- name: `b.c = a` passes, and the error is at _COUNT.
+
+lines nl
+
+token word
+token newline
+token eof
+
+pattern nl = U+000A
+
+keywords
+  a
+  b.c = a
+  _COUNT
+
+mode code
+  'a'+ -> emit word
+  nl   -> emit newline
+  eof  -> emit eof

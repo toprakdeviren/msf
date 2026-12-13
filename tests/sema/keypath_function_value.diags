@@ -1,0 +1,2 @@
+== tests/sema/keypath_function_value.swift
+tests/sema/keypath_function_value.swift:4:37: error: key path value type 'String' cannot be converted to contextual type 'Int'

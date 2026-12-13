@@ -1,0 +1,3 @@
+== tests/sema/needs.swift
+tests/sema/needs.swift:1:10: error: for-in loop requires 'Int' to conform to 'Sequence'
+tests/sema/needs.swift:4:26: error: for-in loop requires 'NS' to conform to 'Sequence'

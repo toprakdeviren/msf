@@ -1,0 +1,4 @@
+== tests/sema/overload_unwrap.swift
+tests/sema/overload_unwrap.swift:5:12: error: value of optional type 'Int?' must be unwrapped to a value of type 'Int'
+tests/sema/overload_unwrap.swift:6:13: error: value of optional type 'Int?' must be unwrapped to a value of type 'Int'
+tests/sema/overload_unwrap.swift:8:14: error: value of optional type 'Int?' must be unwrapped to a value of type 'Int'

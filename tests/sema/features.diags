@@ -1,0 +1,9 @@
+== tests/sema/features.swift
+tests/sema/features.swift:13:3: error: switch must be exhaustive
+tests/sema/features.swift:35:7: warning: initialization of immutable value 'y' was never used; consider replacing with assignment to '_' or removing it
+tests/sema/features.swift:50:9: warning: initialization of immutable value 's' was never used; consider replacing with assignment to '_' or removing it
+tests/sema/features.swift:53:9: warning: initialization of variable 'x' was never used; consider replacing with assignment to '_' or removing it
+tests/sema/features.swift:61:18: error: 'old()' is unavailable
+tests/sema/features.swift:64:3: error: 'old()' is unavailable
+tests/sema/features.swift:72:8: error: cannot pass immutable value as inout argument: 'a' is a 'let' constant
+tests/sema/features.swift:78:9: warning: initialization of immutable value 'z' was never used; consider replacing with assignment to '_' or removing it

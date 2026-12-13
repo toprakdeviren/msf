@@ -1,0 +1,5 @@
+lines U+000A
+token eof
+mode code
+  'x' -> end region
+  eof -> emit eof

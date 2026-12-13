@@ -1,0 +1,84 @@
+(File
+  (Func
+    'f'
+    (Params)
+    (Block
+      (Error ']' 'x' 'foo')
+      (Var
+        'let'
+        (Binding
+          'y'
+          (Initializer '1')))
+      (Error ')')))
+  (Func
+    'f'
+    (Params)
+    (Block
+      (Infix
+        'x'
+        (Assign)
+        '1')
+      (Error ']' 'bar')
+      (If
+        (Conditions 'true')
+        (Block
+          (Postfix
+            'bar'
+            (Call
+              '1'
+              '2'
+              (Error)))))))
+  (Func
+    'f'
+    (Params)
+    (Block
+      (Error ']' 'x' ';' 'foo' ']' 'y')
+      (Func
+        (Attribute 'discardableResult')
+        'g'
+        (Params)
+        (Result 'Int')
+        (Block '1'))
+      (Error ']' 'z')
+      (IfConfig
+        (Condition 'X'))
+      (Error ']' 'w')
+      (Labeled
+        'lbl'
+        (For
+          'i'
+          (Collection '1')
+          (Block
+            (Postfix
+              'foo'
+              (Call
+                '1'
+                '2'
+                (Error))))))))
+  (Func
+    'f'
+    (Params
+      (Param 'x' 'Int'))
+    (Block
+      (If
+        (Conditions
+          (Infix 'x' '>' '0'))
+        ']'
+        'x'
+        '+'
+        '1'
+        'else'
+        'print'
+        ')'))))
+tests/parse/stmt_skip.swift:4:3: error: expected expression
+tests/parse/stmt_skip.swift:6:12: error: consecutive statements on a line must be separated by ';'
+tests/parse/stmt_skip.swift:6:13: error: expected expression
+tests/parse/stmt_skip.swift:9:8: error: consecutive statements on a line must be separated by ';'
+tests/parse/stmt_skip.swift:9:9: error: expected expression
+tests/parse/stmt_skip.swift:11:19: error: expected ',' separator
+tests/parse/stmt_skip.swift:14:3: error: expected expression
+tests/parse/stmt_skip.swift:17:3: error: expected expression
+tests/parse/stmt_skip.swift:19:9: error: expected ',' separator
+tests/parse/stmt_skip.swift:21:3: error: expected expression
+tests/parse/stmt_skip.swift:22:29: error: expected ',' separator
+tests/parse/stmt_skip.swift:25:12: error: expected '{' after 'if' condition

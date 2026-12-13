@@ -1,0 +1,2 @@
+== tests/sema/generic_init_args.swift
+tests/sema/generic_init_args.swift:7:14: error: cannot convert value of type 'Box<String>' to specified type 'Int'

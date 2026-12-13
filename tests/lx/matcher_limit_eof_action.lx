@@ -1,0 +1,31 @@
+-- The matcher's step limit in the eof rule's actions: a condition the matcher cannot decide (an
+-- `after is` with a counted repeat). At the end of the input each `either_a` matches nothing in
+-- two ways, so the matcher tries all 2^24 ways before 'b' fails. No action runs on it (no `eof`
+-- is made), and the run does not end as if the file were over: it stops there, and says so.
+
+lines nl
+
+token word
+token newline
+token eof
+
+diag late error "late"
+
+class lower = 'a'..'z'
+pattern nl = U+000A
+pattern either_a = 'a'? | 'a'?
+
+mode code
+  lower+      -> emit word, push inner(0)
+  nl          -> emit newline
+  eof         -> emit eof
+
+mode inner(n)
+  lower+      -> emit word
+  nl          -> emit newline
+  eof         -> diag late if after is (either_a either_a either_a either_a either_a either_a
+                                        either_a either_a either_a either_a either_a either_a
+                                        either_a either_a either_a either_a either_a either_a
+                                        either_a either_a either_a either_a either_a either_a
+                                        'b' 'a'{n}),
+                 emit eof, pop

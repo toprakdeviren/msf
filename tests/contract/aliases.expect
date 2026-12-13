@@ -1,0 +1,47 @@
+== tests/contract/aliases.swift
+ref 3:17 Int -> top Swift#164 Swift.Int : Int
+ref 4:22 Int -> top Swift#164 Swift.Int : Int
+ref 4:30 Void -> top Swift#299 Swift.Void : Void
+ref 5:19 Handler -> top aliases#1 aliases.Handler : Handler
+ref 6:22 T -> file 6:16 T : T
+ref 6:25 T -> file 6:16 T : T
+ref 7:22 AnyObject -> top Swift#53 Swift.AnyObject : AnyObject
+ref 8:8 Num -> top aliases#0 aliases.Num : Num
+ref 9:8 Handler -> top aliases#1 aliases.Handler : Handler
+ref 10:8 Again -> top aliases#2 aliases.Again : Again
+ref 10:16 h -> top aliases#6 aliases.h : Handler
+ref 11:8 Pair -> top aliases#3 aliases.Pair : Pair
+ref 11:13 Int -> top Swift#164 Swift.Int : Int
+ref 12:8 Void -> top Swift#299 Swift.Void : Void
+ref 13:8 Metatype -> top aliases#4 aliases.Metatype : Metatype
+type Int -> top Swift#164 Swift.Int : Int
+type Num -> top Swift#164 Swift.Int : Int
+type Void -> alias top Swift#299 Swift.Void : Void = ()
+type Handler -> alias top aliases#1 aliases.Handler : Handler = (Int) -> Void
+type Again -> alias top aliases#2 aliases.Again : Again = Handler
+type Pair -> alias top aliases#3 aliases.Pair : Pair
+type AnyObject -> builtin
+type Metatype -> alias top aliases#4 aliases.Metatype : Metatype = AnyObject.Type
+expr 8:14-8:14 Int { Int=Swift#164 }
+expr 9:18-9:25 (Int) -> Void { Int=Swift#164 Void=alias Swift#299 }
+expr 10:16-10:16 Handler { Handler=alias aliases#1 }
+expr 11:21-11:21 Int { Int=Swift#164 }
+expr 11:24-11:24 Int { Int=Swift#164 }
+expr 11:20-11:25 (Int, Int) { Int=Swift#164 Int=Swift#164 }
+expr 12:15-12:16 () { }
+expr 13:20-13:20 Metatype? { Metatype=alias aliases#4 }
+decl 3:11 Num : Int.Type
+decl 4:11 Handler : Handler.Type
+decl 5:11 Again : Handler.Type
+decl 6:11 Pair : Pair.Type
+decl 6:16 T : T.Type
+decl 7:11 Metatype : Metatype.Type
+decl 8:5 a : Int
+decl 9:5 h : Handler
+decl 10:5 g : Handler
+decl 11:5 p : (Int, Int)
+decl 12:5 v : Void
+decl 13:5 m : Metatype?
+literal 8:14 1
+literal 11:21 1
+literal 11:24 2

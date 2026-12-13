@@ -1,0 +1,14 @@
+== tests/sema/cast_succeeds.swift
+tests/sema/cast_succeeds.swift:11:9: warning: conditional cast from 'Any' to 'AnyObject' always succeeds
+tests/sema/cast_succeeds.swift:13:9: warning: conditional cast from 'Any' to 'Any' always succeeds
+tests/sema/cast_succeeds.swift:15:9: warning: conditional cast from 'H' to 'AnyHashable' always succeeds
+tests/sema/cast_succeeds.swift:16:9: warning: conditional cast from 'T' to 'Any' always succeeds
+tests/sema/cast_succeeds.swift:19:9: warning: conditional cast from 'Int' to 'AnyHashable' always succeeds
+tests/sema/cast_succeeds.swift:20:18: warning: conditional cast from 'NSObject' to 'AnyObject' always succeeds
+tests/sema/cast_succeeds.swift:21:9: warning: conditional cast from 'any Error' to 'NSError' always succeeds
+tests/sema/cast_succeeds.swift:26:10: warning: conditional cast from 'NH' to 'Any' always succeeds
+tests/sema/cast_succeeds.swift:27:12: warning: conditional cast from 'QS' to 'any Q' always succeeds
+tests/sema/cast_succeeds.swift:29:9: warning: conditional cast from 'Int' to 'Int?' always succeeds
+tests/sema/cast_succeeds.swift:30:9: warning: conditional cast from 'any Error' to 'any Error' always succeeds
+tests/sema/cast_succeeds.swift:31:12: warning: conditional cast from 'FQ' to 'any Q' always succeeds
+tests/sema/cast_succeeds.swift:35:21: warning: conditional cast from 'Self' to 'any Box' always succeeds

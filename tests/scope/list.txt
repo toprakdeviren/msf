@@ -1,0 +1,6 @@
+tests/scope/names.swift
+tests/scope/types.swift
+tests/scope/module_a.swift	m
+tests/scope/module_b.swift	m
+tests/scope/generics.swift
+tests/scope/implicit.swift

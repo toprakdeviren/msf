@@ -1,0 +1,6 @@
+== tests/sema/function_type_values.swift
+tests/sema/function_type_values.swift:5:14: error: cannot convert value of type '(Int, [String : Int]) -> Int' to specified type 'Int'
+tests/sema/function_type_values.swift:6:14: error: cannot convert value of type '((Int) -> Int).Type' to specified type 'Int'
+tests/sema/function_type_values.swift:11:15: error: cannot convert value of type 'Int.Type' to specified type 'Int'
+tests/sema/function_type_values.swift:12:15: error: cannot convert value of type 'Int.Type' to specified type 'Int'
+tests/sema/function_type_values.swift:14:15: error: cannot convert value of type 'S.Type' to specified type 'Int'

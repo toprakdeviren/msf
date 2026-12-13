@@ -1,0 +1,3 @@
+== tests/sema/join_superclass.swift
+tests/sema/join_superclass.swift:8:16: error: cannot convert value of type '[A]' to specified type 'Int'
+tests/sema/join_superclass.swift:10:16: error: cannot convert value of type '[B]' to specified type 'Int'

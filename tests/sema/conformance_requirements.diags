@@ -1,0 +1,12 @@
+== tests/sema/conformance_requirements.swift
+tests/sema/conformance_requirements.swift:3:8: error: type 'Circle' does not conform to protocol 'Drawable'
+tests/sema/conformance_requirements.swift:5:8: error: type 'S1' does not conform to protocol 'P1'
+tests/sema/conformance_requirements.swift:7:22: error: instance method 'draw(in:)' has different argument labels from those required by protocol 'P2' ('draw(at:)')
+tests/sema/conformance_requirements.swift:11:8: error: type 'S4' does not conform to protocol 'P4'
+tests/sema/conformance_requirements.swift:15:6: error: type 'Raw' does not conform to protocol 'Comparable'
+tests/sema/conformance_requirements.swift:16:7: error: type 'K' does not conform to protocol 'Equatable'
+tests/sema/conformance_requirements.swift:20:8: error: type 'S6' does not conform to protocol 'P5'
+tests/sema/conformance_requirements.swift:21:6: error: type 'PayloadKey' does not conform to protocol 'CodingKey'
+tests/sema/conformance_requirements.swift:35:14: error: raw type 'NotLiteral' is not expressible by a string, integer, or floating-point literal
+tests/sema/conformance_requirements.swift:35:14: error: 'Holder' declares raw type 'NotLiteral', but does not conform to RawRepresentable and conformance could not be synthesized
+tests/sema/conformance_requirements.swift:35:14: error: RawRepresentable conformance cannot be synthesized because raw type 'NotLiteral' is not Equatable

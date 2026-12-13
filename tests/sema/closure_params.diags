@@ -1,0 +1,6 @@
+== tests/sema/closure_params.swift
+tests/sema/closure_params.swift:3:31: error: cannot assign to property: 'p' is a 'let' constant
+tests/sema/closure_params.swift:4:58: error: left side of mutating operator isn't mutable: 'b' is a 'let' constant
+tests/sema/closure_params.swift:5:36: error: cannot use mutating member on immutable value: 'a' is a 'let' constant
+tests/sema/closure_params.swift:6:39: error: cannot use mutating member on immutable value: '$0' is immutable
+tests/sema/closure_params.swift:7:24: error: cannot assign to property: 'q' is a 'let' constant

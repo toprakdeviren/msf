@@ -1,0 +1,6 @@
+== tests/sema/tie_member_of_parameter.swift
+tests/sema/tie_member_of_parameter.swift:10:23: error: cannot convert value of type 'Bool' to specified type 'String'
+tests/sema/tie_member_of_parameter.swift:11:62: error: cannot convert value of type 'Bool' to specified type 'String'
+tests/sema/tie_member_of_parameter.swift:12:70: error: cannot convert value of type 'Bool' to specified type 'String'
+tests/sema/tie_member_of_parameter.swift:21:23: error: cannot convert value of type 'Bool' to specified type 'String'
+tests/sema/tie_member_of_parameter.swift:30:32: error: cannot convert value of type 'Int' to specified type 'String'

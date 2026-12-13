@@ -1,0 +1,5 @@
+== tests/sema/keypath_rootless.swift
+tests/sema/keypath_rootless.swift:4:20: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/keypath_rootless.swift:5:20: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/keypath_rootless.swift:7:17: error: cannot convert value of type 'String' to specified type 'Int'
+tests/sema/keypath_rootless.swift:11:20: error: cannot convert value of type 'Int' to specified type 'String'

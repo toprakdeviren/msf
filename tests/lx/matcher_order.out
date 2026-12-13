@@ -1,0 +1,19 @@
+   0    1:1    pos=0     len=5    give_back                      n=3                'xxxxy'
+   1    1:6    pos=5     len=1    newline                                           '\n'
+   2    2:1    pos=6     len=7    bounded                        n=4                'mmmmmmn'
+   3    2:8    pos=13    len=1    newline                                           '\n'
+   4    3:1    pos=14    len=6    alternative                    n=3                'kkkkkz'
+   5    3:7    pos=20    len=1    newline                                           '\n'
+   6    4:1    pos=21    len=8    repeated                       n=3                'qq,qqq,w'
+   7    4:9    pos=29    len=1    newline                                           '\n'
+   8    5:1    pos=30    len=9    counted                        n=3                '##p###p##'
+   9    5:10   pos=39    len=1    newline                                           '\n'
+  10    6:1    pos=40    len=4    without                        n=3                'abc.'
+  11    6:5    pos=44    len=1    newline                                           '\n'
+  12    7:1    pos=45    len=5    word                                              'abadc'
+  13    7:7    pos=51    len=1    newline                                           '\n'
+  14    8:1    pos=52    len=0    eof                                               ''
+diag 3:5 pos=18 error here: here
+diag 4:4 pos=24 error here: here
+diag 7:6 pos=50 internal: no rule matched
+-- 52 bytes, valid UTF-8: yes, plain runs skipped 0 bytes

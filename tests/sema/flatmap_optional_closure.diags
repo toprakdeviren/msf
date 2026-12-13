@@ -1,0 +1,5 @@
+== tests/sema/flatmap_optional_closure.swift
+tests/sema/flatmap_optional_closure.swift:4:11: warning: 'flatMap' is deprecated: Please use compactMap(_:) for the case where closure returns an optional value
+tests/sema/flatmap_optional_closure.swift:5:11: warning: 'flatMap' is deprecated: Please use compactMap(_:) for the case where closure returns an optional value
+tests/sema/flatmap_optional_closure.swift:6:11: warning: 'flatMap' is deprecated: Please use compactMap(_:) for the case where closure returns an optional value
+tests/sema/flatmap_optional_closure.swift:8:11: warning: 'flatMap' is deprecated: Please use compactMap(_:) for the case where closure returns an optional value

@@ -1,0 +1,172 @@
+== tests/contract/decisions.swift
+ref 1:19 Int -> top Swift#164 Swift.Int : Int
+ref 2:13 Int -> top Swift#164 Swift.Int : Int
+ref 2:21 String -> top Swift#258 Swift.String : String
+ref 2:43 Int -> top Swift#164 Swift.Int : Int
+ref 2:54 Int -> top Swift#164 Swift.Int : Int
+ref 2:60 a -> file 2:10 a : Int
+ref 3:11 Equatable -> top Swift#132 Swift.Equatable : Equatable
+ref 3:27 T -> file 3:8 T : Equatable
+ref 3:35 T -> file 3:8 T : Equatable
+ref 3:41 Bool -> top Swift#63 Swift.Bool : Bool
+ref 3:48 x -> file 3:24 x : T
+ref 3:50 == -> member Swift#1305 Swift.Equatable.==(lhs:rhs:) : (Self, Self) -> Bool
+ref 3:53 y -> file 3:32 y : T
+ref 5:1 xs -> top decisions#3 decisions.xs : Array
+ref 5:4 append -> member Swift#215 Swift.Array.append(_:) : (Element) -> ()
+ref 6:9 S -> top decisions#0 decisions.S : S
+ref 7:9 f -> top decisions#1 decisions.f(_:b:_:) : (Int, String, Int...) -> Int
+ref 8:9 g -> top decisions#2 decisions.g(_:_:) : (T, T) -> Bool
+ref 9:8 Int -> top Swift#164 Swift.Int : Int
+ref 10:9 xs -> top decisions#3 decisions.xs : Array
+ref 10:12 map -> member Swift#623 Swift.Collection.map(_:) : ((Self.Element) throws -> T) -> [T]
+ref 10:18 $0 -> file 10:16 $0 : _
+ref 10:21 * -> member Swift#2018 Swift.Int.*(lhs:rhs:) : (Int, Int) -> Int
+ref 11:16 reduce -> member Swift#5752 Swift.Sequence.reduce(_:_:) : (Result, (Result, Self.Element) throws -> Result) -> Result
+ref 11:26 + -> member Swift#2016 Swift.Int.+(lhs:rhs:) : (Int, Int) -> Int
+type S -> top decisions#0 decisions.S : S
+type Int -> top Swift#164 Swift.Int : Int
+type String -> top Swift#258 Swift.String : String
+type Equatable -> top Swift#132 Swift.Equatable : Equatable
+type Bool -> top Swift#63 Swift.Bool : Bool
+type Array -> top Swift#56 Swift.Array : Array
+type Never -> top Swift#201 Swift.Never : Never
+expr 1:32-1:32 Int { Int=Swift#164 }
+expr 1:30-1:32 Int { Int=Swift#164 }
+expr 2:30-2:32 String { String=Swift#258 }
+expr 2:60-2:60 Int { Int=Swift#164 }
+expr 3:48-3:48 T { T=file 3:8 }
+expr 3:53-3:53 T { T=file 3:8 }
+expr 3:48-3:53 Bool { Bool=Swift#63 }
+expr 4:11-4:11 Int { Int=Swift#164 }
+expr 4:14-4:14 Int { Int=Swift#164 }
+expr 4:10-4:15 [Int] { Array=Swift#56 Int=Swift#164 }
+expr 4:8-4:15 [Int] { Array=Swift#56 Int=Swift#164 }
+expr 5:1-5:1 [Int] { Array=Swift#56 Int=Swift#164 }
+expr 5:11-5:11 Int { Int=Swift#164 }
+expr 5:1-5:12 () { }
+expr 6:9-6:9 S.Type { S=decisions#0 }
+expr 6:14-6:14 Int { Int=Swift#164 }
+expr 6:9-6:15 S { S=decisions#0 }
+expr 6:9-6:15 S { S=decisions#0 }
+expr 6:7-6:15 S { S=decisions#0 }
+expr 7:11-7:11 Int { Int=Swift#164 }
+expr 7:14-7:14 Int { Int=Swift#164 }
+expr 7:17-7:17 Int { Int=Swift#164 }
+expr 7:9-7:18 Int { Int=Swift#164 }
+expr 7:9-7:18 Int { Int=Swift#164 }
+expr 7:7-7:18 Int { Int=Swift#164 }
+expr 8:11-8:13 String { String=Swift#258 }
+expr 8:16-8:18 String { String=Swift#258 }
+expr 8:9-8:19 Bool { Bool=Swift#63 }
+expr 8:9-8:19 Bool { Bool=Swift#63 }
+expr 8:7-8:19 Bool { Bool=Swift#63 }
+expr 9:15-9:15 Int { Int=Swift#164 }
+expr 10:9-10:9 [Int] { Array=Swift#56 Int=Swift#164 }
+expr 10:18-10:18 Int { Int=Swift#164 }
+expr 10:23-10:23 Int { Int=Swift#164 }
+expr 10:18-10:23 Int { Int=Swift#164 }
+expr 10:16-10:25 (Int) -> Int { Int=Swift#164 Int=Swift#164 }
+expr 10:9-10:25 [Int] { Array=Swift#56 Int=Swift#164 }
+expr 10:7-10:25 [Int] { Array=Swift#56 Int=Swift#164 }
+expr 11:10-11:10 Int { Int=Swift#164 }
+expr 11:13-11:13 Int { Int=Swift#164 }
+expr 11:9-11:14 [Int] { Array=Swift#56 Int=Swift#164 }
+expr 11:23-11:23 Int { Int=Swift#164 }
+expr 11:26-11:26 (Int, Int) throws -> Int { Int=Swift#164 Int=Swift#164 Int=Swift#164 }
+expr 11:9-11:27 Int { Int=Swift#164 }
+expr 11:7-11:27 Int { Int=Swift#164 }
+decl 1:8 S : S.Type
+decl 1:16 n : Int
+decl 1:28 m : Int
+decl 2:6 f : (Int, String, Int...) -> Int
+decl 2:10 a : Int
+decl 2:18 b : String
+decl 2:37 rest : [Int]
+decl 3:6 g : (T, T) -> Bool
+decl 3:8 T : any Equatable
+decl 3:24 x : T
+decl 3:32 y : T
+decl 4:5 xs : [Int]
+decl 6:5 s : S
+decl 7:5 r : Int
+decl 8:5 q : Bool
+decl 9:5 o : Int?
+decl 10:5 m : [Int]
+decl 11:5 t : Int
+decide 3:50 one several -> member Swift#1305 Swift.Equatable.==(lhs:rhs:) : (Self, Self) -> Bool : (T, T) -> Bool
+  sub Self = T (owner)
+  arg 3:48 _ -> 0
+  arg 3:53 _ -> 1
+  param 0 lhs 1 : T
+  param 1 rhs 1 : T
+decide 5:4 one several -> member Swift#215 Swift.Array.append(_:) : (Element) -> () : (Int) -> ()
+  sub Element = Int (owner)
+  sub Self = [Int] (owner)
+  arg 5:11 _ -> 0
+  param 0 _ 1 : Int
+decide 6:9 one initializer -> top decisions#0 decisions.S : S : S
+  arg 6:14 n -> 0
+  param 0 n 1 : Int
+  param 1 m default 0 : Int
+decide 7:9 one -> top decisions#1 decisions.f(_:b:_:) : (Int, String, Int...) -> Int : (Int, String, Int...) -> Int
+  arg 7:11 _ -> 0
+  arg 7:14 _ -> 2
+  arg 7:17 _ -> 2
+  param 0 _ 1 : Int
+  param 1 b default 0 : String
+  param 2 _ variadic collected 2 : Int
+decide 8:9 one unsure -> top decisions#2 decisions.g(_:_:) : (T, T) -> Bool : (String, String) -> Bool
+  sub T = String (own)
+  arg 8:11 _ -> 0
+  arg 8:16 _ -> 1
+  param 0 _ 1 : String
+  param 1 _ 1 : String
+decide 10:12 one -> member Swift#623 Swift.Collection.map(_:) : ((Self.Element) throws -> T) -> [T] : ((Int) -> Int) -> [Int]
+  sub Element = Int (owner)
+  sub Self = [Int] (owner)
+  sub T = Int (own)
+  sub E = Never (own)
+  arg 10:16 _ -> 0 trailing
+  param 0 _ function 1 : (Int) -> Int
+decide 10:21 one several -> member Swift#2018 Swift.Int.*(lhs:rhs:) : (Int, Int) -> Int : (Int, Int) -> Int
+  sub Self = Int (owner)
+  arg 10:18 _ -> 0
+  arg 10:23 _ -> 1
+  param 0 lhs 1 : Int
+  param 1 rhs 1 : Int
+decide 11:16 one -> member Swift#5752 Swift.Sequence.reduce(_:_:) : (Result, (Result, Self.Element) throws -> Result) -> Result : (Int, (Int, Int) throws -> Int) throws -> Int
+  sub Element = Int (owner)
+  sub Self = [Int] (owner)
+  sub Result = Int (own)
+  arg 11:23 _ -> 0
+  arg 11:26 _ -> 1
+  param 0 _ 1 : Int
+  param 1 _ function 1 : (Int, Int) throws -> Int
+decide 11:26 one several unsure -> member Swift#2016 Swift.Int.+(lhs:rhs:) : (Int, Int) -> Int : (Int, Int) -> Int
+  sub Self = Int (owner)
+  arg 0:0 _ -> 0
+  arg 0:0 _ -> 1
+  param 0 lhs 1 : Int
+  param 1 rhs 1 : Int
+write 5:4 mutating : root decisions#3
+literal 1:32 2
+literal 2:30 "x"
+literal 4:11 1
+literal 4:14 2
+literal 4:10 [not known]
+literal 5:11 3
+literal 6:14 1
+literal 7:11 1
+literal 7:14 2
+literal 7:17 3
+literal 8:11 "a"
+literal 8:16 "b"
+literal 9:15 5
+literal 10:23 2
+literal 11:10 1
+literal 11:13 2
+literal 11:9 [not known]
+literal 11:23 0
+conv 9:15 Int -> Int? 02-types.scope:315 unwrap
+  part wrapped Int -> Int 02-types.scope:299 yes [struct]

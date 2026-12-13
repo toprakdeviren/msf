@@ -1,0 +1,24 @@
+   0    1:1    pos=0     len=1    nl=0 int_lit                                           '0'
+   1    1:3    pos=2     len=2    nl=0 int_lit                                           '42'
+   2    1:6    pos=5     len=5    nl=0 int_lit                                           '1_000'
+   3    1:12   pos=11    len=4    nl=0 int_lit                                           '0x1F'
+   4    1:17   pos=16    len=4    nl=0 int_lit                                           '0o17'
+   5    1:22   pos=21    len=6    nl=0 int_lit                                           '0b1010'
+   6    2:1    pos=28    len=3    nl=1 float_lit                                         '1.5'
+   7    2:5    pos=32    len=4    nl=0 float_lit                                         '1e10'
+   8    2:10   pos=37    len=6    nl=0 float_lit                                         '1.5e-3'
+   9    2:17   pos=44    len=5    nl=0 float_lit                                         '0x1p4'
+  10    2:23   pos=50    len=7    nl=0 float_lit                                         '0x1.8p1'
+  11    3:1    pos=58    len=4    nl=1 int_lit                                           '0xFF'
+  12    3:5    pos=62    len=1    nl=0 punct                          period             '.'
+  13    3:6    pos=63    len=11   nl=0 identifier                                        'description'
+  14    3:18   pos=75    len=3    nl=0 float_lit                                         '1.5'
+  15    3:21   pos=78    len=3    nl=0 identifier                                        'abc'
+  16    4:1    pos=82    len=3    nl=1 int_lit.invalid                                   '0xg'
+  17    4:5    pos=86    len=3    nl=0 int_lit.invalid                                   '0o9'
+  18    4:9    pos=90    len=3    nl=0 int_lit.invalid                                   '0b2'
+  19    5:1    pos=94    len=0    nl=1 eof                                               ''
+diag 4:3 pos=84 error num_digit_hex: 'g' is not a valid hexadecimal digit (0-9, A-F) in integer literal
+diag 4:7 pos=88 error num_digit_oct: '9' is not a valid octal digit (0-7) in integer literal
+diag 4:11 pos=92 error num_digit_bin: '2' is not a valid binary digit (0 or 1) in integer literal
+-- 94 bytes, valid UTF-8: yes, plain runs skipped 12 bytes

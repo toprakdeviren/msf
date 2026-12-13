@@ -1,0 +1,6 @@
+== tests/sema/closures.swift
+tests/sema/closures.swift:13:16: error: reference to property 'x' in closure requires explicit use of 'self' to make capture semantics explicit
+tests/sema/closures.swift:14:12: error: call to method 'm' in closure requires explicit use of 'self' to make capture semantics explicit
+tests/sema/closures.swift:24:42: error: reference to property 'x' in closure requires explicit use of 'self' to make capture semantics explicit
+tests/sema/closures.swift:25:19: error: reference to property 'x' in closure requires explicit use of 'self' to make capture semantics explicit
+tests/sema/closures.swift:28:22: error: reference to property 'x' in closure requires explicit use of 'self' to make capture semantics explicit

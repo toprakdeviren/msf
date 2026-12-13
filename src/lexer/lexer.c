@@ -1,258 +1,325 @@
-/**
- * @file lexer.c
- * @brief Lexer entry points: init, next, tokenize.
+/*
+ * lexer.c
  *
- * This is the file you read first.  It dispatches to scanners
- * in scan_comment.c, scan_string.c, and scan_symbol.c.
+ * msf_lexer_run: the loop that runs a compiled spec over a source.
  *
- * Other lexer files:
- *   helpers.c      — tables, make_string_tok, advance_past_token
- *   diag.c         — diagnostic recording
- *   scan_comment.c — line + block comment scanners
- *   scan_string.c  — escape validation, string + raw string scanners
- *   scan_symbol.c  — regex, operator, punctuation scanners
- *   token.c        — token_text, token_type_name, stream management
+ * This file only orchestrates. No mechanism lives here, and nothing here knows a language: each
+ * step belongs to another file (see internal.h).
+ *
+ * At the cursor, in the mode on top of the mode stack, the loop does one of three things:
+ *
+ *   1. At the end of the input, the top mode's eof rule closes that mode. When the file's own
+ *      mode ends, the run is over.
+ *
+ *   2. In a plain run, the fast path takes all of it at once (fastpath.c).
+ *
+ *   3. Otherwise, the rule that wins there (select.c) runs its actions (action.c), which move
+ *      the cursor (cursor.c). When no rule matches, one byte is skipped.
+ *
+ * The run does NOT stop at the first error. A gap in the spec (no rule matches) is reported as
+ * the engine's own diagnostic, and the run goes on. The run stops early only when memory runs
+ * out (MsfLexerResult.out_of_memory), or the run stops early (MsfLexerResult.internal_error,
+ * an MsfLexerStop): a rule would loop forever, a mode does not close at the end of the input,
+ * or the matcher could not decide whether a pattern matches.
  */
-#include "private.h"
 
-#define LEXER_MAX_SOURCE_LEN 0xFFFFFFFEu
+#include "internal.h"
 
-/**
- * @brief Initializes lexer state for scanning a source file.
- *
- * Sets position to the start of the source, line/col to 1:1, and
- * clears the diagnostic pointer.  Caller must set l->diag after
- * init if diagnostics are desired (lexer_tokenize does this automatically).
- *
- * @param lexer    Lexer state to initialize.
- * @param src  Source to scan (must outlive the lexer).
+
+/* ============================================================
+ * THE STEPS OF THE LOOP
+ * ============================================================ */
+
+/*
+ * Whether the run must stop, before it acts on anything more: memory ran out, or the matcher
+ * could not decide whether a pattern matches (MSF_LEXER_STOPPED_UNDECIDED). Asked between a
+ * rule's choice and its actions too, since a choice the matcher gave up on is no choice.
  */
-void lexer_init(Lexer *lexer, const Source *src) {
-  lexer->src  = src;
-  lexer->pos  = 0;
-  lexer->line = 1;
-  lexer->col  = 1;
-  lexer->diag = NULL;
+static bool must_stop(Run *run) {
+    if (run->matcher_out_of_steps) {
+        run->result->internal_error = MSF_LEXER_STOPPED_UNDECIDED;
+        return true;
+    }
+
+    return matcher_gave_up(run);
 }
 
-/**
- * @brief Produces the next token from the source.
+
+/*
+ * Handles the end of the input.
  *
- * This is the core dispatch loop.  Each byte is classified in two steps:
+ * The top mode's eof rule runs, if one applies.
  *
- *   1. LEX_CHAR_CLASS[byte] → character class (CC_WHITESPACE, CC_NEWLINE, etc.)
- *   2. LEX_ACTION[class]    → action code:
- *        0 = whitespace  — consume run of spaces/tabs
- *        1 = identifier  — scan_ident() + keyword lookup
- *        2 = number      — scan_number() (int or float)
- *        3 = string      — scan_string() (regular or triple-quoted)
- *        4 = symbol      — scan_symbol() (operators, comments, regex, punct)
+ * Returns true when the run is over:
  *
- *   Special cases checked first: '#' → raw string attempt, newlines (CR/LF).
- *
- * Returns TOK_EOF when the source is exhausted.  Never returns an error —
- * invalid input produces TOK_UNKNOWN tokens with diagnostics recorded.
- *
- * @param lexer  Lexer state (pos/line/col are advanced past the returned token).
- * @return   The next token.
+ *   - the file's own mode has ended: the diagnostics its frame held are released, or
+ *   - a pushed mode did not close at the end of the input. It never would, so this is reported
+ *     as an internal error, or
+ *   - the matcher gave up choosing the eof rule, or in its actions.
  */
-Token lexer_next(Lexer *lexer) {
-  const uint8_t *s = (const uint8_t *)lexer->src->data;
-  const uint32_t len = lexer->src->len <= LEXER_MAX_SOURCE_LEN
-                      ? (uint32_t)lexer->src->len : LEXER_MAX_SOURCE_LEN;
+static bool end_of_input(Run *run) {
+    size_t depth_before = run->depth;
+    uint32_t end = run->cursor.pos;
 
-  if (lexer->pos >= len)
-    return (Token){
-      TOK_EOF,
-      (uint32_t)lexer->pos,
-      0,
-      lexer->line,
-      lexer->col,
-      KW_NONE,
-      OP_NONE,
-      0
-    };
+    const MsfLexerRule *eof_rule = find_eof_rule(run, top_mode(run), end);
 
-  const uint32_t sp = lexer->pos, sl = lexer->line, sc = lexer->col;
-  const uint8_t c   = s[lexer->pos];
-  const uint8_t cls = LEX_CHAR_CLASS[c];
-  const uint8_t act = LEX_ACTION[cls];
-
-  /* Newline */
-  if (cls == CC_NEWLINE) {
-    lexer->pos++;
-    SKIP_CRLF(s, lexer->pos, len);
-    lexer->line++; lexer->col = 1;
-    return (Token){
-      TOK_NEWLINE,
-      sp,
-      (uint32_t)(lexer->pos - sp),
-      sl,
-      sc,
-      KW_NONE,
-      OP_NONE,
-      0
-    };
-  }
-
-  /* Whitespace */
-  if (act == 0 && cls == CC_WHITESPACE) {
-    while (lexer->pos < len && LEX_CHAR_CLASS[s[lexer->pos]] == CC_WHITESPACE) ADVANCE(lexer);
-    return (Token){TOK_WHITESPACE, sp, (uint32_t)(lexer->pos - sp), sl, sc, KW_NONE, OP_NONE, 0};
-  }
-
-  /* Identifier / keyword */
-  if (act == 1) {
-    uint32_t kw_id = 0;
-    const uint32_t tl = scan_ident(s, lexer->pos, len, &kw_id);
-
-    if (tl == 0) {
-      const uint8_t lead = s[lexer->pos];
-      uint32_t skip = 1;
-      if      ((lead & 0xE0) == 0xC0) skip = 2;
-      else if ((lead & 0xF0) == 0xE0) skip = 3;
-      else if ((lead & 0xF8) == 0xF0) skip = 4;
-      if (lexer->pos + skip > len) skip = len - lexer->pos;
-      lexer->pos += skip; lexer->col++;
-      return (Token){
-        TOK_UNKNOWN,
-        sp,
-        skip,
-        sl,
-        sc,
-        KW_NONE,
-        OP_NONE,
-        0
-      };
+    if (must_stop(run)) {
+        return true;
     }
-    lexer->col += tl; lexer->pos += tl;
-    Keyword kw = map_kw_id(kw_id);
-    /* Contextual keywords: keywords only in specific positions, valid
-     * identifiers everywhere else. Lex them as identifiers but keep the keyword
-     * id so the relevant parser can still recognize them.
-     *   - prefix/postfix/infix: keywords only before `operator`
-     *     (try_parse_fixity_decl), e.g. `var prefix: Character?`.
-     *   - some/any: keywords only at the start of a type (parse_type checks the
-     *     preserved keyword id); valid names elsewhere — `case any`,
-     *     `static let any`, `let some = …`. */
-    int kw_is_contextual =
-        (kw == KW_PREFIX || kw == KW_POSTFIX || kw == KW_INFIX ||
-         kw == KW_SOME || kw == KW_ANY);
-    TokenType tt = (kw && !kw_is_contextual) ? TOK_KEYWORD : TOK_IDENTIFIER;
-    return (Token){tt, sp, tl, sl, sc, kw, OP_NONE, 0};
-  }
 
-  /* Escaped identifier: `default`, `class`, etc.  Store the logical token
-   * range without the backticks so downstream name lookup sees the identifier
-   * text, not the escape delimiters. */
-  if (c == '`') {
-    uint32_t end = lexer->pos + 1;
-    while (end < len && s[end] != '`' && !IS_NEWLINE(s[end]))
-      end++;
-    if (end < len && s[end] == '`' && end > lexer->pos + 1) {
-      uint32_t inner_len = end - lexer->pos - 1;
-      lexer->pos = end + 1;
-      lexer->col += inner_len + 2;
-      return (Token){TOK_IDENTIFIER, sp + 1, inner_len, sl, sc + 1,
-                     KW_NONE, OP_NONE, 0};
+    if (eof_rule != NULL) {
+        run_actions(run, eof_rule, end, end);
     }
-  }
 
-  /* Number */
-  if (act == 2) {
-    uint32_t ttype = TT_INTEGER_LITERAL, tl = scan_number(s, lexer->pos, len, &ttype);
-    lexer->col += tl; lexer->pos += tl;
-    return (Token){(ttype == TT_FLOAT_LITERAL) ? TOK_FLOAT_LIT : TOK_INTEGER_LIT,
-                   sp, tl, sl, sc, KW_NONE, OP_NONE, 0};
-  }
+    if (must_stop(run)) {
+        return true;
+    }
 
-  /* String */
-  if (act == 3) return scan_string(lexer, s, len, sp, sl, sc);
+    bool file_mode_ended = run->depth == 1 && depth_before == 1;
 
-  /* Raw string */
-  if (IS_RAW_STRING_START(c)) {
-    Token r = scan_raw_string(lexer, s, len, sp, sl, sc);
-    if (r.len > 0) return r;
-  }
+    if (file_mode_ended) {
+        release_file_diagnostics(run);
+        return true;
+    }
 
-  /* Operator / comment / regex */
-  return scan_symbol(lexer, s, len, c, sp, sl, sc);
+    bool mode_did_not_close = run->depth >= depth_before;
+
+    if (mode_did_not_close) {
+        run->result->internal_error = MSF_LEXER_STOPPED_MODE_NOT_CLOSED;
+        return true;
+    }
+
+    return false;
 }
 
-/**
- * @brief Tokenizes an entire source file into a token stream.
+
+/*
+ * Reads one step at the cursor: runs the winning rule's actions, or skips a byte when no rule
+ * matches.
  *
- * Calls lexer_next() in a loop until TOK_EOF.  When skip_ws is set,
- * whitespace, newline, and comment tokens are filtered out — the parser
- * typically doesn't need them.  The stream is always terminated by TOK_EOF
- * on success.
- *
- * Memory: pre-allocates an estimated token count (src->len / 4, clamped
- * to [512, 16M]) only if @p out is uninitialized (capacity == 0).  Callers
- * that already initialized the stream keep their allocation.  Shrinks the
- * array afterward if it's less than half used.  The caller must call
- * token_stream_free() when done.
- *
- * Safety: the loop is bounded at src->len * 4 + 1024 iterations to prevent
- * infinite loops from lexer bugs — in practice, each iteration consumes
- * at least one byte.  On allocation failure, the function returns -1; the
- * stream may be partial and MUST NOT be handed to the parser.
- *
- * @param src      Source to tokenize.
- * @param out      Receives the token stream (caller frees with token_stream_free).
- * @param skip_ws  If non-zero, filter whitespace/newline/comment tokens.
- * @param diag     Diagnostic accumulator (may be NULL to ignore errors).
- * @return         0 on success, -1 on out-of-memory.
+ * Returns false when the run must stop. That happens when the rule neither moved the cursor nor
+ * closed a mode: the next step would do exactly the same again, forever. It happens too when
+ * the matcher gave up while the rule was chosen, or in its actions: nothing is done with a
+ * choice it could not decide.
  */
-int lexer_tokenize(const Source *src, TokenStream *out, int skip_ws,
-                   LexerDiagnostics *diag) {
-  /* Only initialize if caller didn't already.  This prevents the double-init
-   * leak when msf_analyze pre-allocates the stream. */
-  if (out->capacity == 0 && out->tokens == NULL) {
-    size_t est = src->len / 4;
-    if (est < 512)    est = 512;
-    if (est > 1u<<24) est = 1u << 24;
-    token_stream_init(out, est);
-    if (!out->tokens) return -1;
-  }
+/* A parameterized rescan may visit one mode many times with different parameters. */
+enum { PARAMETERIZED_RESCAN_LIMIT = 4096 };
 
-  Lexer l;
-  lexer_init(&l, src);
-  l.diag = diag;
+static bool read_at_cursor(Run *run) {
+    size_t depth_before = run->depth;
+    uint32_t start = run->cursor.pos;
 
-  /* When skip_ws drops TOK_NEWLINE tokens we still preserve the *fact* that
-   * a newline occurred by setting has_leading_newline on the next retained
-   * token.  Parser code that needs line-break sensitivity (generic-call
-   * disambiguation, directive condition end, operator decl line scoping)
-   * reads this flag instead of looking for a newline token that will never
-   * appear in the filtered stream. */
-  int pending_newline = 0;
-  for (size_t n = (size_t)src->len * 4 + 1024, i = 0; i < n; i++) {
-    Token t = lexer_next(&l);
-    int is_trivia = skip_ws && (t.type == TOK_WHITESPACE ||
-                                t.type == TOK_NEWLINE ||
-                                t.type == TOK_COMMENT);
-    if (is_trivia) {
-      if (t.type == TOK_NEWLINE) pending_newline = 1;
-    } else {
-      if (pending_newline) {
-        t.has_leading_newline = 1;
-        pending_newline = 0;
-      }
-      if (token_stream_push(out, t) != 0) return -1;
+    Choice choice = choose_rule(run, top_mode(run), start);
+
+    if (must_stop(run)) {
+        return false;
     }
-    if (t.type == TOK_EOF) break;
-  }
 
-  if (out->count == 0 || out->tokens[out->count - 1].type != TOK_EOF) {
-    Token eof = {TOK_EOF, l.pos, 0, l.line, l.col, KW_NONE, OP_NONE, 0};
-    if (pending_newline) eof.has_leading_newline = 1;
-    if (token_stream_push(out, eof) != 0) return -1;
-  }
+    remember_cut(run, choice.cut);
+    if (must_stop(run)) {
+        return false;
+    }
 
-  if (out->count > 0 && out->count < out->capacity / 2) {
-    Token *shrink = realloc(out->tokens, out->count * sizeof(Token));
-    if (shrink) { out->tokens = shrink; out->capacity = out->count; }
-  }
-  return 0;
+    /* No rule: the spec has a gap. The byte is skipped, and that is said (held like any other). */
+    if (choice.rule == NULL) {
+        report_unmatched_byte(run);
+        if (must_stop(run)) {
+            return false;
+        }
+        advance_cursor(run, start + 1);
+        return true;
+    }
+
+    run_actions(run, choice.rule, start, choice.end);
+
+    if (must_stop(run)) {
+        return false;
+    }
+
+    if (run->cursor.pos > start) {
+        run->same_pos_pushes = 0;
+        return true;
+    }
+
+    if (run->depth < depth_before) {
+        return true;
+    }
+
+    if (run->depth > depth_before) {
+        if (run->same_pos_pushes == 0 || run->same_pos_at != start) {
+            run->same_pos_at = start;
+            run->same_pos_pushes = 0;
+            run->same_pos_parameterized = false;
+        }
+        run->same_pos_parameterized |= top_mode(run)->nparams != 0;
+        uint32_t limit = run->tables->nmodes;
+        if (run->same_pos_parameterized && limit < PARAMETERIZED_RESCAN_LIMIT) {
+            limit = PARAMETERIZED_RESCAN_LIMIT;
+        }
+        run->same_pos_pushes++;
+        if (run->same_pos_pushes <= limit) {
+            return true;
+        }
+    }
+
+    run->result->internal_error = MSF_LEXER_STOPPED_NO_PROGRESS;
+    return false;
+}
+
+
+/* ============================================================
+ * THE RUN
+ * ============================================================ */
+
+/*
+ * Sets the parts up, then pushes the file's own frame. When memory runs out, out_of_memory is
+ * set and the rest is skipped.
+ */
+static void start_run(Run *run) {
+    fastpath_start(run);
+
+    if (run->out_of_memory) {
+        return;
+    }
+
+    cursor_start(run);
+
+    Frame file_frame = {
+        .mode = (int)run->tables->start_mode
+    };
+
+    PUSH(run, run->stack, run->depth, run->stack_cap, file_frame);
+}
+
+
+/* Hands out out_of_memory, and frees what the run held. */
+static void end_run(Run *run) {
+    run->result->out_of_memory = run->out_of_memory;
+
+    for (size_t index = 0; index < run->depth; index++) {
+        free(run->stack[index].held);
+    }
+
+    free(run->stack);
+    free(run->candidates);
+    free(run->pending);
+    free(run->released);
+    free(run->cuts);
+    free(run->hint_probes);
+    free(run->dfa_memo.entries);
+
+    matcher_end(run);
+    fastpath_end(run);
+}
+
+
+static void run_lexer(
+    const MsfLexerTables *tables,
+    const uint8_t *source,
+    uint32_t length,
+    const uint32_t *hints,
+    size_t hint_count,
+    bool drop_trivia,
+    MsfLexerResult *result
+) {
+    memset(result, 0, sizeof *result);
+
+    if (length > MSF_LEXER_MAX_SOURCE) {
+        result->internal_error = MSF_LEXER_STOPPED_TOO_LARGE;
+        return;
+    }
+
+    Run run = {
+        .tables = tables,
+        .source = source,
+        .source_length = length,
+        .result = result,
+        .last_token = -1,
+        .drop_trivia = drop_trivia,
+        .hints = hints,
+        .hint_count = hint_count
+    };
+
+    start_run(&run);
+
+    while (!must_stop(&run)) {
+        bool at_end = run.cursor.pos >= length;
+
+        if (at_end) {
+            if (end_of_input(&run)) {
+                break;
+            }
+            continue;
+        }
+
+        if (skip_plain_run(&run)) {
+            continue;
+        }
+
+        if (!read_at_cursor(&run)) {
+            break;
+        }
+    }
+
+    /*
+     * Every line break is counted, also past where an early stop left the cursor. Without
+     * memory, the cursor may not have been set up.
+     */
+    if (!run.out_of_memory) {
+        count_remaining_line_breaks(&run);
+    }
+    if (!run.out_of_memory) {
+        count_unmet_hints(&run);
+    }
+
+    end_run(&run);
+
+    if (drop_trivia && !result->out_of_memory && result->internal_error == 0) {
+        lexer_shrink_tokens(result);
+        result->significant = true;
+    }
+}
+
+
+void msf_lexer_run(const MsfLexerTables *tables, const uint8_t *source, uint32_t length, MsfLexerResult *result) {
+    run_lexer(tables, source, length, NULL, 0, false, result);
+}
+
+
+void msf_lexer_run_hinted(
+    const MsfLexerTables *tables,
+    const uint8_t *source,
+    uint32_t length,
+    const uint32_t *hints,
+    size_t hint_count,
+    MsfLexerResult *result
+) {
+    run_lexer(tables, source, length, hints, hint_count, false, result);
+}
+
+
+void msf_lexer_run_significant(
+    const MsfLexerTables *tables,
+    const uint8_t *source,
+    uint32_t length,
+    MsfLexerResult *result
+) {
+    run_lexer(tables, source, length, NULL, 0, true, result);
+}
+
+
+void msf_lexer_run_hinted_significant(
+    const MsfLexerTables *tables,
+    const uint8_t *source,
+    uint32_t length,
+    const uint32_t *hints,
+    size_t hint_count,
+    MsfLexerResult *result
+) {
+    run_lexer(tables, source, length, hints, hint_count, true, result);
+}
+
+
+void msf_lexer_set_options(bool fast, bool trust_valid) {
+    fastpath_set_options(fast, trust_valid);
 }

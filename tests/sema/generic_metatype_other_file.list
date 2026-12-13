@@ -1,0 +1,2 @@
+tests/sema/fixtures/generic_metatype/decl.swift	Metatypes
+tests/sema/fixtures/generic_metatype/extension.swift	Metatypes

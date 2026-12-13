@@ -1,0 +1,11 @@
+== tests/sema/keypath_erased_root.swift
+tests/sema/keypath_erased_root.swift:5:11: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_erased_root.swift:6:23: error: 'AnyKeyPath' does not provide enough context for root type to be inferred; consider explicitly specifying a root type
+tests/sema/keypath_erased_root.swift:7:16: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_erased_root.swift:8:9: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_erased_root.swift:9:24: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_erased_root.swift:11:7: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_erased_root.swift:12:26: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_erased_root.swift:13:11: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_erased_root.swift:16:10: error: 'AnyKeyPath' does not provide enough context for root type to be inferred; consider explicitly specifying a root type
+tests/sema/keypath_erased_root.swift:18:26: error: 'AnyKeyPath' does not provide enough context for root type to be inferred; consider explicitly specifying a root type

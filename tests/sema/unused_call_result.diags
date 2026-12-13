@@ -1,0 +1,8 @@
+== tests/sema/unused_call_result.swift
+tests/sema/unused_call_result.swift:26:5: warning: result of call to 'zeroParam()' is unused
+tests/sema/unused_call_result.swift:30:5: warning: result of call to 'zeroParam()' is unused
+tests/sema/unused_call_result.swift:31:5: warning: result of call to 'unlabeled' is unused
+tests/sema/unused_call_result.swift:32:5: warning: result of call to 'labeled(value:)' is unused
+tests/sema/unused_call_result.swift:37:8: warning: result of call to 'item()' is unused
+tests/sema/unused_call_result.swift:39:17: warning: result of call to 'zeroParam()' is unused
+tests/sema/unused_call_result.swift:43:9: warning: result of call to 'zeroParam()' is unused

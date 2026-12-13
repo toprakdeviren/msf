@@ -1,0 +1,7 @@
+   0    1:1    pos=0     len=2    word                                              'ab'
+   1    1:3    pos=2     len=1    whitespace                                        ' '
+   2    1:4    pos=3     len=1    start                                             '<'
+   3    1:5    pos=4     len=2    word                                              'cd'
+   4    1:7    pos=6     len=1    newline                                           '\n'
+   5    2:1    pos=7     len=0    eof                                               ''
+-- 7 bytes, valid UTF-8: yes, plain runs skipped 1 bytes

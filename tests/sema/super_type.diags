@@ -1,0 +1,2 @@
+== tests/sema/super_type.swift
+tests/sema/super_type.swift:3:41: error: cannot convert return expression of type 'Int' to return type 'String'

@@ -1,0 +1,15 @@
+-- A token kind becomes part of a C name (PREFIXK_KIND): a name token may be a dotted chain
+-- (kind.form.flag, where a kind is named), but a declared kind cannot have a '.'.
+
+lines nl
+
+token word
+token x.y
+token eof
+
+pattern nl = U+000A
+
+mode code
+  'a'+ -> emit word
+  nl   -> emit word
+  eof  -> emit eof

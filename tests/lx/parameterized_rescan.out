@@ -1,0 +1,3 @@
+   0    1:1    pos=0     len=1    letter                                            'x'
+   1    1:2    pos=1     len=0    eof                                               ''
+-- 1 bytes, valid UTF-8: yes, plain runs skipped 0 bytes

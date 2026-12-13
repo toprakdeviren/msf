@@ -1,0 +1,9 @@
+== tests/sema/unused_in_failed_body.swift
+tests/sema/unused_in_failed_body.swift:4:31: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/unused_in_failed_body.swift:9:36: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/unused_in_failed_body.swift:13:21: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/unused_in_failed_body.swift:19:7: warning: initialization of immutable value 'u4' was never used; consider replacing with assignment to '_' or removing it
+tests/sema/unused_in_failed_body.swift:20:43: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/unused_in_failed_body.swift:24:7: warning: initialization of immutable value 'u5' was never used; consider replacing with assignment to '_' or removing it
+tests/sema/unused_in_failed_body.swift:27:44: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/unused_in_failed_body.swift:28:18: warning: initialization of immutable value 'u7' was never used; consider replacing with assignment to '_' or removing it

@@ -1,0 +1,2 @@
+tests/sema/qualified_alias_own_name/interop.swift	QAlias
+tests/sema/qualified_alias_own_name/stat.swift	QAlias

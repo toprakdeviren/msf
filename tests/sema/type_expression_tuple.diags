@@ -1,0 +1,7 @@
+== tests/sema/type_expression_tuple.swift
+tests/sema/type_expression_tuple.swift:12:19: error: cannot convert value of type '[(Int, Int)]' to specified type 'String'
+tests/sema/type_expression_tuple.swift:13:19: error: cannot convert value of type '[String : (Int, Int)]' to specified type 'String'
+tests/sema/type_expression_tuple.swift:14:19: error: cannot convert value of type '[(Int, Int)?]' to specified type 'String'
+tests/sema/type_expression_tuple.swift:15:19: error: cannot convert value of type '[Int?]' to specified type 'String'
+tests/sema/type_expression_tuple.swift:16:19: error: cannot convert value of type '[(x: Int, y: String)]' to specified type 'String'
+tests/sema/type_expression_tuple.swift:17:19: error: cannot convert value of type '[Int]' to specified type 'String'

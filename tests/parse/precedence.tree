@@ -1,0 +1,97 @@
+(File
+  (Var
+    'let'
+    (Binding
+      'a'
+      (Initializer
+        (Infix
+          (Infix
+            'b'
+            '+'
+            (Infix 'c' '*' 'd'))
+          '-'
+          'e'))))
+  (Var
+    'let'
+    (Binding
+      'f'
+      (Initializer
+        (Infix
+          'x'
+          '??'
+          (Infix 'y' '??' 'z')))))
+  (Var
+    'let'
+    (Binding
+      'g'
+      (Initializer
+        (Infix
+          'p'
+          '||'
+          (Infix
+            'q'
+            '&&'
+            (Infix 'r' '==' 's'))))))
+  (Var
+    'let'
+    (Binding
+      'h'
+      (Initializer
+        (Infix
+          'cond'
+          (Ternary 't')
+          (Infix
+            'u'
+            (Ternary 'v')
+            'w')))))
+  (Var
+    'let'
+    (Binding
+      'i'
+      (Initializer
+        (Infix
+          (Infix
+            'v'
+            (Cast 'as' '?' 'Int'))
+          '??'
+          '0'))))
+  (Infix
+    'x'
+    (Assign)
+    (Infix
+      'y'
+      (Assign)
+      'z'))
+  (Var
+    'let'
+    (Binding
+      'j'
+      (Initializer
+        (Infix
+          (Prefix '-' 'a')
+          '+'
+          (Prefix '!' 'b')))))
+  (Var
+    'let'
+    (Binding
+      'k'
+      (Initializer
+        (Infix
+          'a'
+          '..<'
+          (Infix 'b' '+' '1')))))
+  (Var
+    'let'
+    (Binding
+      'l'
+      (Initializer
+        (Infix
+          (Infix
+            's'
+            (Cast 'is' 'Int'))
+          '&&'
+          't'))))
+  (Infix
+    'x'
+    '+='
+    (Infix 'y' '*' '2')))

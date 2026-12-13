@@ -1,0 +1,3 @@
+== tests/sema/same_type.swift
+tests/sema/same_type.swift:3:29: error: cannot convert return expression of type 'Bool' to return type 'Int'
+tests/sema/same_type.swift:4:58: error: cannot convert return expression of type 'String' to return type 'Int'

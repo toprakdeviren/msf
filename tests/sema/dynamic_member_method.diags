@@ -1,0 +1,12 @@
+== tests/sema/dynamic_member_method.swift
+tests/sema/dynamic_member_method.swift:23:18: error: dynamic key path member lookup cannot refer to instance method 'method()'
+tests/sema/dynamic_member_method.swift:24:23: error: dynamic key path member lookup cannot refer to instance method 'method()'
+tests/sema/dynamic_member_method.swift:25:18: error: dynamic key path member lookup cannot refer to instance method 'labeled(x:_:)'
+tests/sema/dynamic_member_method.swift:29:23: error: cannot assign to property: 'fixed' is a 'let' constant
+tests/sema/dynamic_member_method.swift:30:23: error: cannot assign to property: 'computed' is a get-only property
+tests/sema/dynamic_member_method.swift:31:18: error: dynamic key path member lookup cannot refer to instance method 'method()'
+tests/sema/dynamic_member_method.swift:32:14: error: key path cannot refer to instance method 'method()'
+tests/sema/dynamic_member_method.swift:33:14: error: key path cannot refer to instance method 'labeled(x:_:)'
+tests/sema/dynamic_member_method.swift:34:11: error: cannot convert value of type 'KeyPath<P, () -> Int>' to expected argument type 'KeyPath<P, Int>'
+tests/sema/dynamic_member_method.swift:34:13: error: key path cannot refer to instance method 'method()'
+tests/sema/dynamic_member_method.swift:35:19: error: key path cannot refer to instance method 'method()'

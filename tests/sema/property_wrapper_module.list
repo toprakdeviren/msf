@@ -1,0 +1,3 @@
+tests/sema/property_wrapper_module/wrapper.swift	PW
+tests/sema/property_wrapper_module/holder.swift	PW
+tests/sema/property_wrapper_module/use.swift	PW

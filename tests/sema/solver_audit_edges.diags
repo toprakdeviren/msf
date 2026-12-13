@@ -1,0 +1,4 @@
+== tests/sema/solver_audit_edges.swift
+tests/sema/solver_audit_edges.swift:5:35: error: cannot convert value of type 'String' to specified type 'Character'
+tests/sema/solver_audit_edges.swift:14:10: error: cannot convert return expression of type 'T' to return type 'Int'
+tests/sema/solver_audit_edges.swift:46:10: error: 'futureAPI()' is only available in macOS 99.0 or newer

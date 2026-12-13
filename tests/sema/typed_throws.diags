@@ -1,0 +1,3 @@
+== tests/sema/typed_throws.swift
+tests/sema/typed_throws.swift:4:33: error: thrown expression type 'E2' cannot be converted to error type 'E'
+tests/sema/typed_throws.swift:6:33: error: thrown expression type 'any Error' cannot be converted to error type 'E'

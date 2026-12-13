@@ -1,0 +1,6 @@
+== tests/sema/extension_index_bound.swift
+tests/sema/extension_index_bound.swift:5:58: error: cannot convert value of type 'Bool' to specified type 'Int'
+tests/sema/extension_index_bound.swift:6:64: error: cannot convert value of type 'Bool' to specified type 'String'
+tests/sema/extension_index_bound.swift:9:67: error: cannot convert value of type 'Bool' to specified type 'Int'
+tests/sema/extension_index_bound.swift:10:68: error: cannot convert value of type 'Bool' to specified type 'Int'
+tests/sema/extension_index_bound.swift:17:74: error: cannot convert value of type 'Bool' to specified type 'Int'

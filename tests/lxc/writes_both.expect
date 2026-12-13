@@ -1,0 +1,7 @@
+lx: cannot write missing/lx.gen.c.PID.tmp: No such file or directory
+exit 2
+exit 0
+lx.gen.c
+lx.gen.h
+lx.gen.c is boot's
+lx.gen.h is boot's

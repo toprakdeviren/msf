@@ -1,0 +1,297 @@
+-- ═══════════════════════════════════════════════════════════════════════════
+-- 5. Expressions
+-- ═══════════════════════════════════════════════════════════════════════════
+
+-- operands and operators in a row, folded by the precedence table (section 7)
+rule expression -> fold Infix = bad_number | prefix_expr (binary_op prefix_expr | cast_op)*
+                              | bad_unknown | bad_regex
+-- a number the lexer could not read (`1e+x`, reported there) is all of its expression, as
+-- swiftc's tok::unknown is
+rule bad_number -> node Error = float_lit.invalid | int_lit.invalid
+-- an unknown token where an expression starts (swiftc: an error expression, the lexer has
+-- reported it)
+rule bad_unknown -> node Error = unknown
+rule binary_op = operator.binary_spaced | operator.binary_unspaced
+               | unless in_pattern assign_op | ternary_op
+rule assign_op -> node Assign = '='
+rule ternary_op -> node Ternary = punct.question_infix expression ':'
+rule cast_op -> node Cast = (^'as' (^'?' | ^'!')? | ^'is') type
+
+rule prefix_expr = regex_start | try_expr | await_expr | unsafe_expr | negative_number
+                 | prefix_op_expr | inout_expr
+                 | consume_expr
+                 | pack_expansion | pack_element | postfix_expr
+-- `try a + b` is try (a + b): try and await take what is right of them in the sequence
+rule try_expr -> node Try = ^'try' (^punct.question_postfix | ^punct.exclaim_postfix)? expression
+rule await_expr -> node Await = 'await' expression
+-- `unsafe p.pointee` (SE-0458): like try, it takes what is right of it; a contextual word, a
+-- name when what follows on its line cannot start an expression (swiftc's parseExprUnsafe)
+rule unsafe_expr -> node Unsafe = ^'unsafe' sameline !unsafe_is_name expression
+rule unsafe_is_name = ')' | ']' | '}' | '=' | ':' | ',' | ';' | '.' | glued '(' | eof
+                    | operator.binary_spaced | operator.binary_unspaced | operator.postfix
+-- `-42`, `-1.25`: a number literal, negative (swiftc's parseExprUnary); `-1.description` is
+-- the operator applied to the member
+rule negative_number -> node Negative = &operator.prefix '-' (int_lit | float_lit) !postfix_suffix
+rule prefix_op_expr -> node Prefix = operator.prefix (prefix_expr | missing_operand)
+                                    -- `+ 2` where an expression starts: swiftc reports the
+                                    -- space and reads on
+                                    | report unary_separated operator.binary_spaced prefix_expr
+                                    -- `return/ a`: swiftc reports it and reads on
+                                    | report postfix_start operator.postfix prefix_expr
+-- `!` and nothing to apply it to: swiftc reports it at what follows and reads on
+rule missing_operand -> node Error = sameline !(')' | ']' | '}' | ',' | ';' | eof)
+                                     report expected_after_unary
+rule inout_expr -> node InOut = punct.amp_prefix prefix_expr
+rule pack_expansion -> node PackExpansion = 'repeat' !'{' prefix_expr
+-- `each x`; `if each {` is a name (swiftc: an identifier or `self` on the same line)
+rule pack_element -> node PackElement = 'each' sameline &(identifier | 'self') prefix_expr
+rule consume_expr -> node Consume = (^'consume' | ^'copy') !'(' sameline identifier
+
+-- a primary and what follows it: members, calls, subscripts, trailing closures
+rule postfix_expr -> node? Postfix = primary postfix_suffix*
+rule postfix_suffix = member | call | subscript | trailing | postfix_op | force
+                    | optional_chain | member_missing
+-- recovery: a '.' and no name after it (`m.columns.,`, a line's end): swiftc reports it at the '.'
+rule member_missing -> node Error = &'.' report expected_member_name '.'
+                                    &(',' | ')' | ']' | '}' | ';' | eof | newline)
+rule member -> node Member = '.' sameline name:member_name (compound_name | expr_generic_args)?
+-- the closer found, whatever was in error in the list is recovered (`settle`: swiftc's parseList)
+rule call -> node Call = sameline '(' without no_trailing call_args? (')' settle | silent_close | list_eof
+                                                                  | list_brace | list_line
+                                                                  | list_newline)
+rule subscript -> node Subscript = sameline '[' without no_trailing call_args?
+                                   (']' settle | silent_close
+                                   | &eof (clean (prev ',' report expected_in_list
+                                                 | report expected_rbracket_list) | &eof)
+                                   | list_brace)
+-- the file ends in the list: swiftc reports it there and takes what there is; only at the end,
+-- where nothing else could read on (a call that fails there is read again by every rule
+-- around it: `f({#if A` nested, 2^n). After an element in error (anything reported in the
+-- list: an inner list's, a closure's) swiftc says nothing of the closer (parseList)
+rule list_eof = &eof (clean (prev ',' report expected_in_list | report expected_rparen_list) | &eof)
+-- a '}' on the list's line (its closer left out: `f(a, g(1) }`): swiftc reports a missing ','
+-- and a missing element there and takes the list as closed; the '}' is the block's
+rule list_brace = sameline &'}' report expected_comma report expected_in_list
+-- the list's closer left out at a line's end, the next line a '}' or a statement no expression
+-- starts (`let`, `return`): swiftc reports the missing ')' at it and takes the list as closed
+rule list_line = &(newline ('}' | decl_start | 'return' | 'guard' | 'for' | 'while' | 'repeat'
+                           | 'defer' | 'break' | 'continue' | 'default' | 'if' | 'switch' | 'do'
+                           | 'throw' | 'fallthrough'))
+                 (clean report expected_rparen_list)?
+-- the list's ',' left out at a line's end, the next line an expression: swiftc reports the ','
+-- right after the line's last token, reads the next line as the next element and skips to the
+-- list's closer, a '}' or a declaration (skipListUntilDeclRBrace), saying nothing of the closer
+rule list_newline -> node Error = newline !(')' | eof) report expected_comma_line
+                                  with in_list arg? list_skip (')' settle)?
+rule list_skip = (matched '(' | matched '[' | matched '{'
+                  | !(')' | '}' | eof | decl_start | config_end) ^any)*
+-- a list that a bad token (the lexer has reported it) ran to its line's end: swiftc says nothing
+-- of the missing closer, as it says nothing at a tok::unknown
+rule silent_close = (prev string_end.unterminated | prev regex_end.unterminated | prev unknown)
+                    &(newline | eof)
+-- a `{` that starts property observers is no trailing closure: `var x = 0 { didSet {} }`.
+-- In a condition (if, guard, while, for, switch) a `{` is one only when what follows its
+-- `}` goes on with the expression (swiftc's isValidTrailingClosure: it skips to the `}`
+-- without parsing, as `balanced` does): `xs.filter { … } {`
+-- on the next line too: swiftc takes a `{` there as the call's (not in a condition, nor before
+-- willSet/didSet, nor past an #if's line); never right after a literal, `"s" { }` (a
+-- collection's is taken)
+rule trailing -> node Trailing = !observers !after_literal (unless in_config | sameline &'{')
+                                 (unless no_trailing
+                                  | &(matched '{' trailing_follow) report confusable_trailing)
+                                 closure labeled_closure*
+rule after_literal = prev int_lit | prev float_lit | prev string_end | prev regex_end | prev 'nil'
+                  | prev 'true' | prev 'false'
+rule trailing_follow = '{' | 'where' | ','
+                     | sameline ('[' | '(' | '.' | 'is' | 'as' | '?' | '!' | ':' | '='
+                                | operator.postfix | operator.binary_spaced
+                                | operator.binary_unspaced)
+rule observers = '{' ('willSet' | 'didSet')
+rule labeled_closure -> node LabeledClosure = label:arg_label ':' closure
+rule postfix_op -> node PostfixOp = operator.postfix
+rule force -> node Force = punct.exclaim_postfix | glued split '!'
+rule optional_chain -> node OptionalChain = punct.question_postfix | glued split '?'
+
+rule args = with in_list (arg (',' arg)* ','?)
+-- a call's or a subscript's: `f(a b)`, swiftc reports the missing ',' at the second and skips
+-- to the closer (not a tuple's: `(any P)` is tried as one first, and must fail to be a type)
+rule call_args = with in_list (arg (',' arg)* ','? (missing_comma arg? list_rest)?)
+-- after the first, the list's rest up to its closer (swiftc reports one per list)
+rule list_rest -> node Error = (matched '(' | matched '[' | matched '{'
+                                | !(')' | ']' | '}' | eof) ^any)*
+rule missing_comma = sameline !(')' | ']' | '}' | eof) report expected_comma
+-- a ',' left out at a line's end in a collection that goes on (`[1,\n 2\n 3]`): swiftc reports
+-- it right after the line's last token and reads on (an element follows: none else could)
+rule line_comma = newline !(')' | ']' | '}' | eof) report expected_comma_line
+rule arg -> node? Arg = (label:arg_label ':')? value:arg_value
+                      -- recovery: `f(a: 1, : 2)`: swiftc reports the label left out and reads on
+                      | &':' report expected_arg_label ':' value:arg_value
+rule arg_label = identifier | keyword
+rule arg_value = expression | operator &(',' | ')' | ']')
+-- a function's full name: foo(_:bar:), .init(string:); part of the name, not a call
+rule compound_name = glued '(' compound_labels ')'
+rule compound_labels -> node CompoundName = (arg_label ':')+ &')'
+
+rule primary = regex | literal | string | closure | tuple | parenthesized_type
+             | inline_array_expression | collection | collection_type_expression | implicit_member | key_path
+             | availability_outside | objc_key_path | macro_expansion | bad_pound | if_stmt | switch_stmt | pattern_binding | is_pattern
+             | name_ref
+rule literal = int_lit | float_lit | &('true' | 'false' | 'nil') keyword
+-- a regex literal, cut into its pieces by the lexer: its groups and its alternatives are nodes, its
+-- text is not. A group that captures (`(…)`, `(?<name>…)`) is a RegexCapture, any other a
+-- RegexGroup; a capture has its closing ')' (a leaf, field `close`) when it is closed. The `|`s
+-- of a group or of the whole make a RegexAlternation of RegexBranches (one branch: the branch
+-- alone); a repeat that may repeat no time (`?`, `*`, `{0,2}`) is a RegexOptional with what it
+-- repeats. Parentheses need not balance in a forced regex: a group is left open at the end, and
+-- a ')' that closes none only parts what it stands between
+rule regex -> node Regex = regex_begin regex_pieces regex_end
+rule regex_pieces = regex_alternatives (regex_close regex_alternatives)*
+-- one a control character ended (the lexer has reported it): all of its expression, as an unknown
+-- token is (swiftc ends it there as one)
+rule bad_regex -> node Error = regex_begin regex_pieces regex_control
+rule regex_alternatives -> node? RegexAlternation = regex_branch (regex_alt regex_branch)*
+rule regex_branch -> node RegexBranch = regex_piece*
+rule regex_piece = regex_optional | regex_capture | regex_group | regex_text | regex_quant
+rule regex_optional -> node RegexOptional = (regex_capture | regex_group | regex_text) regex_quant.optional
+rule regex_capture -> node RegexCapture = regex_open.capture regex_alternatives close:regex_close?
+                                        | regex_open.named label:regex_name.label regex_name.close
+                                          regex_alternatives close:regex_close?
+rule regex_group -> node RegexGroup = regex_open.group regex_alternatives regex_close?
+-- a '/' where an expression starts is a regex's (Swift 6), before it is a prefix operator:
+-- the lexer is asked to read one there (`hint`, swift/lexer `when hinted`); it does when the
+-- regex ends on its line, and the next parse finds a regex_begin
+rule regex_start = when bare_regex &operator !operator.postfix !unapplied_operator
+                    (hint &split '/' | hint head '/')
+                    -- `return/ a`: a postfix operator starts no regex
+-- in a list (arguments, a subscript, an array) an operator alone is a reference to it:
+-- `f(/)`, `a[/ ,…]` (swiftc: a tentative regex there, which these rule out)
+rule unapplied_operator = when in_list operator (',' | ')' | ']')
+                                          -- `!/a/`: the lexer's `!/` is split at the '/'
+rule name_ref -> node? Name = (&(any '::') module_selector)? (name | &('self' | 'super') keyword)
+                              (compound_name | expr_generic_args)?
+                            -- recovery: `x:: 1`, a selector and no name after it
+                            | &(any '::') module_selector report selector_name
+-- `a < b` or `Array<Int>`: generic when the `>` is followed by one of these (swiftc's
+-- isGenericTypeDisambiguatingToken; TSPL's list differs: it has no '{' and has '==')
+rule expr_generic_args -> node GenericArgs = '<' (generic_arg (',' generic_arg)* ','?)? split '>'
+                                             &generic_follow
+rule generic_follow = ')' | ']' | '{' | '}' | '.' | ',' | ';' | ':' | eof
+                    | newline -- `let d = Array<Int>` at a line's end (swiftc: at its start, the next)
+                    | '&'   -- `KeyPath<R, V> & Sendable`: a composition (swiftc reads it generic too)
+                    | punct.question_postfix | punct.exclaim_postfix | glued split '?'
+                    | glued split '!' | operator.binary_spaced &'&' | sameline ('(' | '[')
+
+rule string -> node String = string_begin (string_segment | interpolation)* string_end
+rule interpolation -> node Interpolation = interp_begin without no_trailing without in_pattern
+                                           (args? interp_end | (!interp_end ^any)* interp_end.unterminated)
+                                           -- one the lexer found unclosed (and reported)
+
+rule tuple -> node Tuple = '(' without no_trailing (args (')' settle | wrong_closer_after | list_eof
+                                                         | list_line)
+                                                   | ')' | wrong_closer)
+-- recovery: `(]`, `(1, 2]`: swiftc reports it and skips to the ')' on the line
+rule wrong_closer -> node Error = &(']' | '}') report expected_in_list skip_to_paren
+rule wrong_closer_after -> node Error = &(']' | '}') report expected_comma report expected_in_list
+                                        skip_to_paren
+rule skip_to_paren = (!')' !'}' !eof !newline ^any)* (')' settle | &(newline | eof | '}'))
+-- a type where an expression is: (@convention(c) (Int) -> Void).self
+rule parenthesized_type -> node TypeExpression = '(' type ')'
+-- an array or a dictionary: an element with a ':' is a pair
+rule collection -> node Collection = '[' without no_trailing without in_list
+                                     (&(dictionary_key ':') with in_dictionary collection_body
+                                     | without in_dictionary collection_body)
+rule collection_body = (^':' | entries)?
+                       (']' settle | silent_close | &(newline | eof) (clean report expected_rbracket)?
+                       | sameline &'}' (clean report expected_comma report expected_in_container)?
+                       | sameline &')' report expected_comma collection_paren)
+-- a dictionary's first key, when it is one token (or a string): enough to tell the two apart at
+-- the '[' without reading the element twice (nested literals)
+rule dictionary_key = int_lit | float_lit | identifier | '.' identifier | string
+                    | 'true' | 'false' | 'nil'
+-- recovery: a ')' where the ']' is: swiftc reports the ',' and a missing element (a key in a
+-- dictionary), and skips to the ']', the block's '}' or a declaration (skipListUntilDeclRBrace)
+rule collection_paren -> node Error = (when in_dictionary report expected_key_in_dictionary
+                                       | report expected_in_container)
+                                      (matched '(' | matched '[' | matched '{'
+                                       | !(']' | '}' | eof | decl_start) ^any)* ']'?
+rule entries = bad_operator_entry* element ((',' bad_operator_entry* | line_comma) element)* ','?
+                (collection_comma element? collection_rest)?
+-- a ',' left out on the line (`[weak self _ in`: a closure's capture list with no ']' is an array
+-- to swiftc): reported at the token; the next element read, then the rest skipped to the ']' (an
+-- operator does not count, nor a name after a type's `any`: `[(Int) -> Int]()`,
+-- `[String: any Sendable]()` must fail here to be read as types)
+rule collection_comma = sameline !(')' | ']' | '}' | eof | operator | '->' | ':')
+                        !(prev 'any' | prev 'some' | prev 'each' | prev 'repeat') report expected_comma
+rule collection_rest -> node Error = (matched '(' | matched '[' | matched '{'
+                                      | !(']' | '}' | eof | decl_start) ^any)*
+             | bad_operator_entry+
+-- `[+, -]`: an operator alone is no element of an array (no list of operator references);
+-- swiftc reports it and the empty place after the ','
+rule bad_operator_entry -> node Error = &(operator ',') report expected_after_unary operator
+                                        report expected_in_container ','
+rule element -> node? Pair = expression (':' expression)?
+-- a collection type where an expression is, when its element is no expression: [(Int) -> Int]()
+-- `[(Int) -> Int]()`, `[String: any P]()`: a type where an expression is, when it cannot be
+-- read as one; a TypeExpression always holds a type (swiftc reads these as expressions and
+-- turns them into types later, in sema)
+rule collection_type_expression -> node TypeExpression = collection_type
+-- `[3 of Int](repeating: 0)`: swiftc reads it as a type at once (type_expr), before an array
+rule inline_array_expression -> node TypeExpression = inline_array_type
+
+-- a '.' where a primary starts: `.red`, and after a prefix operator or `let` the lexer sees
+-- the dot bound on its left: `-.pi`, `case let.some(x)`
+rule implicit_member -> node ImplicitMember = leading_dot_number? '.' member_name compound_name?
+-- `.5`: a member named 5 to the grammar; swiftc reports it as a number written wrong
+rule leading_dot_number = &('.' glued int_lit) report leading_dot_float
+rule member_name = identifier | keyword | int_lit | float_lit
+
+rule key_path -> node KeyPath = punct.backslash (key_path_root (name:key_path_part)* | (name:key_path_part)+)
+                                -- `\Foo` alone: swiftc's parser takes it (sema does not)
+-- `\Foo<T>.x`, `\(URL?, Int).0`, `\[Int].count`
+rule key_path_root = tuple_type | collection_type | type_component
+rule key_path_subscript -> node Subscript = sameline '[' args ']'
+rule key_path_part -> node? KeyPathPart = '.' member_name | '.'? optional_chain
+                                        | force | key_path_subscript
+                                        -- `\.[0]`, `\[Int].[2]`: a subscript after the dot
+                                        | '.' key_path_subscript
+                                        -- `\K.f()`, `\K.g(x: 1)`: a method (SE-0479)
+                                        | sameline '(' args? ')'
+                                        -- `\.?.peerId`: the lexer reads `.?.` as one operator
+                                        | split '.' (split '?' | split '!')
+                                        | split '.' member_name
+
+-- `let b = #unavailable(macOS 9999)`: an availability only a condition may be (reported, read
+-- as one)
+rule availability_outside = &('#' 'available' sameline '(') report available_outside availability
+                          | &('#' 'unavailable' sameline '(') report unavailable_outside availability
+-- `#keyPath(A.b)`: not a macro, swiftc reads its own way (parseExprKeyPathObjC)
+rule objc_key_path -> node ObjcKeyPath = '#' 'keyPath' sameline '(' name:member_name ('.' name:member_name)* ')'
+
+-- its trailing closures are its own (swiftc: macro_expansion_expr's arguments)
+rule macro_expansion -> node MacroExpansion = '#' !config_word sameline name:any_name expr_generic_args?
+                                              (sameline '(' without no_trailing args? ')')? trailing?
+rule config_word = 'if' | 'elseif' | 'else' | 'endif'
+-- recovery: a '#' with no name after it; swiftc reports it and skips the rest of the line
+rule bad_pound -> node Error = '#' !(sameline any_name) report expected_macro_identifier
+                               (!newline error_token)*
+
+rule closure -> node Closure = '{' without no_trailing without in_pattern without coroutine
+                               without requirements without in_list with nested with local
+                               without in_members closure_head?
+                               statements ('}' | &eof report expected_closure_end)
+rule closure_head -> node ClosureHead = type_attribute* captures:capture_list?
+                                        params:closure_params? effects result:result? 'in'
+rule closure_params = '(' (closure_param (',' closure_param)*)? ')'
+                    | name (',' name)*
+rule closure_param -> node? ClosureParam = attribute* label:param_name name:param_name?
+                                           (':' type:type ^'...'?)?
+rule capture_list -> node Captures = '[' capture (',' capture)* ','? ']'
+rule capture -> node? Capture = (^'weak' | ^'unowned' (sameline '(' identifier ')')?)?
+                                (name:name '=')? value:expression
+
+-- in a case pattern: `let x`, `var x`, `is T`
+rule pattern = with in_pattern expression
+rule pattern_binding -> node BindingPattern = when in_pattern (^'let' | ^'var') prefix_expr
+rule is_pattern -> node IsPattern = when in_pattern 'is' type
+
+

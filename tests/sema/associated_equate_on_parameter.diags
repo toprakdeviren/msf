@@ -1,0 +1,3 @@
+== tests/sema/associated_equate_on_parameter.swift
+tests/sema/associated_equate_on_parameter.swift:2:29: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/associated_equate_on_parameter.swift:7:7: warning: immutable value 'r' was never used; consider replacing with '_' or removing it

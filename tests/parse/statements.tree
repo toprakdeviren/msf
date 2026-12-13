@@ -1,0 +1,121 @@
+(File
+  (Switch
+    'x'
+    (Case
+      (CaseLabel
+        (Postfix
+          (ImplicitMember 'a')
+          (Call
+            (BindingPattern 'let' 'y')))
+        (CaseItem
+          (Postfix
+            (ImplicitMember 'b')
+            (Call
+              (BindingPattern 'let' 'y')))
+          (Infix 'y' '>' '0')))
+      (Postfix
+        'print'
+        (Call 'y')))
+    (Case
+      (Attribute 'unknown')
+      'default'
+      (Break)))
+  (IfConfig
+    (Condition
+      (Postfix
+        'os'
+        (Call 'iOS')))
+    (Import 'UIKit')
+    (ElseIf
+      (Condition
+        (Postfix
+          'os'
+          (Call 'macOS')))
+      (Import 'AppKit'))
+    (Else
+      (Var
+        'let'
+        (Binding
+          'z'
+          (Initializer '1')))))
+  (Labeled
+    'outer'
+    (For
+      'case'
+      (BindingPattern
+        'let'
+        (Postfix
+          (Tuple 'i' 'v')
+          (OptionalChain)))
+      'pairs'
+      (Infix 'i' '>' '0')
+      (Block
+        (If
+          (Conditions 'v')
+          (Block
+            (Continue 'outer'))))))
+  (Do
+    (Block
+      (Try
+        'try'
+        (Postfix
+          'f'
+          (Call))))
+    (Catch
+      (CatchItem
+        (Infix
+          (BindingPattern 'let' 'e')
+          (Cast 'as' 'MyError'))
+        (Infix
+          (Postfix
+            'e'
+            (Member 'code'))
+          '=='
+          '1'))
+      (Block))
+    (Catch
+      (Block)))
+  (If
+    (Conditions
+      (CaseCondition
+        (Postfix
+          (ImplicitMember 'some')
+          (Call
+            (BindingPattern 'let' 'q')))
+        'w')
+      (Availability
+        'available'
+        (AvailabilityArg 'iOS' '13')
+        (AvailabilityArg '*')))
+    (Block))
+  (Repeat
+    (Block
+      (Infix 'n' '-=' '1'))
+    (Infix 'n' '>' '0'))
+  (Var
+    'let'
+    (Binding
+      'x'
+      (Initializer
+        (If
+          (Conditions 'a')
+          (Block '1')
+          (Block '2')))))
+  (TypeDecl
+    'enum'
+    'E'
+    (Inheritance 'Int')
+    (Members
+      (EnumCase
+        (EnumElement 'a' '1')
+        (EnumElement 'b'))
+      (EnumCase
+        (Modifier 'indirect')
+        (EnumElement
+          'c'
+          (TupleType
+            'E'
+            (TupleTypeElement
+              'label'
+              'Int'
+              (Default '0'))))))))

@@ -1,17 +1,11 @@
-# Build artifacts
+# Build outputs
 build/
-dist/
+Makefile.local
 
-# IDE / Editor
+# IDE / Editor / OS
 .idea/
 .vscode/
 *.swp
 *.swo
 *~
 .DS_Store
-
-# Codegen scripts (internal tooling, not shipped)
-scripts/
-
-# Binary libraries (headers are tracked, .a files are not)
-libs/*.a

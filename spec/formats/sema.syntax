@@ -1,0 +1,1187 @@
+-- sema.syntax — the .scope format: a language's names over the trees of its
+-- .syntax. Which nodes open a scope, which names a node declares and from where on they are
+-- seen, which leaves are not references. A .scope file is lexed like a .lx file (lx.lx);
+-- lxc walks the tree this makes of it (tools/lxc/sema/).
+--
+-- A declaration starts a line with its word and goes on up to the next one.
+
+leaves name string
+start file
+
+rule file -> node File = declaration* eof
+rule declaration = names_decl | scope_decl | declare_decl | members_decl | alias_decl | pattern_decl
+                 | skip_decl | implicit_decl | diag_decl | same_decl | typed_decl | type_decl
+                 | optional_decl | literal_decl | chain_decl | step_decl | through_decl
+                 | circular_decl | opaque_decl | tuple_decl | rank_decl | when_decl | none_decl
+                 | converts_decl | typedthrow_decl | arguments_decl | operators_decl | apply_decl
+                 | spelled_decl | signature_decl | call_decl | trailing_decl
+                 | contextual_decl | expects_decl | kind_decl | inherits_decl | twins_decl
+                 | conforms_decl | unfound_decl | requirements_decl | synthesizes_decl | rawtype_decl
+                 | membertypes_decl | stored_decl | memberwise_decl
+                 | typevalue_decl | holds_decl | effect_decl | fact_decl | context_decl | reset_decl
+                 | check_decl | levels_decl | fileonly_decl | moduleonly_decl | initializers_decl
+                 | init_calls_decl | force_decl | overrides_decl
+                 | said_decl | top_decl | bottom_decl | covariant_decl | write_decl | closures_decl | bounds_decl
+                 | equates_decl | fixity_decl | redeclare_decl | writes_decl | relation_decl | unused_decl
+                 | constrains_decl | needs_decl | witness_decl | exhaustive_decl | keypath_decl
+                 | explicit_decl | suppression_decl | erases_decl | bridges_decl | interconverts_decl | succeeds_decl | again_decl
+                 | metatyped_decl | witnessed_decl | conditional_decl | interpolation_decl
+                 | builder_decl
+rule next_declaration = newline ('names' | 'scope' | 'declare' | 'members' | 'alias' | 'pattern'
+                                 | 'skip' | 'implicit' | 'diag' | 'same' | 'typed' | 'type'
+                                 | 'optional' | 'literal' | 'chain' | 'step' | 'through'
+                                 | 'circular' | 'opaque' | 'tuple' | 'rank' | 'when' | 'none'
+                                 | 'converts' | 'typedthrow' | 'arguments' | 'signature' | 'call'
+                                 | 'trailing' | 'contextual' | 'expects' | 'kind'
+                                 | 'inherits' | 'twins' | 'conforms' | 'unfound' | 'requirements'
+                                 | 'synthesizes' | 'rawtype' | 'membertypes'
+                                 | 'stored' | 'memberwise' | 'typevalue' | 'holds' | 'effect'
+                                 | 'fact' | 'context' | 'reset' | 'check' | 'fileonly'
+                                 | 'moduleonly' | 'initializers' | 'force' | 'overrides' | 'said' | 'levels' | 'operators'
+                                 | 'apply' | 'spelled' | 'top' | 'bottom' | 'covariant' | 'write' | 'closures'
+                                 | 'bounds' | 'equates' | 'fixity' | 'redeclare' | 'writes'
+                                 | 'relation' | 'unused' | 'constrains'
+                                 | 'needs' | 'witness' | 'exhaustive' | 'keypath' | 'explicit' | 'suppression'
+                                 | 'erases' | 'bridges' | 'interconverts' | 'succeeds' | 'again' | 'metatyped'
+                                 | 'witnessed' | 'conditional' | 'interpolation' | 'builder')
+                      | eof
+
+-- `names identifier backtick`: the token kind that is a name, and the form of it whose
+-- first and last byte are quotes (`class` in backticks is the name class). `declares
+-- keyword 'self'`: a token kind that is a name where a declaration has one (`_ protocol:
+-- Int`), a reference only in those spellings. `except '_'`: of the names' kind, spellings
+-- that are no name (`_`). `modules`: a module's name is a name too (`Swift.min`), found where no
+-- declaration is, and before a qualified type's name it is no part of it (`Swift.Int`: Int).
+-- `implicit "Swift"`: modules imported by every source without an explicit import
+rule names_decl -> node Names = 'names' name !'except' !'declares' (sameline name)? except_names?
+                                declares? ^'modules'? implicit_modules?
+rule except_names -> node ExceptNames = 'except' string+
+rule declares -> node Declares = 'declares' name string*
+rule implicit_modules -> node ImplicitModules = 'implicit' string+
+
+-- `scope Block ordered`: a node of the kind is a scope. ordered: a name in it is seen from
+-- where its declaration says (declare … after); unordered: everywhere in it. `over f g`:
+-- only the kids in those fields are in it, the others in the scope around
+rule scope_decl -> node Scope = 'scope' kinds (^'ordered' | ^'unordered') over?
+rule over -> node Over = 'over' (!next_declaration name)+
+rule kinds -> node Kinds = name (',' name)*
+
+-- `declare Param name | label`: the name in the first of the fields the node has.
+-- `as pattern`: the names a pattern there binds (pattern rules); with no field, the node
+-- itself is the pattern. `after Guard | Binding`: seen after the first of those that is
+-- the node or around it (in an ordered scope); `past value`: after its kid in that field when it
+-- has one (`var t = 1 { didSet { print(t) } }`: its observers see it, its value does not). `except Guard else`: not seen in that field
+-- of the node of that kind around it. `everywhere`: seen in the whole scope. `overloads`:
+-- in the outermost scope, one of a set with what is outside the file (a lookup that finds
+-- it there also has the outside's). `hides`: in an ordered scope, from where it is seen on, the
+-- declarations of its name before it are not (as if it opened a scope: `guard let x = x`).
+-- `refers`: the name is also a reference, looked up from
+-- the scope around the one it is declared in (`[x]`: a new x, the value of the x around);
+-- `refers without value`: only when the node has no kid in that field (`if let x`).
+-- `unless f`: not when the node has a kid in that field or of that kind. `through K`: a name
+-- the pattern reaches is bound only past a node of kind K (`if case .a(x)` refers to x;
+-- `if case let .a(x)`, `.a(let x)` bind it)
+rule declare_decl -> node Declare = 'declare' name fields? as_pattern? after? except?
+                                    everywhere? overloads? hides? refers? unless? declare_through?
+rule declare_through -> node DeclareThrough = 'through' name
+rule fields -> node Fields = !('as' | 'after' | 'except' | 'everywhere' | 'overloads' | 'through'
+                               | 'refers' | 'unless' | 'hides') name ('|' name)*
+rule as_pattern -> node AsPattern = 'as' 'pattern'
+rule after -> node After = 'after' name ('|' name)* (^'past' name)?
+rule except -> node Except = 'except' name name
+rule everywhere -> node Everywhere = 'everywhere'
+rule overloads -> node Overloads = 'overloads'
+rule hides -> node Hides = 'hides'
+rule refers -> node Refers = 'refers' (^'without' name)?
+
+-- `members TypeDecl name members inheritance`: a type: the node kind, the field of its name,
+-- the field of its members (a scope) and the field of the types it inherits (each name, as
+-- the `type` rules read a type node: `extension A.B` is B's, `Base<T>` is Base). `extends`: the
+-- node adds members to a type declared by another (an extension). A lookup that reaches its
+-- members looks in the members of every node of a `members` rule with the same name (a type
+-- and its extensions) and of the types they inherit, all one set; with what is outside the
+-- file when the type is not declared in it or inherits one that is not. `requires where
+-- Requirement 'Self'`: it also inherits what a node of that kind in that field requires of
+-- that name (`where Self: P`: P, the node's last kid). `around`: what the scope its node opens
+-- declares (its generics, what it inherits, its `where`) sees its members too, after its own
+-- names, before the scopes around
+rule members_decl -> node Members = 'members' name name name name (^'extends')? (^'around')?
+                                    requires?
+rule requires -> node Requires = 'requires' name name string
+
+-- `alias Typealias name type`: another name of a type: the node kind, the field of the name,
+-- the field of the type (the type it names, as the `type` rules read it: `Box<Int>` is Box,
+-- `Unicode.Scalar` is Scalar; of a `type … each` node, each kid's: `Decodable & Encodable` is
+-- both). A type's members looked up by the alias are those of the type it names
+rule alias_decl -> node Alias = 'alias' name name name
+
+-- `pattern Tuple kids`: in a pattern, where a node of the kind binds names: its kids, its
+-- leaves, the kids in a field, the kids of a kind. `unless Member`: not when it has a kid
+-- in that field or of that kind. A leaf a pattern reaches is a name it binds
+rule pattern_decl -> node Pattern = 'pattern' kinds selectors unless?
+rule selectors -> node Selectors = (!next_declaration !'unless' name)+
+-- `unless ClosureHead having ClosureParam`: a kid of that kind only when it has a kid of the next
+rule unless -> node Unless = 'unless' (!next_declaration name)+
+
+-- `skip Member name`: the names that are leaves of the node (in those fields) are not
+-- references; nor is the name of a node in those fields, its first kid (`A.B<C>`'s B).
+-- `skip Condition deep`: no leaf under the node, at any depth. `except Subscript`: a node of those
+-- kinds in the fields is no name (`\.[key]`: its first kid an argument, a reference)
+rule skip_decl -> node Skip = 'skip' kinds (^'deep' | (!next_declaration !'except' name)* (^'except' kinds)?)
+
+-- `implicit "newValue" in Accessor when 'set' 'willSet'`: a scope node declares a name the
+-- source does not spell; placed at the node's first token, or at its field's (`at body`).
+-- `when`: the node has a leaf of one of those spellings; `unless`: as in pattern.
+-- `numbered "$"`: every name of the prefix and digits ($0, $1, …). `past Modifier`: placed at
+-- the first token after the node's leading kids of those kinds. `within Members`: only when
+-- the scope the node is in is one a node of that kind opens (a method, not a local function).
+-- `typed enclosing`: of the type whose members it is among (`self`); `typed superclass`: of its
+-- superclass (`initializers`' kind: `super`); `typed itself`: the name a type has for itself in
+-- its declaration (`Self`: a protocol's, a parameter of it, the type that conforms);
+-- `typed declared`: of the declaration the node is part of (a property's accessor: the
+-- property's type, `newValue`; a subscript's: its result). `typed enclosing dynamic F`: where the
+-- declaration the node is (it has the fact F) gives `Self` as its result (a class's: `converts …
+-- dynamic`), the name is that `Self`, not the type; `… type G`: where the declaration has the
+-- fact G (`static func`), the type itself (its metatype: `S.Type`)
+rule implicit_decl -> node Implicit = 'implicit' ^'numbered'? string 'in' kinds (at | past)?
+                                      within? typed_enclosing? when? unless?
+-- `typed itself parameter`: in a type of the requirements' kind (a protocol), not the type but the
+-- one that conforms to it: a type parameter whose constraint it is (swiftc's `Self`); a member's
+-- bare associated type there is that parameter's (`Index`: Self.Index)
+rule typed_enclosing -> node TypedEnclosing = 'typed' ('enclosing' (^'dynamic' name)? (^'type' name)?
+                                                       | ^'superclass'
+                                                       | ^'itself' ^'parameter'?
+                                                       | ^'declared'
+                                                       | ^'from' kinds name (^'else' string)?)
+rule within -> node Within = 'within' name
+
+-- `diag name "message"`: a diagnostic of the names; {name} in the message is the name it is
+-- about; `diag name warning "message"`: a warning, not an error; `diag name sil "message"`:
+-- one of swiftc's SIL passes, which run only on code with no errors: it goes when the file has
+-- another error; `diag name warning body f "message"`: a warning swiftc says of a body it
+-- checked without an error: it goes when an error is in the same body (the outermost node the
+-- context f holds in, around its place; its closures and local functions are part of it);
+-- `diag name inner "message"`: said before the `outer` ones of its line at earlier tokens (swiftc
+-- diagnoses a part of an expression before what it is in: a key path's method before its value's
+-- mismatch; an argument's mismatch, not `outer`, stays first)
+rule diag_decl -> node Diag = 'diag' name (^'warning' (^'body' name)? | ^'sil' | ^'inner' | ^'outer')? string
+-- `same CaseLabel diag d`: every kid of a node of the kind binds the same names (a case's
+-- patterns); a name one binds and another does not is reported (d) where it is declared. A name
+-- bound again by a later kid is the first one's binding: past that kid, the first one's is seen
+-- (`case .a(let x), .b(let x): x`; swiftc: a case body's variables are its first pattern's).
+-- `same Catch pattern`: the kids in that field
+-- `typed d`: a name the kids bind each of one type; d at a later one of another type ({name}
+-- its type, {other} the first one's)
+rule same_decl -> node Same = 'same' kinds same_field? 'diag' name (^'typed' name)?
+rule same_field -> node SameField = !'diag' name
+
+-- ── Types: what a lookup after a dot needs (a member of the type of what is before it) ──
+-- `typed Binding type`, `typed Binding value expr`: a declaration's type is that of the type
+-- in the field (`expr`: of the expression there); a kind's first rule whose field it has.
+-- `calls`: a function, its call of that type. `unwraps`: one optional less (`if let`).
+-- `itself`: a type's declaration, the type. `enclosing`: the type whose members it is among
+-- (an implicit name too: `implicit … typed enclosing`). `self`: a value of the type it is called on
+-- as a member (`C(…)` of an initializer `C` inherits: a C; of a protocol's: the type), its
+-- constraint the enclosing type. `optional f`: one with fact f is one optional more (`init?`). `parameter`: a type parameter (a
+-- generic one, an associated type): a type it names in its scopes, not known without what
+-- stands for it, is its own type (a constraint), else not known. `element "Element"`: what the
+-- expression's type has for its parameter of that name (`for x in xs`: an element of xs).
+-- `matched`: a name a pattern binds (`case .first(let i)`, `case let (a, b)`): the type of what
+-- the pattern matches (the place's expected type, `expects`), down the pattern to the name: an
+-- enum case's arguments (its signature), a tuple's elements, `x?` one optional less.
+-- `typed EnumElement enclosing calls params`: one with that field is a function (`E.a(1)`).
+-- `typed Func "()" calls`: of the type named (after `typed Func result calls`: one with no result).
+-- `bound inheritance`: its constraint the first type in that field (`associatedtype Index:
+-- Comparable`: a value of it has Comparable's members). `default default`: its declared default,
+-- the type in that field (`associatedtype Indices = DefaultIndices<Self>`: a module keeps it,
+-- `witness … default`). `referred`: what the name itself, a
+-- reference too (`declare … refers`), refers to (`[x]`: the x around); with `optional f`, its
+-- value converts into that optional (`[weak x]`)
+rule typed_decl -> node Typed = 'typed' kinds (^'itself' | ^'enclosing' (^'calls' name)? | ^'self' (^'calls' name)?
+                                               | ^'matched' | ^'referred' | ^'declared' | string (^'calls')?
+                                               | name (^'expr')? (^'calls')? (^'unwraps')?
+                                                 (^'element' string)?)
+                                (^'parameter')? (^'bound' name)? (^'optional' name)? (^'default' name)?
+                                (^'share' (^'without' name)?)?
+-- `type SuffixedType first`: the type a type node names: its first kid's, its last kid's, or
+-- a name by its number of kids (`type CollectionType "Array" "Dictionary"`: [T], [K: V]);
+-- `optional '?'`: a word kid of the node spelled so makes it one optional more (`as? T`). An
+-- apply node with no operator whose last kid is such a node is a value of its type (`a as? T`).
+-- `function`: a function's type, its parameters (a tuple type's elements; with a kind, the kids
+-- of that kind) and its result (its last kid); with a kind, the arrow and the result where none
+-- is written (`{ (x: Int) in … }`: `-> ()`). `each`: each of its kids' types, no one type
+-- (`Decodable & Encodable`: an alias of it names both, a type inheriting it inherits both); with
+-- `inert` words (`Sendable`), a kid named so adds nothing: the type of the composition's one other kid
+-- (`any KeyPath<R, V> & Sendable`: a KeyPath<R, V>).
+-- `none`: a node that names no type and adds none (`~Copyable`: a bound that takes a protocol
+-- away): in a bound it is no bound, as if it were not written.
+-- `coerces 'as'`: with only these words (its own word kids), an apply's operand converts to its
+-- type (`x as T`; `as?`, `as!` not); `test 'is' "Bool"`: with this word, a value of the named
+-- type, not its kid's (`x is T`). `pack 'each' 'repeat'`: with one of these words (its own word
+-- kids) a type node is a parameter pack (`repeat each T`, `each T`: T's elements, MsfSemaTy.pack;
+-- one argument each where a call's variadic parameter is it), not a T. `concurrent Attribute
+-- 'Sendable'`: with a kid of that kind spelled so, a function type whose value may run
+-- concurrently (`@Sendable () -> Void`: MsfSemaTy.concurrent); `isolated FACT`: another kid of that kind naming a declaration with fact FACT makes it one isolated to that actor (`@MainActor () -> Void`: MsfSemaTy.isolated). `opaque 'some'`: with one of these words the type is one the declaration
+-- hides, not a protocol's value (`some P`: MsfSemaTy.opaque; what it is, MsfSemaResult.opaques).
+-- `marks 'inout'` (a function's): words written before a parameter's type that
+-- are part of its type (`(inout Int) -> Void` is not `(Int) -> Void`)
+rule type_decl -> node TypeOf = 'type' kinds (^'first' | ^'last' | ^'function' (name string string)?
+                                              | ^'each' (^'inert' string+)? | ^'none' | string+)
+                                (^'marks' string+)? (^'words' string+)? (^'optional' string+)? (^'coerces' string+)?
+                                (^'pack' string+)? (^'opaque' string+)? (^'test' string string)?
+                                (^'concurrent' name string+ (^'isolated' name)? (^'convention' string+)?)?
+-- `optional Optional "Optional"`: a kid of the kind makes a type node's type optional; an
+-- optional's members are those of the named type. `metatype Metatype`: a kid of the kind makes
+-- it the type itself (`T.Type`: what `T.self` is); its strings, a member that does where an
+-- expression is (`[Int.Type]()`)
+rule optional_decl -> node OptionalOf = 'optional' kinds string (^'implicit' kinds)? (^'metatype' kinds string*)?
+-- `literal String "String"`, `literal int_lit "Int"`: a node kind or a token kind, its type;
+-- `with Pair`, `with int_lit`: only a node with a kid of that node or token kind (the first
+-- rule that matches says).
+-- `contextual`: the type its place expects, when one is known (an optional's: what it wraps),
+-- else its own (`let d: Double = 1`, `x + 1`). `elements`: a collection's, its type's arguments
+-- its kids' type (or its `with` kids': their first and second kid), when they all have one;
+-- and its kids expect its expected type's arguments. `elements "ArrayLiteralElement"`: where the
+-- expected type is another of `as` than its own, its kids expect that type's associated types of
+-- these names, one per argument (`let m: MyArray = [1]`, MyArray not generic) `as A B C`: the protocols a type it may be
+-- of conforms to; `single grapheme scalar`: the ones after the first only for a text that is
+-- one grapheme, one scalar (`let c: Character = "ab"`; a text not surely more: as one). `text
+-- string_segment escape`: its text is its tokens of that kind, those of that form one scalar each
+-- (the lexer's value: `\u{301}`), the others their UTF-8; another token in it (an interpolation):
+-- not known
+-- `spelled 'true' 'false'`: only a token spelled one of these (a token kind others share);
+-- `values "1" "0"` after it: the literal's value by its spelling, one whole number for each
+-- (MsfSemaLiteralValue: an integer)
+-- `of "Substring"`: the type's one argument; with `captures K`, that and what its node holds of
+-- kind K (a node of it, however deep, in the order they start): a tuple of the argument and
+-- one of the same type for each (`Regex<(Substring, Substring)>`), the argument alone when there
+-- is none. `labeled F`: a K's label is its kid in field F, when it has one. `maybe A, B`: a K
+-- inside a node of kind A or B may take no part: its element is an optional. `closed F`: a K with
+-- no kid in field F is not whole: the type is not known (`#/(a/#`)
+-- `coerced`: a type called with the literal alone, unlabeled (`Int32(5)`, `Self("AF")`), a
+-- type of one of `as`: the literal is of that type, as `5 as Int32` (no initializer chosen); a
+-- literal with another token in its text (an interpolation, `text`) is not
+-- `negates`: its value is the negation of its token kid's (`-5`). `digits "_" radix "0x" "16" …`:
+-- a number's text, its digits read in the base of its prefix (pairs: a prefix, its base; none:
+-- ten), the separator's dropped; a float's (`digits "_"` with no radix) as C reads one, decimal
+-- or hex (MsfSemaLiteralValue). `margin string_begin multiline "\\"`: of a text whose begin token
+-- (of that kind) has the flag, each line loses the closing line's leading space, the last line
+-- break goes, and a line ending in the string is joined to the next; `"\\" "#"`: that string,
+-- then the second as many times as the begin token's value (a raw text's delimiter: `\#`)
+-- `inits "integerLiteral"` (after `as`): per protocol, the label of the initializer a value of
+-- its type is made with (`init(integerLiteral:)`: MsfSemaLiteralValue.init_target)
+rule literal_decl -> node Literal = 'literal' kinds string+ (^'of' string literal_captures?)?
+                                    (^'with' name)? (^'spelled' string+ (^'values' string+)?)? ^'contextual'?
+                                    ^'coerced'? (^'elements' string*)? ^'negates'?
+                                    (^'digits' string (^'radix' string+)?)?
+                                    (^'as' string+ (^'inits' string+)? (^'single' (sameline !'text' name)+)?)?
+                                    (^'text' name name (^'margin' name name string string?)?)?
+-- `chain Postfix`: an expression of a base, then steps on its type, kid by kid.
+-- `step Member member name`: a member, the name in the field looked up in the type's
+-- members; `step Call call`: a call (of a function: its result; of a type: one of it);
+-- `step PostfixOp operator`: its operator applied to what is before (`x^^`);
+-- `step Force unwrap`: one optional less; `step OptionalChain chain`: so, and what the chain
+-- makes is optional (`a?.b`). Another kid ends what is known. `step Member member name itself
+-- "self"`: a member of one of those names is what is before it (`Int.self`, `x.self`)
+-- `step Member member name curried f`: a member with the fact, named through its type (not
+-- called: `W.m`), is a function of a value of that type that gives the member (`(W) -> (Int) -> Int`);
+-- `onvalue g d`: a member every candidate of which has the fact g (a static one), named on a value
+-- of the type (`s.shared`, `\S.shared`): d at its name ({name} it, {other} the value's type)
+-- `curried f unfit d`: where that function does not convert to the place, d reports it ({name} the
+-- member, {other} the type), at the type's start, and the member's own type then goes to the
+-- place on its own (`let g: (Int) -> Int = W.m`: only d; `(Int) -> String`: d, and its mismatch);
+-- not where the function lacks only the place's parameter (the member converts to the place's
+-- result: `let g: (Int) -> (Int) -> Int = W.m`): its mismatch alone
+-- `step Member member name reports d e`: a member no type has, the type before it known (one,
+-- not optional, its members all known) and all a file imports known, is reported: by d on a
+-- value ({other} the type), by e on a type; not on a type declared with the fact after unless
+-- (its members not all its names: `@dynamicMemberLookup`); not the names after except (`Int.Type`)
+-- `dynamic K "l" d`: a member such a type (the `unless` fact) has not is the argument, labeled l,
+-- of its subscript: a literal of node kind K (its name), or, where a subscript of the type takes
+-- a key path under that label, the key path of the name on the key path's root; d reports the
+-- name that root has not ({name} it, {other} the type, {third} the root). `paths`: where a
+-- subscript's key path root has the name, those subscripts only (not one taking the literal)
+-- `call "callAsFunction"`: a value called that is no function (a value of a type) is a call of
+-- its member of that name (swiftc: `c(4)` is `c.callAsFunction(4)`)
+rule literal_captures -> node Captures = 'captures' name (^'labeled' name)? (^'maybe' kinds)? (^'closed' name)?
+rule chain_decl -> node Chain = 'chain' kinds
+rule step_decl -> node Step = 'step' kinds (^'member' name (^'itself' string+)? (^'curried' name (^'unfit' name)?)?
+                                                            (^'onvalue' name name)? (^'reports' name name
+                                                            (^'unwrap' name)?
+                                                            (^'unless' name)?
+                                                            (^'dynamic' name string name ^'paths'?)?
+                                                            (^'except' string+)?)?
+                                           | ^'call' string? | ^'unwrap' | ^'chain'
+                                           | ^'operator' | ^'trailing' | ^'subscript' string (^'reports' name (^'except' string+)?)?)
+-- `through Initializer, Tuple`: a node of one kid has its kid's type; `optional '?'`: with a word
+-- kid spelled so, an optional of it (`try? x`); `flat`: an optional's the same, not one deeper;
+-- `expr`: the node is an expression on its own (visited even when nothing around asks for its type)
+rule through_decl -> node Through = 'through' kinds (^'optional' string+ (^'flat')? | ^'pack' (^'element' | ^'expansion' (^'reports' name)?))? (^'expr')?
+-- `circular diag d`: declarations typed by their values (`typed … expr`) whose values come back
+-- to them (`let a = b; let b = a`): d once, at the word before the first one's name (`let`)
+rule circular_decl -> node Circular = 'circular' ^'diag' name
+-- `opaque GenericParam unless Requirement '=='`: a value of a type parameter of the file (all the
+-- declarations of its name of that kind) converts to no plain value type (`converts`), unless a
+-- node of the second kind in the file has the word and its name (a same-type requirement:
+-- `where T == Int`); such a requirement around a use makes a dependent type the other
+-- (`where L.Output == Bool`: `l.out` a Bool)
+rule opaque_decl -> node Opaque = 'opaque' name ^'unless' name string
+-- `tuple Tuple element Arg label label value value`: a node of the kinds is a tuple, its kids its
+-- elements (one alone: not one, what it holds); a kid of the `element` kind one with its label
+-- in field `label` and its value (a type's: its type) in field `value` (none: its other kid); a
+-- kid of the node in field `label` the label of the one after it (`(x: a, b)` patterns). Its
+-- type: `(Int, String)`, `(x: Int, y: Int)`; a pattern's names the elements of its value's
+rule tuple_decl -> node TupleOf = 'tuple' kinds (^'element' name)? (^'label' name)? (^'value' name)?
+-- `keypath KeyPath types "KeyPath" "WritableKeyPath" "ReferenceWritableKeyPath" members value
+-- indexed subscript_member writable variable but computed or settable reference 'class' 'actor' erased "PartialKeyPath"
+-- "AnyKeyPath" function`: a node
+-- of the kind is a key path: its first kid the root's type (none: its place's), then a member's
+-- name each, a declaration with one of the `members` or `indexed` facts (none: a type, `\Outer.Inner.x`, its type
+-- is not known). Its type is one of the three `types` by what its members are: the first (read-only)
+-- when one is not writable (has the `writable` facts, or one of the `indexed` (a subscript: no
+-- accessors written is one that sets), and none of the `but`, or one of the `or` facts); the second; the third when one writable member is of a type whose kind has a
+-- `reference` word, from there on. A place that expects the first type (a parameter's, a
+-- declaration's), one named in `erased` (`PartialKeyPath<S>`) or, with `function`, a function
+-- (`xs.map(\S.x)`) reads it as the first; `function D`: a function of another number of
+-- parameters is D, at the path's start ({name} the function's type). A subscript with a label of `applied` (`x[keyPath: kp]`)
+-- takes a key path of x's type and is its value's. A `!` or `?` part on a value of a plain value type
+-- (`values` of its `forced` rule) is the diag of `plain`, at the path's start; a path with no root
+-- written that nothing takes (no place), or whose place gives no root (`Any`, `AnyKeyPath`), is the
+-- diag of `rootless`, there too; `erased D in K…`: D instead where the place is a type named in
+-- `erased` that gives no root, the conversion into it one of a `converts` rule of a kind K (a
+-- written type, a result: `let a: AnyKeyPath = \.x`). `method F… diag D E`:
+-- a member with one of those facts (an instance method) is no part of a path: the diag D at its name
+-- ({name} its name with its labels), E where it is a dynamic member's (`x.m` of a subscript that takes
+-- a key path). `unsettable L G`: a path a place makes of a type that sets (`WritableKeyPath` of a
+-- dynamic member's subscript) has a member that does not set: L when it is not a variable (a
+-- constant), G when it is one that only gets, at its name; `unsettable L G R`: R where the type
+-- sets through a reference (`ReferenceWritableKeyPath`) and the member's base is of no `reference`
+-- kind (a struct), at the member's name ({name} it, {other} the base's type)
+rule keypath_decl -> node KeyPathOf = 'keypath' kinds ^'types' string string string
+                                      ^'members' (sameline !'indexed' !'writable' name)+ (^'indexed' (sameline !'writable' name)+)?
+                                      ^'writable' (sameline !'but' !'or' !'reference' name)+
+                                      (sameline ^'but' (sameline !'or' !'reference' name)+)?
+                                      (sameline ^'or' (sameline !'reference' name)+)?
+                                      ^'reference' string+ ^'erased' string+ (^'function' (!'applied' !'plain' !'rootless' !'method' !'unsettable' name)?)? (^'applied' string+)? (^'plain' name)? (^'rootless' name (^'erased' name ^'in' kinds)?)?
+                                      (^'method' (sameline !'diag' name)+ ^'diag' name name)? (^'unsettable' name name name?)?
+-- `when TOPIC WORD… -> RESULT (at PLACE)?`: one decision of the engine's (TOPIC), the first line
+-- of the topic whose words all hold says. The topics, their words and results (lxc: whens[]):
+--   convert: is a value of one type (have) taken where another (want) is expected (solve.c)?
+--     words alike same pair bound; have|want optional parameter nominal function; want top
+--     concrete sealed (`kind … sealed`); covariant (a type of the `covariant` list); open (a type parameter in either type); want erasing (the first of an `erases` pair); have bottom; spread (a function of several parameters, the
+--     want's one a tuple as long); labels (two tuples as long, two elements at one place labeled differently).
+--     Results yes no unknown unwrap reaches parts (two functions as long: each parameter of
+--     the want's converts to have's, have's result to want's); elements (two types with as many
+--     arguments, each have's converts to the want's); adopts; erases (have's type, a parameter's
+--     constraint, conforms to the protocol of want's `erases` pair: yes; else not known).
+--   mismatch: a call none of whose candidates takes it, why (calls.c); words differ left dropped
+--     one missing extra labeled alone order nothing many several outermost (several, all of the
+--     outermost scope); the result a diag, at paren
+--     close argument callee, then `cheapest` where the line's callee is the call's best of those
+--     that fail (a diagnostic of one only whose labels are wrong, not one that lacks an argument).
+-- `MSF_WHY=1 msfdump …`: each line that decides, as it does (its file:line and text)
+rule when_decl -> node When = 'when' name (sameline !'->' name)* ^'->' name (sameline name)*
+-- `rank by unknown plain labels`: how a call's candidates are chosen and reported.
+-- `by` and the measures after it, in order: of the candidates that take the arguments, the first
+-- measure that tells them apart says (the fewer, the better); none: alike (a tie). Measures:
+-- `unknown`, its arguments that may convert, not known yet (the argument's type or the
+-- parameter's not known: a variable, one not made); `plain`, its parameters of a type
+-- variable of its own (a generic one's); `exact`, its arguments that convert to a type other than
+-- their own (into an optional: `x` where `T?` is); `literal`, its literal arguments of a type other
+-- than their literal's own (`literal int_lit "Int"`: `f(1)` of `f(_: Double)`; only when forced,
+-- nothing more to be known: a literal's default comes after the choices); `unapplied`, a
+-- function's value, not called (`a.count` of `var count` and `func count(where:)`);
+-- `specialized`, of two, the one a member of a type that reaches the other's (inherits it,
+-- conforms to it), not counted: compared (`Array`'s subscript over `Collection`'s); of two whole
+-- solutions: only forced, or where no argument of either is not known; `omitted`, its parameters
+-- no argument goes to (a default's, a variadic's: `Dictionary()` of `init()` and
+-- `init(dictionaryLiteral: …...)`); `avoided`, a candidate declared with one of the facts named after
+-- `by` in another `rank by` (an unavailable one) counts one; `unmet`, the type parameters of a
+-- candidate whose argument surely is a type that does not meet their bound (`S: Sequence` where
+-- an `Int?` is) counts each one; `shadowed`, of two candidates declared alike, the one of the module
+-- being compiled over an imported one (the imported one is hidden); `effectful`, its parameters of a
+-- function type that has an effect (throws, async: a closure that has none converts to either, so
+-- the one that asks for fewer is the more specific); `level`, a member of the other level than
+-- what it is looked up on: on a value one with the member step's `onvalue` fact (a static one),
+-- on a type one without it that is no function its `curried` fact names (an instance property:
+-- `static let size` over `var size` in a static method, `A.size`). `labels`: none
+-- taking the arguments' types, the one whose labels take them (reported). `results`: a candidate whose value (a
+-- call's result) does not convert to the type expected, when known, is none while another's does
+-- (`let r: String = f(…)`); when none's does, those that take the arguments (the conversion
+-- reported)
+-- `witness parameter alias nested inferred raw`: what a type has for an associated type of a
+-- protocol it conforms to, in order: its own type parameter of the name, its type alias of the
+-- name, its nested type of the name, what its members' signatures say (`func next() -> Int?` for
+-- `next() -> Element?`), its raw type (the first type it inherits, not a protocol, where a
+-- `conforms` rule made it inherit the protocol: `enum E: UInt8`'s `RawValue`), the protocol's
+-- default of it (`typed … default`: `Indices` of DefaultIndices<Self>, Self the type)
+rule witness_decl -> node Witness = 'witness' (sameline name)+
+-- `witnessed but operator_name`: a protocol's requirement a choice finds on a concrete type (not a
+-- type parameter, an existential) stands for the type's witness of it: the decision's declaration
+-- is that witness (one of the compiler's: the requirement, said so). `but`: not a requirement with
+-- one of those facts
+-- `conditional …`: conditional compilation (`#if`), which branch of a node is compiled. The
+-- words of a line say what the names and strings after them are:
+--   node IfConfig test Condition branches ElseIf Else   the node, the kind of its condition, the
+--     kinds of its other branches (each with its condition but the last); the node's kids not of
+--     those kinds, and not leaves, are its first branch's
+--   infix Infix prefix Prefix group Tuple call Postfix arguments Call   how a condition is made:
+--     `a && b`, `!a`, `(a)`, `os(macOS)` (a call: its name leaf, then its arguments' node)
+--   and '&&' or '||' not '!' true 'true' false 'false' at_least '>=' below '<'   its spellings
+--   value 'os' …: a call true when its argument is one of the values given for its name;
+--   version 'swift' …: one that compares (`>=5.9`) with the version given for its name;
+--   module 'canImport': one true when its argument (a module's name) can be imported;
+--   platform 'os': a value call whose value the target's platform gives when none is
+-- A name alone is a flag (`-D DEBUG`): true when given. A condition that asks what is not given
+-- is not known: its branch and the ones after it are all compiled, as when nothing is said
+rule conditional_decl -> node Conditional = 'conditional' (!next_declaration (name | string))+
+-- `interpolation String Interpolation via "StringInterpolation" append "appendInterpolation"
+-- literal "appendLiteral" init "stringInterpolation"`: a literal of the first kind with kids of
+-- the second is made otherwise than one without: each such kid is a call (its arguments a `call`
+-- rule's) of the member `append` of a value of its type's associated type `via`; its text, of
+-- `literal`; the literal itself, by its type's initializer labeled `init`
+-- (MsfSemaLiteralValue.interpolation, append_literal, init_target)
+rule interpolation_decl -> node InterpolationOf = 'interpolation' name name ^'via' string
+                                                  ^'append' string ^'literal' string ^'init' string
+-- `builder F in Func attribute Attribute body body result result if If loop For block Block expression "e"
+-- combine "c" optional "o" either "e" "first" "second" array "a" "Array" final "f"`: a node of
+-- the kinds with an attribute naming a type declared with fact F (a result builder) has a body
+-- (its field `body`) that is made by the type's static members (swiftc's result builder
+-- transform): each expression statement through `expression` (when the type has it), each `if`
+-- (a node of kind If: a condition, a block, maybe an else) through `either` labeled first and
+-- second (with no else: through `optional` of an optional of its block), each loop through
+-- `array` (of an array, the type named after it, of its block), each block's parts through
+-- `combine`, the whole through `final` (when the type has it), into the type in field `result`.
+-- `partial "p" "first" "accumulated" "next"`: where the type has p, a block's parts fold
+-- through it (`p(first: a)`, then `p(accumulated: so_far, next: b)`) instead of `combine`;
+-- `limited "l" Availability`: an `if` whose condition is a node of that kind has its block's
+-- value through l (where the type has it).
+-- `given Param`: a closure given to a parameter (a node of that kind) whose attribute names such
+-- a type (its signature's: a module's function's too) has its body made so, into its result. The
+-- words after each word say what it is
+rule builder_decl -> node Builder = 'builder' (!next_declaration (name | string))+
+rule witnessed_decl -> node Witnessed = 'witnessed' (sameline ^'but' (sameline name)+)?
+rule rank_decl -> node Rank = 'rank' (^'when' (sameline name)+
+                                     | (^'by' (sameline !'labels' !'results' name)+)?
+                                       (^'labels')? (^'results')?
+                                       (!next_declaration (name | ^'requirements' | ^'parameters'))*)
+-- `converts Binding value reports d values 'struct' 'enum'`: the expression in the field must be
+-- of the type its place expects (`expects`); one of a type declared with a `values` word (no
+-- other converts to it, it to no other) of another such type is reported ({name} its type,
+-- {other} the one expected). `except "CGFloat" "Double"`: types that convert to each other
+-- `constrains Func reports d`: a call of a function of the kind at the outermost scope, whose
+-- parameter is of one of its type parameters (`func h<T: P>(_ x: T)`): an argument of a known
+-- plain type (`converts`' values) that does not conform to the parameter's constraint, all of
+-- its extensions known, is reported ({name} the function, {other} the type, {third} the
+-- constraint)
+-- `conflicting d`: two sure arguments of plain types that differ, for parameters of one type
+-- parameter (`f<T>(_: T, _: T)` of an Int and a Double): d at the call ({name} the parameter,
+-- {other} and {third} the types)
+rule constrains_decl -> node Constrains = 'constrains' kinds ^'reports' name (^'conflicting' name)?
+-- `needs For sequence "Sequence" reports d`: the expression in the field, of a sure plain value
+-- type (`converts`' values; a literal: its own type), must conform to the protocol of the name,
+-- all its extensions known; else d ({name} its type, {other} the protocol)
+-- `when 'await'` / `unless 'await'`: only a node with (without) a word kid of those spellings
+rule needs_decl -> node Needs = 'needs' kinds name string ^'reports' name
+                                ((^'when' | ^'unless') string+)?
+-- `typedthrow Func, Init thrown throws except Do, Closure reports d "any Error"`: in a node of the
+-- kinds whose field (thrown) names a type, a call (not under a node of the `except` kinds) of a
+-- declaration of the kinds that throws another type: its own field's, or the string when it has
+-- the fact (throws) and no such field; not one of the `but` types (`Never`: it converts to all).
+-- {name} what it throws, {other} the type named. `infers 'throws'`: a node of an `effect`'s kinds
+-- (a closure) that does the effect with this word throws the string's type (`any Error`) when it
+-- names no type (`{ try f() }`); a function's value, a function type's: the field's type.
+-- `under f g`: a call at a place with one of these flags (`try? f()`: its error is handled) is not
+-- reported. `written f`: the fact of a declaration that has the field (`throws(E)`): where a
+-- declaration is known by its facts alone (a module's), its thrown type is not (it may be Never)
+rule typedthrow_decl -> node TypedThrow = 'typedthrow' kinds name name ^'except' kinds
+                                          ^'reports' name string (^'infers' string)?
+                                          (^'written' name)?
+                                          (^'under' (sameline !'but' name)+)?
+                                          (^'but' string+)?
+-- `unwrap d`: a value of the optional of the type expected (`Int?` for Int) is reported so. On a
+-- call step's kind (`converts Call call …`): each argument, to its parameter's type (the one
+-- candidate's, taking them in order)
+-- `converts Infix last with Assign …`: its last kid, of a node with a kid of that kind (`a = b`'s b);
+-- `first`: its first kid (not a word) (`c ? a : b`'s c);
+-- `alone`: its only kid (not a word): a body's one expression (`{ a }`, an implicit return);
+-- `operands`: an apply's two operands of plain value types, of different ones (a literal: its own
+-- when the other's type is none of its protocols'), none of its operator's candidates may take
+-- (`i + d`); {name} the operator, {other} and {third} their types; `forced`: what a chain's step of
+-- the kind follows (`z!`), a sure value of a plain value type, not optional ({name} its type);
+-- `ambiguous`: a call (a step of the kind) of the file's functions, more than one taking its
+-- arguments with the same parameters, of different results, its place expecting none ({name}
+-- the callee); `uninferred`: a call (a step of the kind, or the chain's last step when the
+-- name ends it: `Optional.none`) of a declaration whose type parameter nothing tells (`let a =
+-- f()` of `f<T>() -> T`), its result in the value of a declaration that has no written type
+-- ({name} the parameter); `joined`: the values of a node that passes on what
+-- it expects (`expects … outer`: `c ? a : b`'s a and b), when the first known gave them their
+-- type (not the place's), one that does not convert to it, reported at the first ({other} the
+-- first's type, {name} the one that does not convert; swapped when the first is the one);
+-- `void "Void" "()"`: expected types no plain value converts to (a closure's `-> Void`);
+-- `as "Bool"`: the type expected there, whatever the place says (a condition); `but "P" d`: a
+-- value whose type reaches P reported by d instead (`if n`: test for '!= 0');
+-- `unmet d` (of `operands`): an operator none of whose candidates takes the operands, some only
+-- lacking what the extension they are members of requires of a type parameter (`a == b` of two
+-- `K?`, K no Equatable): d at the operator ({name} it, {other} the type, {third} the protocol);
+-- `unless f` (of `uninferred`): a call of a declaration with fact f is not reported: the call tells its
+-- parameter itself (`type(of:)`'s result)
+-- `in Func`: only a node right under one of the kinds; `keys "AnyHashable"`: of a `mixed with` rule, the
+-- type the keys of the pairs take where they have no one type ({name} the keys', {other} the values')
+-- `top "Any" "AnyObject" "AnyHashable"`: the types every value converts to (`when convert want
+-- top`); a place expecting one reports nothing
+rule top_decl -> node Top = 'top' string+
+-- `bottom "Never"`: the types a value of converts to every type (`when convert have bottom`)
+rule bottom_decl -> node Bottom = 'bottom' string+
+-- `covariant "Array" "Set" "Dictionary"`: the generic types whose value converts to the same type
+-- of other arguments where its arguments convert (`when convert … covariant`); any other type's
+-- arguments must be the same (`when convert … -> arguments`)
+rule covariant_decl -> node Covariant = 'covariant' string+
+-- `erases "AnyHashable" "Hashable"`: pairs: a type (the first) a value converts to when its type
+-- conforms to the protocol (the second) (`when convert want erasing -> erases`; otherwise not known:
+-- not every conformance is known)
+rule erases_decl -> node Erases = 'erases' string+
+-- `bridges [implicit] "Error" "NSError"`: pairs: where a value is cast (`succeeds`), one of a type
+-- that reaches the first is the second; with `implicit`, converts implicitly too (toll-free bridge)
+rule bridges_decl -> node Bridges = 'bridges' ^'implicit'? string+
+-- `interconverts "CGFloat" "Double"`: symmetric pairs of value types that implicitly convert
+rule interconverts_decl -> node Interconverts = 'interconverts' string+
+-- `succeeds Cast 'as' '?' [unwrap] reports d`: a node of the kind whose word kids are all of these
+-- (`x as? T`), the other operand of the apply it is in (x) of a type that surely converts to its
+-- own (a `when convert` yes, a `bridges` pair), not both of `covariant` types (`[1] as? [Int]`:
+-- elements cast one by one): d at its first word ({name} x's type, {other} its). With `unwrap`,
+-- x is one optional deeper than its target and what it wraps converts directly (`x as! T`)
+rule succeeds_decl -> node Succeeds = 'succeeds' kinds string+ ^'unwrap'? ^'reports' name
+-- `closures Closure [captures a_binding instance_func but static_member]`: a node of the kind is a
+-- function's value; `captures`: the facts of declarations a reference inside a closure captures
+-- (none of `but`)
+rule closures_decl -> node Closures = 'closures' (!'captures' kinds (^'captures' (sameline !'but' name)+ (sameline ^'but' (sameline name)+)?)?
+                                                  | ^'captures' (sameline !'but' name)+ (sameline ^'but' (sameline name)+)?)
+-- `bounds Requirement unless '=='`: a node of the kind in a scope whose first kid names a type
+-- parameter, unqualified (`where T: Collection`), gives it its last kid's type as a constraint
+-- there: of its own scope's (two that differ: none), and in a scope around where its members
+-- are looked up, beside its own (`extension Pair where Base: Collection`: Base's members
+-- Sequence's and Collection's); not one with a token spelled as one of `unless`'s (`where T ==
+-- Int`)
+rule bounds_decl -> node Bounds = 'bounds' kinds (^'unless' string+)?
+-- `equates Requirement '=='`: a node of the kind with a token spelled as one of the strings
+-- (`where L.Output == Bool`, `associatedtype Element where Self.Element == Self.Iterator.Element`)
+-- says its first kid's type and its last kid's are one, in its scope: a type that names one
+-- side is the other (`l.out`, an `L.Output`: a Bool); a candidate of a scope whose requirement
+-- does not hold where it is used is none (`extension Collection where SubSequence ==
+-- Slice<Self>`, on a Collection whose SubSequence is not)
+rule equates_decl -> node Equates = 'equates' kinds string+
+-- `write optional '?' metatype '.Type' …`: how a message writes a type and a name with its labels,
+-- each word its marks: `optional` after a type, per optional; `metatype` after a type itself;
+-- `arguments` around and between a type's arguments (`Set<Int>`), `sugared` a `type … named`
+-- one's (`[Int]`); `existential` before an argument that is an existential; `list` around and
+-- between a tuple's elements and a function's parameters (and around a function that is
+-- optional); `label` after an element's label; `result` before a function's result;
+-- `unlabeled` for no label; `compound` around a name's labels and after each (`f(a:_:)`);
+-- `quoted` around a label in a list (`'x'`), `numbered` before a place without one (`#2`),
+-- `items` between those, `variadic` after a function's parameter that takes many (`Int...`);
+-- `aka` around the type a type is, written by another name where it is found (an alias's, a
+-- member of a type: `IntStyle<Int>.Input`), when they differ: after that name and the message's
+-- quote around it (`'IntStyle<Int>.Input' (aka 'Int')`); `convention` before a function type that is
+-- not the default's, `@convention(c) (Int) -> Int`: the attribute's mark, then (with the kind's word
+-- from `type … convention`'s) around it
+rule write_decl -> node Write = 'write' write_mark+
+rule write_mark -> node WriteMark = name string+
+-- `pointer InOut "UnsafeMutablePointer" … elements "Array"`: an argument of the kind (`&x`) where
+-- a pointer of the types is: of x's type as its argument (a raw one: of any); `elements`: x of one of
+-- these types, a pointer of its element; `readonly "UnsafePointer" …`: such an x, not of the kind
+-- (no `&`), where a pointer of these types is: a pointer of its element too; `text "String" "CChar"
+-- …`: a value of the first type where a `readonly` pointer of one of the others (or a raw one) is
+-- `contested` (of `uninferred`): a call that more than one candidate takes, whatever their
+-- ranking, tells its first parameter only
+-- `anchored`: of a rule with a `with` kid, a function value's effect diagnostic (`effect …
+-- reports`) goes at that kid's word (`=` of `v = f`), not at the value
+-- `parameters`: a type parameter where it is declared is as sure as the `values` types
+-- `of KeyPath d`: a value of a node of the kind (as it is written, through `through` nodes) that
+-- does not convert is d instead (`let a: Int = \S.x`: swiftc's own words for a key path)
+rule converts_decl -> node Converts = 'converts' kinds name (^'with' name)? (^'in' kinds)? ^'reports' name
+                                     (^'unwrap' name)?
+                                     ^'values' string+ (^'except' string+)? (^'pairs' string+)?
+                                     (^'void' string+)? (^'as' string)? (^'but' string name)?
+                                     (^'throwing' name)? (^'arguments' name)?
+                                     (^'pointer' name string+ (^'elements' string+)? (^'readonly' string+)?
+                                       (^'text' string+)?)?
+                                     (^'dynamic' string string+)? (^'unfit' name)? (^'unmet' name)?
+                                     (^'coerce' string name)? (^'keys' string)? (^'anchored')?
+                                     (^'contested')? (^'unless' name)? (^'parameters')? (^'of' name name)?
+-- `arguments GenericArgs`: a node whose kids are the arguments of the type it is in (`Box<Int>`:
+-- Box's are Int; `[T]` and `[K: V]`, a `type` rule's named types, take their kids as theirs).
+-- `reports d`: an argument that does not conform to a protocol its parameter is constrained to
+-- (`L<Int, Void>` of `class L<O, F: Error>`): d at the type ({name} the argument, {other} the
+-- protocol)
+rule arguments_decl -> node Arguments = 'arguments' kinds (^'reports' name)?
+
+-- ── Calls ──
+-- `signature Func params Param label default d variadic v inout i closure c escaping e unknown u`:
+-- what a declaration of the node takes: the kids of kind Param of its field params, each
+-- labeled by its leaf in the field label (none when that is no name: `_`). A parameter with
+-- fact d has a default; v takes many; i is inout; c takes a closure, e keeps it, u: not known
+-- what it does with `self` (`Task`'s `operation`); `byname b`: a parameter of fact b is passed by
+-- name, its argument a value of its function's result (Swift's `@autoclosure () -> Bool` takes
+-- a Bool); `collected l`: a parameter of fact l is, where its function's body uses it, an array
+-- of what is written (`xs: Int...`; not a pack's `repeat each T`). `twice name`: labeled only
+-- when it has a kid in
+-- field name too (`subscript(i: Int)` takes `a[1]`, `subscript(at i: Int)` `a[at: 1]`). `any`: a
+-- kid of another kind is one too, unlabeled, its type itself (`case pair(Int, b: String)`)
+rule signature_decl -> node Signature = 'signature' kinds name name name ^'any'? (^'twice' name)? (^'default' name)?
+                                        (^'variadic' name)? (^'inout' name)? (^'closure' name)?
+                                        (^'escaping' name)? (^'unknown' name)? (^'byname' name)?
+                                        (^'collected' name)? ^'opaque'?
+-- `call Call Arg label`: a call's arguments, its kids of kind Arg labeled by their leaf in the
+-- field label. `unlabeled CaseLabel, CaseCondition`: in a chain right under a node of those
+-- kinds (a pattern: `case .u(let r, _)`), an argument with no label takes a parameter of any
+-- `within BindingPattern, Tuple`: a chain under such nodes under one of those kinds counts too
+-- (`case let .rect(w, h)`, `case (.hp(let a), .hp(let b))`)
+-- `hidden "_"`: an argument whose label begins so is one the declarations at hand may leave out
+-- (an interface that lists no such name): a call with one is never reported as not taken
+rule call_decl -> node CallArgs = 'call' kinds name name (^'unlabeled' kinds (^'within' kinds)?)? (^'hidden' string)?
+-- `trailing Trailing LabeledClosure label forward`: trailing closures, the node's kids: the first
+-- with no label, one of kind LabeledClosure labeled by its leaf in the field label. `forward`:
+-- the first one with no label goes to the first parameter left, past one with a default when a
+-- later one has none (SE-0286); else to the next one
+rule trailing_decl -> node TrailingArgs = 'trailing' kinds name name ^'forward'?
+-- (`step Trailing trailing`: a call by its trailing closures; right after a call, part of it)
+
+-- ── Kinds of types, what they may inherit ──
+-- `kind TypeDecl 'struct' 'class' 'enum' 'actor' 'protocol' final 'final'`: a type's kind is the
+-- word of those it is declared with; it is final when one of its tokens before it is spelled so.
+-- `sealed 'struct' 'enum'`: no type inherits a type of those kinds (`when convert want sealed`)
+rule kind_decl -> node KindRule = 'kind' kinds string+ (^'final' string+)? (^'sealed' string+)?
+-- `inherits 'struct' from 'struct' 'enum' diag d`: a type of a kind (`extension`: an extension,
+-- of a type of the kinds that follow, any when none) that inherits a type of those kinds
+-- (`final`: a final one; `named "N"`: the name N) is reported at its name (`past K…`: at the
+-- token past its leading kids of those kinds); {name}: what it inherits. Only when all a file
+-- imports is known (msf_sema_bind's closed)
+rule inherits_decl -> node InheritsRule = 'inherits' (^'extension')? string* ^'from'
+                                          (^'final' | ^'named' string | string+) ^'diag' name
+                                          (^'past' kinds)?
+
+
+
+-- ── Names found nowhere ──
+-- `unfound TypeAnnotation, Type diag d except "Any"`: a name the walk takes as a reference that no
+-- lookup finds (not in the file, its module or what it imports), its leaf a kid of a node of
+-- those kinds (`any`: of any kind), is reported at it ({name}), but for the spellings after
+-- except (`"_*"`: a prefix); with no diag it is not; `unless f g`: not where flag f or g is (noted as not
+-- known). The first rule of its leaf's kind (or `any`) says. Only when all a file imports is
+-- known (msf_sema_bind's closed)
+-- `unfound Import diag d modules`: reported when the modules there are are all known
+-- (MSF_SEMA_KNOWN_MODULES: an import of one none is, is of none), not only the file's imports
+-- `own D` (with `modules`): a name of the node that is the file's own module (`import Foundation` in
+-- a file of Foundation) is the diag D ({file} the file, {other} the module), not looked up
+rule unfound_decl -> node Unfound = 'unfound' kinds (^'diag' name)? ^'modules'? (^'own' name)?
+                                    (^'unless' (!'except' name)+)? (^'except' string+)?
+
+-- ── Names a declaration brings along ──
+-- `twins Var "$" "_" when Attribute`: each name a node of the kind declares (with a kid of kind
+-- Attribute) has twins, the name with each prefix, declared where it is (a property wrapper's
+-- `$x`, `_x`). The twin's type: the type the `when` kid names (`@Box<Int> var x`: Box<Int>);
+-- `value "m"`: that type's member m holds the declaration's value, so its arguments not written
+-- are the ones that make m the declaration's type (`@Box var x: Int`: Box<Int>); a type with no
+-- member m holds it as the parameter of an initializer labeled m (`init(m: Value)`); `member "m"`:
+-- the twin is that member of that type instead of the type itself. A declaration of another
+-- file keeps what it needs of the kid (MsfDecl.attributes), its twins and it are typed there
+-- the same way
+rule twins_decl -> node Twins = 'twins' kinds string+ (^'when' name (^'value' string)?
+                                                       (^'member' string)?)?
+-- `conforms TypeDecl 'enum' when inherits "RawRepresentable"`: a type declared with the word
+-- that inherits anything inherits the type of the name too (a raw value's enum)
+rule conforms_decl -> node Conforms = 'conforms' kinds string ^'when' ^'inherits' string
+
+-- ── What a conformance requires ──
+-- `requirements 'protocol' in "Swift" raw 'enum' optional 'optional' diag d e`: a type that
+-- inherits a type of the kind (a protocol of any module; `in`: the standard library's names) must
+-- have, itself, in its extensions, what it inherits (not the first one not of the kind of a type
+-- of a `raw` kind: an enum's raw type) or the protocol's extensions, a member of the
+-- name of each of the protocol's functions (with its labels; a result written as a plain
+-- type, that type) and of its other members but its types (a requirement whose words before
+-- has the `optional` fact need not be met). Not met: d ({name} the type,
+-- {other} the protocol); a function whose one member of the name and number of parameters has
+-- other labels: e at it ({name} it with its labels, {other} the protocol, {third} what is
+-- required). A type unmet by a requirement that has the `operator` fact is named with its parameters
+-- (`G<T>`: swiftc prints the operator's signature), by any other, plainly. The facts after `optional`'s are requirements it does not check either. Only when the
+-- members are all known (msf_sema_bind's MSF_SEMA_KNOWN_MEMBERS)
+rule requirements_decl -> node Requirements = 'requirements' string ^'in' string* ^'raw' string+
+                                              ^'optional' (!'operator' !'diag' name)+ (^'operator' name)?
+                                              ^'diag' name name (^'primary' name)?
+                                              (^'refine' name)? (^'nearmiss' name (^'but' name)?)?
+-- `synthesizes "Equatable" "Hashable" in 'struct' 'enum' unless raw`: what the protocols require is
+-- made by the compiler for a type of those kinds (a requirement of them needs no witness);
+-- `when raw`/`unless raw`: its first inherited type is (not) one of another kind than the
+-- requirements' (an enum's raw type); `unless has EnumElement TupleType`: not when a node of the
+-- first kind in it has a kid of the second (a case with associated values); `only "hashValue"`:
+-- those requirements, not all; `members`: only when no member's type is known not to conform to
+-- the protocol (`membertypes`); `implied`: a type of those kinds (where the rest holds) conforms
+-- to the protocols without writing them (an enum with no associated values: Equatable);
+-- `with F`: only a type whose declaration has the fact F (`@globalActor struct G`: GlobalActor)
+rule synthesizes_decl -> node Synthesizes = 'synthesizes' string+ ^'in' string+
+                                            (^'when' ^'raw' | ^'unless' (^'raw' | ^'has' name name))?
+                                            (^'only' string+)? (^'with' name)? ^'members'? ^'implied'?
+-- `explicit "Equatable" "Hashable" in 'struct'`: a type of those kinds that a module of the
+-- universe declares conforms to those protocols only as a declaration or an extension of a module
+-- says (none is made for it, as `Sendable` is for a struct): where all the modules a compile loads
+-- are known (msf_sema_bind's MSF_SEMA_KNOWN_MEMBERS), one none says is a protocol it does not conform to
+rule explicit_decl -> node Explicit = 'explicit' string+ ^'in' string+
+-- `suppression Inverse "Copyable" in inheritance 'struct' diag d`: a type of the kind with type
+-- parameters has the capability (`~Copyable` takes it away) unless a node of the kind in its
+-- field `in` suppresses it (`struct S<T>: ~Copyable`); a stored property or a case's argument
+-- (`membertypes`) written as one of its parameters (optional or not) that a bound suppresses
+-- (`T: ~Copyable`, `where T: ~Copyable`) is reported by d at the member's name ({name} it, {other}
+-- the type, {third} its type as written)
+rule suppression_decl -> node Suppression = 'suppression' name string ^'in' name string+ ^'diag' name
+-- `membertypes stored annotated but computed exempt in members by type cases EnumElement params
+-- never function`: the types a type's members have, for a `members` synthesis: of each member
+-- (a kid of its kid in field `in`, or a kid's kid) with the facts (none of the `but` ones), the
+-- type in field `by`; of each node of the `cases` kind (not in a type in it), each element of the
+-- tuple type in its field. `never function`: a function type conforms to no protocol (`tuple`:
+-- nor a tuple type); an optional or a type with arguments conforms as its declarations say
+-- (`extension Array: Equatable where Element: Equatable`: when its arguments do). `structural
+-- "Sendable"`: to these a tuple conforms as its elements do, a function type as its `concurrent`
+-- attribute says (`@Sendable () -> Void`: MsfSemaTy.concurrent)
+rule membertypes_decl -> node MemberTypes = 'membertypes' (sameline !'but' !'in' name)+
+                                            (sameline ^'but' (sameline !'in' name)+)?
+                                            ^'in' name ^'by' name ^'cases' name name
+                                            (^'never' ^'function' ^'tuple'?)? (^'structural' string+)?
+                                            (^'self_conforms' string+)?
+-- `rawtype EnumElement params [value raw] literal "ExpressibleByIntegerLiteral"… equatable "Equatable" diag a b c d`:
+-- the raw type of a type of a `requirements … raw` kind (its first inherited type, when it is a
+-- known type, not a protocol) must conform to one of the `literal` protocols (not: a at it, {name}
+-- the raw type); a node of the first kind with a kid in the field (a case with arguments): d at
+-- it; not literal, not `equatable` or with arguments: b at the raw type ({name} the type, {other}
+-- the raw type); not `equatable`: c at it ({name} the raw type). With `value F`, a kid in field F
+-- of the element expects the enclosing raw type. Only what is known to conform or not (a
+-- conformance not known is not no)
+rule rawtype_decl -> node RawType = 'rawtype' name name (^'value' name)? ^'literal' string+ ^'equatable' string
+                                    ^'diag' name name name name
+-- `typevalue a_type within Collection, Pair, Tuple in Initializer, Call… diag d`: a name (a leaf
+-- the walk takes) every target of which has the fact (a type's declaration) used as a value: it, or
+-- the outermost node around it of the `within` kinds (`[Int]`, `[K: V]`, `([Int])`), a kid of a
+-- node of an `in` kind (where a value goes), not a chain's first kid with a step after it
+-- (`Int.self`, `Int(…)`): d at it, once
+-- `holds rethrown tried but handled caught`: a flag of a call (`check calls`): a node under its
+-- arguments (its parentheses' and its trailing closures') has flag `tried`, neither `handled`
+-- nor `caught` (a closure given to a `rethrows` function that throws). `direct`: past a node that
+-- stops `has` (`reset`: a closure) only when that node is an argument itself (a call's argument's
+-- value, through `through` kinds; a trailing closure): `f { try g() }`, not `f { h { try g() } }`
+rule holds_decl -> node Holds = 'holds' name name ^'but' (sameline !'direct' name)+ ^'direct'?
+-- `effect … words 'throws' 'rethrows' declared throws rethrows reports d "throws"`: a function type
+-- written with one of the words (before its arrow), or of a declaration with one of the `declared`
+-- facts, has the effect (MsfSemaTy.effects: bit e, the e-th `effect` rule); a function that has an
+-- effect where a function type that has not is expected: d at it, {name} its type, {other} the type.
+-- `reports d "async" where convert_argument otherwise d2`: a function value (not a closure) in a
+-- place whose `converts` rule reports `convert_argument` has d, in any other d2
+rule effect_decl -> node Effect = 'effect' kinds (sameline !'but' !'words' name)+
+                                  (^'but' (sameline !'words' name)+)? ^'words' string+
+                                  (^'declared' (sameline !'reports' name)+)?
+                                  ^'reports' name string (^'where' name ^'otherwise' name)?
+rule typevalue_decl -> node TypeValue = 'typevalue' name ^'within' kinds ^'in' kinds ^'diag' name
+
+rule memberwise_decl -> node Memberwise = 'memberwise' string+ name ^'but' (sameline !'unless' name)+
+                                          ^'unless' (!'skip' name)+ ^'skip' (sameline name)+
+                                          (^'default' (sameline name)+)+ (^'empty' string+)?
+                                          (^'alongside' string+)?
+                                          ^'diag' name (^'redeclared' name name?)?
+rule stored_decl -> node Stored = 'stored' name ^'type' name ^'value' name ^'unless' name
+-- `memberwise 'struct' stored but static computed unless wrapped skip let_before valued default
+-- valued default var_before optional empty 'class' diag d`: a type of one of the kinds with no
+-- initializer (the `initializers` rule's fact) in its declaration has one taking its stored
+-- properties (fact `stored`, none of the `but` ones) in order, each labeled by its name: not one
+-- with all of the `skip` facts; with a default when it has all of a `default` line's. Not known
+-- when a member has an `unless` fact (a wrapper's initializer). A type of an `empty` kind (with no
+-- superclass) has `init()` when all of them have a default; one of an `alongside` kind has it too,
+-- beside the one taking the properties (a call with no argument is taken by both). A call of the type that none of its
+-- initializers takes: as a call of the one (`mismatch`), else d at the type's name. `redeclared
+-- d2`: an initializer of an extension of a type of the kinds taking what its one taking the
+-- properties takes (their labels, their types): d2 at it ({name} its name with its labels); a
+-- second d3: one of no parameters where the type has `init()` (no property, or all with a
+-- default and of an `alongside` kind), d3 at it
+
+
+-- ── Facts, flags and checks ──
+-- `fact throws 'throws' thrown`: a node has the fact when it has a kid of one token spelled as
+-- one of the words, or a kid in one of the fields; or a word before it (from the node its scope
+-- holds) is spelled as one of the `before` words (`before '@' capital`: the attributes before a
+-- declaration, not one in its type); `words`: a word of it or before it (`'@'
+-- capital`: and a name with a capital first letter after it); `in type 'set'`: a word of its kid in the field
+-- (`tail`: its last words are these, in order: `in value tail '(' 'rawValue' ':' '0' ')'`;
+-- `own`: a word of the type itself, not of a type in it, an optional's what it wraps: `in type own
+-- 'throws'` of `h: (() throws -> Void)?`, not of `h: (() throws -> Void) -> Int`)
+-- (`ends`: ends with one); `has g h but k in members`: a kid (or a kid's kid) of it (of its kid in
+-- the field) has facts g and h, not k. `is Func`: only a node of the kinds, and with one of the
+-- others when there are. `operator`: a declaration whose name is an operator (`==`).
+-- `conforms "Sendable"`: a declaration whose type (known, one) is a type that one of its
+-- declarations (an extension's too; `unless f`: not one with fact f, `@available(*, unavailable)
+-- extension NSString: Sendable`) says inherits one of those (for `check decls`); `structural`: an
+-- optional as what it wraps, a tuple as its elements, a generic type's arguments too (`[T]`:
+-- T's); without it, not an optional, a tuple, or one with arguments. `of 'protocol'`: a
+-- node that declares or extends a type declared with one of the words. `alone Tuple`: the only kid
+-- (not a word) of a node of the kinds (`but first FunctionType`: not when that node is the first
+-- kid not a leaf of one of those: a function's parameters). `is AvailabilityArg target newer`:
+-- the node's first word is the name of what the file is compiled for (`macOS`: MsfSemaTarget), and
+-- (`newer`) the version written after it (`macOS 99`; `introduced: 99` past its colon) is past
+-- the target's, (`reached`) is the target's or before it. `lacks "Sendable"`: a declaration of the
+-- file whose type (known, one; a function's: its value's) is known not to conform to one of those
+-- (for `check decls` and `check refs`): a function type, a tuple as `membertypes` says, an optional
+-- or a type with arguments where its declarations require them to conform (`[() -> Void]`), a
+-- `top` type, a named type as its declarations say (`synthesizes … implied`: as its members do;
+-- `explicit`); `unless g`: a type one of whose declarations has fact g is not known (`@MainActor
+-- class`). A
+-- declaration has its node's facts; a module keeps them. At most 255
+rule fact_decl -> node Fact = 'fact' name (string | ^'is' kinds
+                                           | ^'before' string+ | ^'operator'
+                                           | (^'concurrent' | ^'placed') ((^'by' | ^'unless') name)?
+                                             (^'without' string+)?
+                                           | ^'conforms' string+ (^'unless' name)? ^'structural'?
+                                           | ^'lacks' string+ (^'unless' name)?
+                                           | ^'of' string+
+                                           | ^'alone' kinds (^'but' ^'first' kinds)?
+                                           | ^'words' string+ | fact_in | fact_attributed
+                                           | fact_has | fact_last | fact_around | fact_inherits | fact_but
+                                           | !next_declaration name)+
+rule fact_attributed -> node FactAttributed = 'attributed' name (sameline !'but' !'in' !'has' !'around' !'inherits' !'last' !'before' !'words' !'conforms' !'lacks' !'of' !'alone' name)+
+rule fact_in -> node FactIn = 'in' name (^'ends' | ^'tail' | ^'own' | ^'typed' ^'optional'?)? string+
+-- `concurrent`: a closure the solver found where a function type whose value may run
+-- concurrently is (MsfSemaTy.concurrent: a parameter's `@Sendable () -> Void`, `Task { … }`);
+-- `by g`: one a declaration that has fact g placed so (its callee's parameter); `unless g`: one no
+-- such declaration did (`let f: @Sendable () -> Void = { … }` too); one placed by a declaration not
+-- known has neither. `placed`: a closure the solver found where any function type is (`by`,
+-- `unless` as `concurrent`'s). `without 'async'`: that function type has none of the effects of
+-- the words (its effects known: written, or its declaration's)
+-- `around g`: the nearest type declaration or extension around it has fact g (a member of an
+-- `actor`, of a `@MainActor` type)
+-- `but g h`: not when the node has fact g or h (`fact computed accessors but observed`)
+rule fact_but -> node FactBut = 'but' (sameline name)+
+rule fact_around -> node FactAround = 'around' (sameline name)+
+-- `inherits g`: a type declaration or extension one of whose type's declarations or extensions
+-- has fact g, or inherits a type that does, on and on (a module's by its facts); one of those
+-- types not found counts as having it (not known: `class V: UIViewController` of an SDK not read);
+-- `known`: only what is known to have it (one not found: not); `own`: only the type's own
+-- declarations and extensions; `super 'class'`: only its superclasses of those kinds; `native`:
+-- skip foreign modules
+rule fact_inherits -> node FactInherits = 'inherits' (sameline !'known' !'own' !'super' !'native' name)+ (sameline ^'known')? (sameline (^'own' | ^'super' string+))? (sameline ^'native')?
+-- `last g in body`: its last kid (of its kid in the field) has fact g
+rule fact_last -> node FactLast = 'last' (sameline !'in' name)+ (sameline ^'in' name)?
+rule fact_has -> node FactHas = 'has' (sameline !'but' !'in' !'attributed' name)+
+                                (sameline ^'but' (sameline !'in' !'attributed' name)+)? (sameline ^'in' name)?
+-- `relation contains value_type through stored but computed in members by type`: from a type
+-- declaration with the facts (none of the `but` ones; a name the file declares once) to the types
+-- its members (a kid of its kid in field `in`, or a kid's kid) with the `through` facts (none of
+-- those `but`) name in field `by`: a type the file declares, by one name; each kid of a tuple of
+-- them (a case's `(Int, Y<Y>)`), what one kid wraps (`O?`). One with arguments, only itself: with
+-- its own parameters an edge, with others an infinite size (`X<X>` in `X<T>`); not where a
+-- parameter of its own hides the name (`struct C<C> { var c: C }`)
+rule relation_decl -> node Relation = 'relation' name (sameline !'but' !'through' name)*
+                                      (sameline ^'but' (sameline !'through' name)+)?
+                                      ^'through' (sameline !'but' !'in' name)+
+                                      (sameline ^'but' (sameline !'in' name)+)? ^'in' name
+                                      ^'by' name
+-- `context tried in Try body when '?' Catch`: a flag a place has under a node of the kinds (any
+-- node with no `in`; in the kid in that field, when one is named; `after f`: only above the
+-- node of flag f; `except K`: not when the place is in its kid of any excluded kind), when the node has a kid of one token spelled as one of the `when` words or
+-- a kid of one of its kinds, or has one of the facts, or (`of`) declares or extends a type
+-- declared with one of the words, or one with type parameters (`of generic`); `kept`: a closure
+-- that escapes (kept, or given to a parameter that keeps it), `kept_unknown`: not known where
+-- it goes; no `when`: always. `preceded` (where the field goes): the node is met by a kid of the
+-- node before the one the place is in, not by itself (`context checked in Block preceded when
+-- guarded`: the statements after a `guard`). `version FACT` compares a child's version to the
+-- reference's required version. `from FIELD` starts at that field; `via FACT` visits children
+-- with that fact before looking for the version. The nearest match sets the flag.
+rule context_decl -> node Context = 'context' name (^'in' kinds)?
+                                    (!'when' !'after' !'except' !'version' !next_declaration name)?
+                                    (^'after' name)? (^'except' kinds)?
+                                    (^'version' name (^'from' name)? (^'via' name)?)?
+                                    context_when?
+rule context_when -> node ContextWhen = 'when' (!next_declaration (string | ^'of' (string | name)
+                                                                    | name))+
+-- `reset Func, Closure for f g`: flags f and g pass in from around no node of the kinds (its own
+-- rules still apply); no `for`: no flag does. `reset once f g`: once one of them is set, none
+-- of them is farther out
+rule reset_decl -> node Reset = 'reset' (^'once' (sameline !'for' name)+ | kinds)
+                              (^'for' (sameline name)+)?
+-- `check calls throws but rethrows`, then lines `tried handled -> none`, `tried -> d at tried`:
+-- at a call (`refs`: a reference; `decls`: a declaration) every target of whose (its callee's;
+-- a declaration's: itself) has the facts (none the `but` ones; none when one is not known), the
+-- first line all whose flags the place has and whose facts the subject has (and `inside f`, `outside f`: whose target is
+-- declared in the node of flag f, not in it) says the diagnostic (`none`: none; {name}: the
+-- name; `other f`: {other} what the node of flag f declares, `other f kind`: its type's kind
+-- word; `other kind`: the declaration's own type's), at the name, or at the `at` flag's node.
+-- `of 'class'`: every target a member of a type declared with one of the words. `uses`: every
+-- reference, after a dot too (`refs`: those the walk takes, a bare name). A line's `elsewhere`:
+-- every target in another file of the module (and all the file imports known); `member`: every target a type's member; `top`: every target an outermost (file/module) declaration.
+-- `decls`' `unused`, `unread`, `unwritten`: what its references do; `together`: every declaration
+-- its maker makes too (`var a = 1, b = 2`: `let` for both or neither); `alone`: its maker makes it
+-- only. `enclosing`: the type its target is a member of is declared around it. `script`: the file is its module's main one, of top-level code (MSF_SEMA_SCRIPT). `strict`: concurrency is checked completely (MSF_SEMA_STRICT: swiftc's -strict-concurrency=complete). `enforced`: strict checks enforced as errors (MSF_SEMA_ENFORCED). `first f` (`check refs`): no reference to its target is before it in the node of flag f (once a closure: swiftc's capture). `at target`: at the token of its target's declaration (one of the file), once a declaration for the check's lines that say so. `changed` (`check refs`): a write changes the reference (`n = 1`, `n += 1`, `n.x = 1` of a struct; `writes`); `unchanged`: surely none does (one a write may change, not known: neither). `other
+-- text f`: {other} the text of the declaration's kid in field f (past its words: `-> Int`'s
+-- `Int`); `at end f`: at the last token of that kid. `labels`: {name} a function's with its labels (`f()`, `g(a:)`; all unlabeled: `h`, not
+-- an initializer: `init(_:)`; `write compound`).
+-- `check calls named "f"`: every target of one of the names. `kinds 'class'`: a line's `alike`,
+-- `sub`, `super` are what the types of the call's first two arguments whose parameters are a type
+-- parameter or a metatype (`T`; `U.Type`: the type a `B.self` is) are to each other, as solved:
+-- the same type; the second's declaration inherits the first's
+-- (or is it, other arguments for the first's own parameters: `Box<K, V>` to `Box<AnyObject,
+-- AnyObject>`), each declared with one of the `kinds` words; the first's inherits the second's,
+-- which has no arguments. `types`: {name} the first type, {other} the second
+-- `check cycles r`: `on`, each member making an edge of relation r on a cycle ({name} its
+-- type); `reaching`, each type not on one that reaches one; `on whole`: each type on a cycle,
+-- once, at its name.
+-- `check cycles r`: a line `on`: each member making an edge of relation r on a cycle, at it;
+-- `on whole`: each type on a cycle, once, at its name; `reaching`: each type not on a cycle
+-- that reaches one, or holds itself with other arguments, at its name ({name} the type with its
+-- parameters, `X<T>`)
+-- `check levels Default params result`: each node with a kid in one of the fields (its facts
+-- the subject's), and the names under those kids (not under a node of the kind: a default
+-- value) that name a type of the file or its module: of their levels (`levels`: their own and
+-- those of the types around them), the narrowest (of two alike the first, the fields in their
+-- order), when it is narrower than the node's own. A line's `field f`: that narrowest is
+-- under the kid in field f; `written`: the node has a level of its own (one of the levels'
+-- facts); `inferred`: none of the fields, the type its declaration has (known: `let x = T()`),
+-- {name} that type. {other}: `other level`, the node's level word (its own, else that of the
+-- types around it); `other needed`, the word of the level it needs; `other uses`, its own
+-- level's `uses` word; `name needed`: {name} the needed one's word; `third level`: {third} its
+-- own level's word. `other owner`: the type its target is a member of; `third path f`: the
+-- path (`C.N`) of the type the node of flag f declares. {third}: the narrowest's
+-- `uses` word
+rule check_decl -> node Check = 'check' (^'calls' | ^'refs' | ^'uses' | ^'decls' | ^'cycles' | ^'nodes'
+                                         | ^'levels' | ^'writes')
+                                (sameline !'but' !'of' !'named' !'kinds' name)*
+                                (sameline ^'but' (sameline !'of' !'named' !'kinds' name)+)?
+                                (sameline ^'of' (sameline string)+)? (sameline ^'named' (sameline string)+)?
+                                (sameline ^'kinds' (sameline string)+)?
+                                clause+
+rule clause -> node Clause = (!next_declaration !'->' !'but' name)*
+                             (^'but' (!'->' name)+)? ^'->' name
+                             (sameline ^'at' (sameline !'other' (name | string))+)?
+                             (sameline ^'other' (sameline !'labels' name)+)?
+                             (sameline ^'labels')?
+                             (sameline ^'name' ^'needed')? (sameline ^'third' ^'level')?
+                             (sameline ^'third' ^'path' name)?
+                             (sameline ^'third' ^'said')? (sameline ^'types')?
+-- `fileonly p q but s`: a declaration with one of the facts (none of the `but` ones) is seen from
+-- its own file only (all of a module's files when they are compiled as one: MSF_SEMA_ONE_SOURCE): a
+-- lookup that finds it from another file goes on past it, and keeps it only when nothing else is
+-- found (then a check says it is inaccessible)
+-- `own Import diag d`: a name of a node of the kind that names the file's own module
+-- (`import Foundation` in a file of Foundation): d at it ({other} the module, {file} the file);
+-- not where a flag after unless is
+-- `again "Sendable" diag w`, `again diag e`: a type (or an extension) that inherits a name an
+-- earlier declaration of it in the file inherits already: reported at that name ({name} the type,
+-- {other} the name), by the rule that names it (or names none)
+rule again_decl -> node Again = 'again' string* ^'diag' name
+-- `metatyped "type"`: a call of a function of the name (one argument) is of the metatype of its
+-- argument's type (`type(of: x)`, swiftc's dynamic type: x's), not of what its signature leaves open
+rule metatyped_decl -> node Metatyped = 'metatyped' string
+-- `said AvailabilityArg 'message'`: what a declaration says: the string of a node of the kind,
+-- whose first word is that, among its attributes (`@available(*, deprecated, message: "…")`);
+-- a check's `other said` (`third said`: {third}) writes it. `renamed 'renamed' "renamed to '" "'"`:
+-- with none, a node whose first word is that: its string between the two texts. `version f g`:
+-- what the declaration says of the version it is gated by: the compile target's name and the
+-- version written in the first node of the kind (among its attributes, or those of the type
+-- around it) that has fact f or g (`macOS 99`); a check's `other version` writes it, `other
+-- target` the target's name alone
+rule said_decl -> node Said = 'said' name string (^'renamed' string string string)?
+                               (^'version' (sameline name)+)?
+rule fileonly_decl -> node FileOnly = 'fileonly' (sameline !'but' name)+
+                                      (sameline ^'but' (sameline name)+)?
+-- `moduleonly p q unless t`: a declaration another module declares whose level (`levels`: as
+-- written, else the extension's or the type's around it, else the default) is one of these is not
+-- seen from this one at all (a lookup goes on past it); not in a file with a node of fact t
+-- (`@testable import`)
+rule moduleonly_decl -> node ModuleOnly = 'moduleonly' (sameline !'unless' name)+
+                                          (sameline ^'unless' name)?
+-- `initializers init 'class' convenience required override "init" diag d e`: the initializers
+-- (declarations with fact `init`, named by the word "init") of a type of the kind and of its
+-- superclass (the first type it inherits of the kind). A class has its own designated ones (not
+-- `convenience`), or, with none (and every stored property of it with a value: `memberwise`), its
+-- superclass's designated ones. One of its own with the labels (and the parameter types, written)
+-- of a designated one of its superclass's: without fact `override` (nor `required`), d at it; a
+-- `required` one of its superclass's none of its own has the labels of, while it has designated
+-- ones: e at its end ({name} it, {other} the superclass). `required r`: one of its own with the
+-- `override` fact that matches a `required` one without that fact: r at it. Only a superclass of
+-- the module for d and r. `at next_line`: e at the first token of the line after the type's last
+-- member (its last token when that starts a line); `at end` (so without): at its last token
+rule initializers_decl -> node Initializers = 'initializers' name string+ name name name string
+                                              ^'diag' name name
+                                              (^'required' name)? (^'at' name)?
+-- `init_calls throws super "super" delegate "self" diag f g`: what the initializers of a class
+-- (`initializers`) call. A designated one of its own that calls none (`super.init` in its body: the
+-- word `super` and the `initializers` member word; `self.init`: the `delegate` word and the same)
+-- while the superclass's with no parameters has fact `throws` and it does not: f at it. A
+-- designated one that calls `self.init`: g at it ({name} the class). Only a superclass of the
+-- module for f
+rule init_calls_decl -> node InitCalls = 'init_calls' name ^'super' string ^'delegate' string
+                                         ^'diag' name name
+-- `force known_element declaration_literal innermost_choice literal_default any_choice
+-- non_waiting_literals ripen waiting_literals`: the order in which the solver forces stuck
+-- constraints, and the phase before which uninferred generic calls ripen
+rule force_decl -> node ForceOrder = 'force' (sameline name)+
+-- `overrides 'class' override of overridable but g h agree s t diag d`: a member (a declaration with
+-- fact `overridable`, none of `but`) declared in the body of a type of one of the kind words (not
+-- in an extension of it), without fact `override`, that matches one declared in the body of a
+-- superclass (up the chain, of the file): d at its name. They match when they have the name, the
+-- same parameters (labels, types, but for a default) and type (a function's result, a property's)
+-- and agree on each fact of `agree` (both have it, or neither); a type not known matches none.
+-- A superclass of a module is not looked in. `records f g`: of each member with one of those facts
+-- (with `override` or not) that matches one so (`overridable` or one of these in both), the one it
+-- overrides is kept (MsfSemaResult.overrides); of one with `override` whose superclass is not the
+-- file's, that it is not known. `untyped h`: members with fact h match without their type (an
+-- initializer's is its class). `covariant m r`: two members with one of these facts (both) match
+-- where the overriding one's type is the other's narrowed: a subclass of it (up the chain), or
+-- what its optional wraps (`-> Int` for `-> Int?`). A superclass written with arguments
+-- (`B<T>: A<T>`, `C: A<Int>`): its members' types with them put for its parameters
+rule overrides_decl -> node Overrides = 'overrides' string+ name ^'of' name
+                                        ^'but' (sameline !'agree' name)+
+                                        ^'agree' (sameline !'only' !'diag' !'records' name)+
+                                        (^'only' (sameline !'diag' !'records' name)+)? ^'diag' name
+                                        (^'records' (sameline !'untyped' !'covariant' name)+
+                                         (^'untyped' (sameline !'covariant' name)+)?
+                                         (^'covariant' (sameline name)+)?)?
+-- `levels private_decl "private" "a private" … default internal_decl "internal" "an internal" …`:
+-- levels a declaration is seen at, narrowest first, each a fact with its word and its `uses`
+-- word (`like g`: compared as level g, seen as far); a declaration with none has the `default`
+-- one; one around it (a type's) narrows it.
+-- `but setter_only`: with the fact its narrowest is its setter's, not its own. `outermost f g
+-- "w"`: at a file's outermost scope level f is level g, and needing g there is said w.
+-- `around EnumElement 'protocol'`: a node of the kinds, or a member of a type declared with one
+-- of the words, with no level of its own has the level of the type around it (not `default`)
+rule levels_decl -> node Levels = 'levels' (!next_declaration !'but' !'outermost' !'around'
+                                            ^'default'? name string string (sameline ^'like' name)?)+
+                                  (^'but' (sameline name)+)? (^'outermost' name name string)?
+                                  (^'around' (sameline (name | string))+)?
+
+-- ── What an expression's place expects ──
+-- `contextual ImplicitMember`: a node whose name is a member of the type its place expects
+-- (`let c: Color = .red`): looked up there, an optional's in Optional and in what it wraps;
+-- `reports d`: a name the type has not (all its members known), d ({name} it, {other} the type)
+rule contextual_decl -> node Contextual = 'contextual' kinds (^'reports' name)?
+-- `expects Binding value from type`: in the node, the expression in the field (`kids`: any kid)
+-- expects the type the type node in field `type` names; `from Func result`: of the nearest
+-- node around of those kinds (unknown when it has no such field: a closure's `return`; of a
+-- node kind's rules of the field reading around, the one whose node around is the nearest);
+-- `expr`: an expression's type there (`switch c`). `expects Infix operands`: an operand
+-- expects the type of the others (`without Ternary`: not in a node with a kid of that kind).
+-- `expects Ternary kids outer`: what the node itself expects as an expression (the one around
+-- it when it is none: `c ? .a : .b`'s branches); `with K`: only in a node with a kid of kind K.
+-- `expects Tuple kids elementwise`: a kid expects the type of the same kid of the expression the
+-- node's place gives (`expr`), when that is a node of the kind with as many kids: `case (.a, _)`
+-- in `switch (e, b)`. `alone`: only a node of one kid (not a word) that is an expression, that
+-- kid (`func f() -> Int { 1 }`); `in Func`: only a node right under one of those kinds (not an
+-- `if`'s block). `match '~='`: a kid that is an apply (`case 65...90`) is matched by the operator
+-- (`~=`(it, the type expected)), not converted to it; a tuple's elements each so, against the
+-- expected tuple's (a literal too: `case (0...5, "x")`). `casts Cast IsPattern`: a kid that is an
+-- apply of a node of the first kind (`let i as Int`) is a checked cast of the value, its pattern
+-- of the cast's type; one of the second (`is String`) a test of its type: neither matched
+-- (MsfSemaResult.tests). `differs d`: where the type expected is one the declaration hides
+-- (`-> some P`), its values of more than one type: d at the declaration's name ({name} the type
+-- as written)
+rule expects_decl -> node Expects = 'expects' kinds (^'operands' (^'without' name)?
+                                                    | name ^'outer' (^'with' name)?
+                                                    | name ^'elementwise'
+                                                    | name ^'from' (kinds !next_declaration !'alone' !'in' !'else' name | name)
+                                                      ^'expr'? (^'else' string)?)
+                                    ^'alone'? (^'in' kinds (^'when' string+)?)? (^'match' string (^'casts' name name)?)?
+                                    (^'differs' name)?
+-- `spelled 'true' 'false' as "Bool"`: a literal by its spelling
+rule spelled_decl -> node Spelled = 'spelled' string+ 'as' string
+-- `none 'nil'`: a leaf spelled so is no value: of the optional type its place expects;
+-- `as "P"`: the protocol a type adopts to take it where no optional is (`when convert have none
+-- want nominal -> adopts`); `discard '_'`: a leaf spelled so an operand (`_ = f()`) is of the
+-- type of the other one
+rule none_decl -> node None = 'none' string+ (^'as' string)? (^'discard' string+)?
+
+-- ── Operators ──
+-- `operators operator`: a token kind whose leaves are operators: declared as names are
+-- (`static func ==`); a use is looked up as `apply` says (or, elsewhere, at the outermost
+-- scopes: `reduce(0, +)`)
+-- `unfound d '++' e`: one with no candidate at all, where all a file imports is known: d at it
+-- ({name} it), or the diagnostic of its spelling
+rule operators_decl -> node Operators = 'operators' name (^'unfound' name (string name)*)?
+-- `apply Infix, Prefix`: a node whose operator leaf is applied to its other kids: looked up
+-- among the members of their types and at the outermost scopes of the file and its module
+-- (what it imports when none has it); the node's type is the call's. `literals Infix`: the
+-- literals an apply of those kinds is made of (its literal operands, those of the applies of the
+-- kinds among its operands) wait while their own types differ: its candidates choose them, not
+-- their defaults (`1 + 2.5`, `2 * 3 + 1.5`: Double's operators)
+rule apply_decl -> node Apply = 'apply' kinds apply_literals?
+rule apply_literals -> node ApplyLiterals = 'literals' kinds
+-- `fixity Prefix prefix_operator`: the operator applied in a node of the kinds (an apply, a
+-- chain's step: `-a`, `a...`) is one of its candidates with the fact (`prefix static func ...`,
+-- not the `postfix` one of the name); `reports d`: one none of whose candidates has it (`a+`: d
+-- at it, {name} it)
+rule fixity_decl -> node Fixity = 'fixity' kinds name (^'reports' name)?
+-- ── Names declared twice ──
+-- `redeclare Func diag d`: a second declaration of a name made by a node of the kind in the
+-- scope of one made by a node of that kind is reported at its name. `apart IfConfig branches
+-- ElseIf, Else`: not two in different branches of the node; `words 's'…`: not one with a word
+-- of those (before its name, or a word kid) and one without; `key type, f…`: not two that
+-- differ in their labels (`signature`), their parameters' text in field `type`, or the text of
+-- the fields f…; `labels`: {name} with its labels, `g(a:)`, `h()` (all with none: `f`)
+rule redeclare_decl -> node Redeclare = 'redeclare' kinds ^'diag' name
+                                        (^'apart' name ^'branches' kinds)?
+                                        (^'words' string+)?
+                                        (^'key' name (',' name)*)?
+                                        ^'labels'?
+-- ── What changes a value ──
+-- `writes assigned first Infix with Assign`: a write, the flag `assigned` of what it reaches: the
+-- first operand of a node of the kind with a kid of the `with` kind (`a = b`; at the operand's
+-- last name, a subscript's first token); `writes operated inout`: an operator's operand its parameter takes inout (`a += b`;
+-- at the operator); `writes mutated base mutating`: a member's base, where every target of the
+-- member has the fact (`a.append(1)`; at the member). `writes passed argument InOut`: the value of
+-- an argument of the kind, where every target of its call takes the parameter inout (`f(&a)`; at
+-- the argument); `writes passed operand InOut`: the last kid of a node of the kind (`&a`; at it)
+-- is changed in place, but only where uses are asked: `check writes` leaves it.
+-- `writes through 'struct' 'enum' but static`:
+-- a written member of a type declared with one of the words (not one with a `but` fact) writes
+-- what it is a member of too. `writes expected closure_param`: a declaration with the fact (and a
+-- numbered implicit one, `$0`) has the facts of the parameter, at its place, of the function type
+-- its closure expects (`let k: (inout Int) -> Void = { x in … }`); none known when it expects
+-- none. `writes enclosing`: the implicit declaration typed as the enclosing type (`self`) has
+-- the facts of the node it is placed in (a method, an initializer, an accessor), and a write of
+-- a bare member (`v = 1`, `h()`) goes on to it. `check writes` asks, from the written value on, each it reaches: a
+-- line's `none` lets the write go on to what it is a member of (or ends it there, where it does
+-- not go through), a diagnostic ends it reported; with no line, not known: it ends unreported. A
+-- line's `through`: the subject is reached through a member of it (`p.x = 1`'s `p`); `subscripted`:
+-- the written value itself is a subscript (`a[i] = 1`: a subscript of a type declared with one of
+-- the `through` words writes what it is a member of too). A check
+-- line's `but f…` (any check): the subject has none of the facts; `implicit`: every target is
+-- an implicit declaration
+rule writes_decl -> node Writes = 'writes' (^'through' string+ (^'but' (sameline name)+)?
+                                            | name (^'first' kinds ^'with' name | ^'inout'
+                                                    | ^'argument' name | ^'base' name | ^'operand' kinds)
+                                            | ^'expected' name | ^'enclosing')
+-- ── What a switch's patterns cover ──
+-- `exhaustive Switch Case CaseLabel 'default' element diag d`: a node of the first kind with no
+-- kid of the second kind having a word spelled 'default', whose labels' patterns (the kids of
+-- kids of the third kind; one with a `where`, a node of its own, covers nothing) do not cover
+-- all values: d at its first token. A pattern: one that only binds (`_`, `let x`) covers all; a
+-- case (`.a`, `.b(let x)`, `.c(true, _)`) of a type with the fact `element` (not a generic
+-- one's) covers that case of it, its payload by its patterns; `values 'true' 'false'`: those
+-- words cover their type together; `optional 'nil' "Optional" 'none' 'some'`: the word, a case
+-- of the type named so, an unwrap step (`x?`, `.a?`) are its cases; `tuple Tuple`: a node of the
+-- kind, its kids, in order; `guard CaseItem`: a label's kid of the kind (a pattern with a
+-- `where`) covers nothing. Not when a pattern is anything else (it may cover).
+-- `unknown 'unknown' diag w`: a 'default' with an attribute of the word covers no case known:
+-- w where d would be
+-- `redundant diag r`: a case pattern already covered by earlier patterns: r at that pattern
+rule exhaustive_decl -> node Exhaustive = 'exhaustive' name name name string name ^'diag' name
+                                          (^'unknown' string ^'diag' name)?
+                                          (^'redundant' ^'diag' name)?
+                                          (^'values' string+)?
+                                          (^'optional' string string string string)?
+                                          (^'tuple' name)? (^'guard' name)?
+-- ── Names declared and not used ──
+-- `unused GenericParam in Func except generics, body diag d`: a name a node of the kind declares
+-- in a node of those kinds, that no reference in that node finds (but in the fields generics,
+-- body), is reported at its name. `determined where`: a reference in that field counts only as
+-- one side of a requirement that two types are one (`equates`), alone, with another of them (or
+-- an implicit one, `Self`) first on the other (`where T.Element == U`; not `where U: P`, not
+-- `U.Element == T`)
+rule unused_decl -> node Unused = 'unused' kinds ^'in' kinds ^'except' name (',' name)*
+                                  (^'determined' name)? ^'diag' name
+rule at -> node At = 'at' name
+rule past -> node Past = 'past' (!next_declaration !'within' !'when' !'unless' name)+
+rule when -> node When = 'when' (!next_declaration string)+

@@ -1,0 +1,98 @@
+== tests/contract/handles/a.swift
+ref 2:17 Int -> top Swift#164 Swift.Int : Int
+ref 3:26 Int -> top Swift#164 Swift.Int : Int
+ref 3:32 n -> member M#0 M.S.n : Int
+ref 3:34 * -> member Swift#2018 Swift.Int.*(lhs:rhs:) : (Int, Int) -> Int
+ref 5:23 Int -> top Swift#164 Swift.Int : Int
+ref 5:31 S -> top M#0 M.S : S
+ref 5:35 S -> top M#0 M.S : S
+ref 5:40 n -> file 5:20 n : Int
+ref 6:17 Int -> top Swift#164 Swift.Int : Int
+ref 7:11 make -> top M#1 M.make(_:) : (Int) -> S
+ref 8:10 s -> file 7:7 s : _
+ref 8:12 twice -> member M#1 M.S.twice() : () -> Int
+type S -> top M#0 M.S : S
+type Int -> top Swift#164 Swift.Int : Int
+expr 3:32-3:32 Int { Int=Swift#164 }
+expr 3:36-3:36 Int { Int=Swift#164 }
+expr 3:32-3:36 Int { Int=Swift#164 }
+expr 5:35-5:35 S.Type { S=M#0 }
+expr 5:40-5:40 Int { Int=Swift#164 }
+expr 5:35-5:41 S { S=M#0 }
+expr 5:35-5:41 S { S=M#0 }
+expr 7:16-7:16 Int { Int=Swift#164 }
+expr 7:11-7:17 S { S=M#0 }
+expr 7:11-7:17 S { S=M#0 }
+expr 7:9-7:17 S { S=M#0 }
+expr 8:10-8:10 S { S=M#0 }
+expr 8:10-8:18 Int { Int=Swift#164 }
+decl 1:15 S : S.Type
+decl 2:14 n : Int
+decl 3:15 twice : () -> Int
+decl 5:13 make : (Int) -> S
+decl 5:20 n : Int
+decl 6:6 local : () -> Int
+decl 7:7 s : S
+decide 3:34 one several -> member Swift#2018 Swift.Int.*(lhs:rhs:) : (Int, Int) -> Int : (Int, Int) -> Int
+  sub Self = Int (owner)
+  arg 3:32 _ -> 0
+  arg 3:36 _ -> 1
+  param 0 lhs 1 : Int
+  param 1 rhs 1 : Int
+decide 5:35 one initializer -> top M#0 M.S : S : S
+  arg 5:40 n -> 0
+  param 0 n 1 : Int
+decide 7:11 one -> top M#1 M.make(_:) : (Int) -> S : (Int) -> S
+  arg 7:16 _ -> 0
+  param 0 _ 1 : Int
+decide 8:12 one -> member M#1 M.S.twice() : () -> Int : () -> Int
+  sub Self = S (owner)
+literal 3:36 2
+literal 7:16 1
+== tests/contract/handles/b.swift
+ref 1:15 Int -> top Swift#164 Swift.Int : Int
+ref 2:10 S -> top M#0 M.S : S
+ref 2:14 make -> top M#1 M.make(_:) : (Int) -> S
+ref 3:10 s -> file 2:7 s : S
+ref 3:12 twice -> member M#1 M.S.twice() : () -> Int
+ref 3:20 + -> member Swift#2016 Swift.Int.+(lhs:rhs:) : (Int, Int) -> Int
+ref 3:22 Swift -> module Swift
+ref 3:28 min -> top Swift#329 Swift.min(_:_:) : (T, T) -> T
+ref 3:32 s -> file 2:7 s : S
+ref 3:34 n -> member M#0 M.S.n : Int
+type Int -> top Swift#164 Swift.Int : Int
+type S -> top M#0 M.S : S
+expr 2:19-2:19 Int { Int=Swift#164 }
+expr 2:14-2:20 S { S=M#0 }
+expr 2:14-2:20 S { S=M#0 }
+expr 3:10-3:10 S { S=M#0 }
+expr 3:10-3:18 Int { Int=Swift#164 }
+expr 3:32-3:32 S { S=M#0 }
+expr 3:32-3:34 Int { Int=Swift#164 }
+expr 3:37-3:37 Int { Int=Swift#164 }
+expr 3:22-3:38 Int { Int=Swift#164 }
+expr 3:22-3:38 Int { Int=Swift#164 }
+expr 3:10-3:38 Int { Int=Swift#164 }
+decl 1:6 use : () -> Int
+decl 2:7 s : S
+decide 2:14 one -> top M#1 M.make(_:) : (Int) -> S : (Int) -> S
+  arg 2:19 _ -> 0
+  param 0 _ 1 : Int
+decide 3:12 one -> member M#1 M.S.twice() : () -> Int : () -> Int
+  sub Self = S (owner)
+decide 3:20 one several -> member Swift#2016 Swift.Int.+(lhs:rhs:) : (Int, Int) -> Int : (Int, Int) -> Int
+  sub Self = Int (owner)
+  arg 3:10 _ -> 0
+  arg 3:22 _ -> 1
+  param 0 lhs 1 : Int
+  param 1 rhs 1 : Int
+decide 3:28 one unsure -> top Swift#329 Swift.min(_:_:) : (T, T) -> T : (Int, Int) -> Int
+  sub T = Int (own)
+  arg 3:32 _ -> 0
+  arg 3:37 _ -> 1
+  param 0 _ 1 : Int
+  param 1 _ 1 : Int
+decide 3:34 one -> member M#0 M.S.n : Int : Int
+  sub Self = S (owner)
+literal 2:19 2
+literal 3:37 3

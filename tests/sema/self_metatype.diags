@@ -1,0 +1,5 @@
+== tests/sema/self_metatype.swift
+tests/sema/self_metatype.swift:3:34: error: cannot convert value of type 'C.Type' to specified type 'Int'
+tests/sema/self_metatype.swift:4:27: error: cannot convert value of type 'C.Type' to specified type 'Int'
+tests/sema/self_metatype.swift:9:34: error: cannot convert value of type 'S.Type' to specified type 'Int'
+tests/sema/self_metatype.swift:10:27: error: cannot convert value of type 'S.Type' to specified type 'Int'

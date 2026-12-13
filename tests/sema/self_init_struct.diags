@@ -1,0 +1,3 @@
+== tests/sema/self_init_struct.swift
+tests/sema/self_init_struct.swift:6:26: warning: 'init(p:)' is deprecated
+tests/sema/self_init_struct.swift:8:9: warning: 'init(p:)' is deprecated

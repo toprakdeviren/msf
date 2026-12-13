@@ -1,0 +1,2 @@
+== tests/sema/indices_specialized.swift
+tests/sema/indices_specialized.swift:7:21: error: cannot convert value of type 'Range<Array<Int>.Index>' (aka 'Range<Int>') to specified type 'String'

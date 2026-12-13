@@ -1,0 +1,6 @@
+== tests/sema/parameter_shown_name.swift
+tests/sema/parameter_shown_name.swift:4:22: error: cannot convert value of type 'Self.Element' to specified type 'Int'
+tests/sema/parameter_shown_name.swift:5:24: error: cannot convert value of type 'Self.Element' to specified type 'Int'
+tests/sema/parameter_shown_name.swift:11:52: error: cannot convert value of type 'Index.Output' to specified type 'Int'
+tests/sema/parameter_shown_name.swift:13:8: error: generic parameter 'A' is not used in function signature [#NoUsage]
+tests/sema/parameter_shown_name.swift:13:102: error: cannot convert value of type 'A.Element' to specified type 'Int'

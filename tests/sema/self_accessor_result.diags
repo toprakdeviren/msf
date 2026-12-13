@@ -1,0 +1,7 @@
+== tests/sema/self_accessor_result.swift
+tests/sema/self_accessor_result.swift:3:17: error: cannot convert return expression of type 'C' to return type 'Self'
+tests/sema/self_accessor_result.swift:4:24: error: cannot convert return expression of type 'C' to return type 'Self'
+tests/sema/self_accessor_result.swift:5:31: error: cannot convert return expression of type 'C' to return type 'Self'
+tests/sema/self_accessor_result.swift:7:31: error: cannot convert return expression of type 'F' to return type 'Self'
+tests/sema/self_accessor_result.swift:12:30: error: cannot convert return expression of type 'String' to return type 'Int'
+tests/sema/self_accessor_result.swift:13:40: error: cannot convert return expression of type 'String' to return type 'Int'

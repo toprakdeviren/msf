@@ -1,0 +1,2 @@
+== tests/sema/literal_elements_assoc_member.swift
+tests/sema/literal_elements_assoc_member.swift:5:21: error: cannot convert value of type 'IndexingIterator<[Int]>' to specified type 'String'

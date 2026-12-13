@@ -1,0 +1,2 @@
+== tests/sema/keypath_root.swift
+tests/sema/keypath_root.swift:5:10: error: cannot find 'Q' in scope

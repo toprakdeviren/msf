@@ -1,0 +1,55 @@
+(File
+  (TypeDecl
+    'struct'
+    'A'
+    (Members
+      (Error 'foo')
+      (Error '.' 'bar' '=' '1' 'foo' '=' '1' 'foo' 'foo' 'bar' 'foo' 'foo' '<' 'T' '>' '->' 'Int' 'foo')
+      (Var
+        'var'
+        (Binding
+          'y'
+          (Initializer '1')))
+      (Error 'foo')
+      (Var
+        'var'
+        (Binding
+          'z'
+          (Initializer '1')))
+      (Error 'foo')))
+  (TypeDecl
+    'struct'
+    'B'
+    (Members
+      (Error 'foo')))
+  (Func
+    'g'
+    (Params)
+    (Block
+      (Postfix
+        'f'
+        (Call
+          (Arg 'a' 'b')
+          'c'
+          (Error ',' 'd' ':' '1')))
+      (Postfix
+        'f'
+        (Call
+          (Arg 'a' '1')
+          (Arg 'b' '2')
+          '3'
+          (Error))))))
+tests/parse/stray_member.swift:4:3: error: expected 'func' keyword in instance method declaration
+tests/parse/stray_member.swift:4:6: error: expected '(' in argument list of function declaration
+tests/parse/stray_member.swift:4:6: error: consecutive declarations on a line must be separated by ';'
+tests/parse/stray_member.swift:4:6: error: expected declaration
+tests/parse/stray_member.swift:11:12: error: consecutive declarations on a line must be separated by ';'
+tests/parse/stray_member.swift:11:13: error: expected declaration
+tests/parse/stray_member.swift:12:14: error: expected 'func' keyword in instance method declaration
+tests/parse/stray_member.swift:12:17: error: expected '(' in argument list of function declaration
+tests/parse/stray_member.swift:14:12: error: expected 'func' keyword in instance method declaration
+tests/parse/stray_member.swift:14:16: error: expected '(' in argument list of function declaration
+tests/parse/stray_member.swift:16:9: error: expected ',' separator
+tests/parse/stray_member.swift:16:9: error: expected argument label before colon
+tests/parse/stray_member.swift:17:15: error: expected ',' separator
+tests/parse/stray_member.swift:17:15: error: expected argument label before colon

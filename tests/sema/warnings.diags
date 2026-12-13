@@ -1,0 +1,31 @@
+== tests/sema/warnings.swift
+tests/sema/warnings.swift:55:18: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+tests/sema/warnings.swift:17:3: warning: 'public' modifier is redundant for static method declared in a public extension
+tests/sema/warnings.swift:18:3: warning: 'public' modifier is redundant for instance method declared in a public extension
+tests/sema/warnings.swift:18:28: warning: 'old()' is deprecated
+tests/sema/warnings.swift:18:35: warning: 'one' is deprecated
+tests/sema/warnings.swift:18:43: warning: 'two(x:)' is deprecated
+tests/sema/warnings.swift:18:54: warning: 'said()' is deprecated: use x
+tests/sema/warnings.swift:18:66: warning: 'init(a:)' is deprecated
+tests/sema/warnings.swift:18:86: warning: 'p' is deprecated
+tests/sema/warnings.swift:18:94: warning: 'path' is deprecated
+tests/sema/warnings.swift:19:3: warning: 'public' modifier is redundant for initializer declared in a public extension
+tests/sema/warnings.swift:20:3: warning: 'public' modifier is redundant for property declared in a public extension
+tests/sema/warnings.swift:22:3: warning: 'public' modifier is redundant for generic struct declared in a public extension
+tests/sema/warnings.swift:23:3: warning: 'public' modifier is redundant for enum declared in a public extension
+tests/sema/warnings.swift:31:14: warning: class 'UB' must restate inherited '@unchecked Sendable' conformance
+tests/sema/warnings.swift:33:7: warning: class 'UD' must restate inherited '@unchecked Sendable' conformance
+tests/sema/warnings.swift:36:7: warning: class 'UR' must restate inherited '@unchecked Sendable' conformance
+tests/sema/warnings.swift:40:3: warning: non-'@objc' property declared in extension cannot be overridden; use 'public' instead; this will be an error in a future Swift language mode
+tests/sema/warnings.swift:41:3: warning: non-'@objc' instance method declared in extension cannot be overridden; use 'public' instead; this will be an error in a future Swift language mode
+tests/sema/warnings.swift:42:3: warning: non-'@objc' class method declared in extension cannot be overridden; use 'public' instead; this will be an error in a future Swift language mode
+tests/sema/warnings.swift:49:56: warning: static property 'none' produces an empty option set
+tests/sema/warnings.swift:51:29: warning: redundant conformance of 'Twice' to protocol 'Sendable'
+tests/sema/warnings.swift:52:1: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'NSLock', consider removing it
+tests/sema/warnings.swift:56:3: warning: using '_' to ignore the result of a Void-returning function is redundant
+tests/sema/warnings.swift:57:7: warning: initialization of immutable value 'unusedLet' was never used; consider replacing with assignment to '_' or removing it
+tests/sema/warnings.swift:58:7: warning: variable 'neverChanged' was never mutated; consider changing to 'let' constant
+tests/sema/warnings.swift:59:7: warning: variable 'onlyWritten' was written to, but never read
+tests/sema/warnings.swift:61:7: warning: immutable value 'x' was never used; consider replacing with '_' or removing it
+tests/sema/warnings.swift:62:10: warning: value 'v' was defined but never used; consider replacing with boolean test
+tests/sema/warnings.swift:65:12: warning: weak variable 'w' was never mutated; consider changing to 'let' constant

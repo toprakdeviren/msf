@@ -1,0 +1,70 @@
+-- syntax.syntax — the .syntax format in its own words, over the tokens of
+-- lx.lx (a .syntax file is lexed like a .lx file). Every .syntax file, this one included, is
+-- read by the parser with these rules; lxc walks the tree. `make check-boot` checks that
+-- tools/lxc/boot/syntax_syntax.gen.* are a fixed point.
+--
+-- A declaration starts a line with its word; a rule goes on over the lines after it, up to
+-- the next declaration.
+
+leaves name string
+start file
+
+rule file -> node File = declaration* eof
+rule declaration = rule_decl | leaves_decl | start_decl | precedence_decl | pairs_decl
+                 | diag_decl
+-- the next declaration's word at the start of a line, or the end
+rule next_declaration = newline ('rule' | 'leaves' | 'start' | 'precedence' | 'pairs' | 'diag')
+                     | eof
+
+rule rule_decl -> node Rule = 'rule' name result? '=' alternatives
+rule result -> node Result = '->' (^'node' (^'?')? | ^'fold') name
+rule leaves_decl -> node Leaves = 'leaves' (!next_declaration name)+
+rule start_decl -> node Start = 'start' name
+-- `pairs '(' ')' '{' '}'`: tokens that open and close groups (`matched`)
+rule pairs_decl -> node Pairs = 'pairs' (!next_declaration string string)+
+-- `diag name "message"`: a diagnostic `report name` makes; {token} in the message is the text
+-- of the token it is reported at. `expected`: what is missing before that token, shown at
+-- the end of the token before it when it starts a line (swiftc's "expected …"); `after`:
+-- shown at the end of the token before it. `warning`: a warning, not an error
+rule diag_decl -> node DiagDecl = 'diag' name (^'expected' | ^'after')? ^'warning'? string
+
+rule precedence_decl -> node Precedence = 'precedence' group_decl+
+rule group_decl -> node Group = 'group' name (^'left' | ^'right' | ^'none')
+                           (!next_declaration !'group' group_item)*
+rule group_item = string | ^'else' | name (^'closed')?
+
+-- an expression: ordered choice of sequences, PEG
+rule alternatives -> node? Choice = sequence ('|' sequence)*
+rule sequence -> node? Sequence = (!next_declaration unary)+
+rule unary = field_expr | and_expr | not_expr | sameline_expr | glued_expr | with_expr
+           | without_expr | when_expr | unless_expr | report_expr | prev_expr | newline_expr
+           | clean_expr | settle_expr | hint_expr
+           | postfix
+-- `name:x`: the nodes x leaves are in field `name` of the node they go into
+rule field_expr -> node Field = name glued ':' unary
+rule and_expr -> node And = '&' unary
+rule not_expr -> node Not = '!' unary
+rule sameline_expr -> node SameLine = 'sameline' unary
+rule glued_expr -> node Glued = 'glued' unary
+rule with_expr -> node With = 'with' name unary
+rule without_expr -> node Without = 'without' name unary
+rule when_expr -> node When = 'when' name
+rule report_expr -> node Report = 'report' name
+-- `prev x`: zero width, the token before is x (one token)
+rule prev_expr -> node Prev = 'prev' atom
+rule unless_expr -> node Unless = 'unless' name
+rule newline_expr -> node Newline = 'newline'
+-- `clean`: zero width, nothing reported since the node being made began (its rule's first token)
+rule clean_expr -> node Clean = 'clean'
+-- `settle`: zero width, what was reported so far is settled: a `clean` after it passes it
+rule settle_expr -> node Settle = 'settle'
+rule hint_expr -> node Hint = 'hint' unary
+rule postfix -> node? Postfix = atom (^'*' | ^'+' | ^'?')*
+rule atom = '(' alternatives ')' | keep | split_expr | head_expr | matched_expr | any_token
+           | string | name
+rule keep -> node Keep = '^' atom
+rule split_expr -> node Split = 'split' string
+rule head_expr -> node Head = 'head' string
+rule any_token -> node AnyToken = 'any'
+-- `matched '{'`: an opener of `pairs` up to and with its partner, in one step
+rule matched_expr -> node Matched = 'matched' string

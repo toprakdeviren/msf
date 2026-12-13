@@ -1,0 +1,11 @@
+== tests/sema/calls.swift
+tests/sema/calls.swift:10:4: error: incorrect argument label in call (have 'b:', expected 'a:')
+tests/sema/calls.swift:11:5: error: missing argument for parameter 'a' in call
+tests/sema/calls.swift:12:11: error: extra argument in call
+tests/sema/calls.swift:13:6: error: missing argument for parameter 'y' in call
+tests/sema/calls.swift:14:4: error: missing argument labels 'a:b:' in call
+tests/sema/calls.swift:15:4: error: extraneous argument labels 'a:b:' in call
+tests/sema/calls.swift:16:4: error: incorrect argument labels in call (have 'x:y:', expected 'a:b:')
+tests/sema/calls.swift:17:4: error: missing argument label 'b:' in call
+tests/sema/calls.swift:18:5: error: missing argument label 'a:' in call
+tests/sema/calls.swift:19:4: error: extraneous argument label 'a:' in call

@@ -1,0 +1,150 @@
+== tests/contract/witness_choice.swift
+ref 2:15 Int -> top Swift#164 Swift.Int : Int
+ref 2:23 Int -> top Swift#164 Swift.Int : Int
+ref 3:15 String -> top Swift#258 Swift.String : String
+ref 3:26 Int -> top Swift#164 Swift.Int : Int
+ref 4:10 Int -> top Swift#164 Swift.Int : Int
+ref 6:11 P -> top witness_choice#0 witness_choice.P : P
+ref 7:15 Int -> top Swift#164 Swift.Int : Int
+ref 7:23 Int -> top Swift#164 Swift.Int : Int
+ref 8:15 String -> top Swift#258 Swift.String : String
+ref 8:26 Int -> top Swift#164 Swift.Int : Int
+ref 9:18 T -> file 9:10 T : T
+ref 9:24 Int -> top Swift#164 Swift.Int : Int
+ref 10:10 Int -> top Swift#164 Swift.Int : Int
+ref 11:17 Int -> top Swift#164 Swift.Int : Int
+ref 11:25 Int -> top Swift#164 Swift.Int : Int
+ref 13:11 OptionSet -> top Swift#205 Swift.OptionSet : OptionSet
+ref 13:37 Int -> top Swift#164 Swift.Int : Int
+ref 14:11 Collection -> top Swift#94 Swift.Collection : Collection
+ref 15:19 Int -> top Swift#164 Swift.Int : Int
+ref 16:17 Int -> top Swift#164 Swift.Int : Int
+ref 17:16 Int -> top Swift#164 Swift.Int : Int
+ref 17:24 Int -> top Swift#164 Swift.Int : Int
+ref 17:30 i -> file 17:13 i : Int
+ref 18:23 Int -> top Swift#164 Swift.Int : Int
+ref 18:31 Int -> top Swift#164 Swift.Int : Int
+ref 18:37 i -> file 18:20 i : Int
+ref 18:39 + -> member Swift#2016 Swift.Int.+(lhs:rhs:) : (Int, Int) -> Int
+type P -> top witness_choice#0 witness_choice.P : P
+type Int -> top Swift#164 Swift.Int : Int
+type String -> top Swift#258 Swift.String : String
+type S -> top witness_choice#1 witness_choice.S : S
+type O -> top witness_choice#2 witness_choice.O : O
+type C -> top witness_choice#3 witness_choice.C : C
+type IndexingIterator -> top Swift#161 Swift.IndexingIterator : IndexingIterator
+type Slice -> top Swift#249 Swift.Slice : Slice
+type DefaultIndices -> top Swift#114 Swift.DefaultIndices : DefaultIndices
+expr 7:29-7:29 Int { Int=Swift#164 }
+expr 8:32-8:32 Int { Int=Swift#164 }
+expr 9:30-9:30 Int { Int=Swift#164 }
+expr 10:16-10:16 Int { Int=Swift#164 }
+expr 11:31-11:31 Int { Int=Swift#164 }
+expr 15:25-15:25 Int { Int=Swift#164 }
+expr 16:23-16:23 Int { Int=Swift#164 }
+expr 17:30-17:30 Int { Int=Swift#164 }
+expr 18:37-18:37 Int { Int=Swift#164 }
+expr 18:41-18:41 Int { Int=Swift#164 }
+expr 18:37-18:41 Int { Int=Swift#164 }
+decl 1:10 P : P.Type
+decl 2:8 f : (Int) -> Int
+decl 2:12 x : Int
+decl 3:8 f : (String) -> Int
+decl 3:12 x : String
+decl 4:7 n : Int
+decl 6:8 S : S.Type
+decl 7:8 f : (Int) -> Int
+decl 7:12 x : Int
+decl 8:8 f : (String) -> Int
+decl 8:12 x : String
+decl 9:8 f : (T) -> Int
+decl 9:10 T : T.Type
+decl 9:15 x : T
+decl 10:7 n : Int
+decl 11:8 n : (Int) -> Int
+decl 11:10 where : Int
+decl 13:8 O : O.Type
+decl 13:27 rawValue : Int
+decl 14:8 C : C.Type
+decl 15:7 startIndex : Int
+decl 16:7 endIndex : Int
+decl 17:3 subscript : (Int) -> Int
+decl 17:13 i : Int
+decl 18:8 index : (Int) -> Int
+decl 18:20 i : Int
+conforms S P -> witness_choice#0
+  witness witness_choice.P.f(_:) -> member witness_choice#3 witness_choice.S.f(_:) : (Int) -> Int found
+  witness witness_choice.P.f(_:) -> member witness_choice#4 witness_choice.S.f(_:) : (String) -> Int found
+  witness witness_choice.P.n -> member witness_choice#6 witness_choice.S.n : Int found
+conforms O OptionSet -> Swift#205
+  witness Swift.OptionSet.init(rawValue:) -> - unchecked
+  assoc Element = O
+conforms O RawRepresentable -> Swift#221 refined
+  witness Swift.RawRepresentable.init(rawValue:) -> - unchecked
+  witness Swift.RawRepresentable.rawValue -> member witness_choice#8 witness_choice.O.rawValue : Int found
+  assoc RawValue = Int
+conforms O SetAlgebra -> Swift#242 refined
+  witness Swift.SetAlgebra.init() -> member Swift#3189 Swift.OptionSet.init() : () -> Self found default
+  witness Swift.SetAlgebra.contains(_:) -> member Swift#3185 Swift.OptionSet.contains(_:) : (Self) -> Bool found default
+  witness Swift.SetAlgebra.union(_:) -> member Swift#3182 Swift.OptionSet.union(_:) : (Self) -> Self found default
+  witness Swift.SetAlgebra.intersection(_:) -> member Swift#3183 Swift.OptionSet.intersection(_:) : (Self) -> Self found default
+  witness Swift.SetAlgebra.symmetricDifference(_:) -> member Swift#3184 Swift.OptionSet.symmetricDifference(_:) : (Self) -> Self found default
+  witness Swift.SetAlgebra.insert(_:) -> member Swift#3193 Swift.OptionSet.insert(_:) : (Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element) found default
+  witness Swift.SetAlgebra.remove(_:) -> member Swift#3187 Swift.OptionSet.remove(_:) : (Self.Element) -> Self.Element? found default
+  witness Swift.SetAlgebra.update(with:) -> member Swift#3188 Swift.OptionSet.update(with:) : (Self.Element) -> Self.Element? found default
+  witness Swift.SetAlgebra.formUnion(_:) -> member Swift#3190 Swift.OptionSet.formUnion(_:) : (Self) -> () found default
+  witness Swift.SetAlgebra.formIntersection(_:) -> member Swift#3191 Swift.OptionSet.formIntersection(_:) : (Self) -> () found default
+  witness Swift.SetAlgebra.formSymmetricDifference(_:) -> member Swift#3192 Swift.OptionSet.formSymmetricDifference(_:) : (Self) -> () found default
+  witness Swift.SetAlgebra.subtracting(_:) -> member Swift#5864 Swift.SetAlgebra.subtracting(_:) : (Self) -> Self found default
+  witness Swift.SetAlgebra.isSubset(of:) -> member Swift#5861 Swift.SetAlgebra.isSubset(of:) : (Self) -> Bool found default
+  witness Swift.SetAlgebra.isDisjoint(with:) -> member Swift#5863 Swift.SetAlgebra.isDisjoint(with:) : (Self) -> Bool found default
+  witness Swift.SetAlgebra.isSuperset(of:) -> member Swift#5862 Swift.SetAlgebra.isSuperset(of:) : (Self) -> Bool found default
+  witness Swift.SetAlgebra.isEmpty -> member Swift#5865 Swift.SetAlgebra.isEmpty : Bool found default
+  witness Swift.SetAlgebra.init(_:) -> member Swift#5859 Swift.SetAlgebra.init(_:) : (S) -> Self found default
+  witness Swift.SetAlgebra.subtract(_:) -> member Swift#5860 Swift.SetAlgebra.subtract(_:) : (Self) -> () found default
+  assoc Element = O
+conforms O Equatable -> Swift#132 refined
+  witness Swift.Equatable.==(lhs:rhs:) -> - synthesized
+conforms O ExpressibleByArrayLiteral -> Swift#135 refined
+  witness Swift.ExpressibleByArrayLiteral.init(arrayLiteral:) -> member Swift#5870 Swift.SetAlgebra.init(arrayLiteral:) : (Self.Element...) -> Self found default
+  assoc ArrayLiteralElement = O
+conforms C Collection -> Swift#94
+  witness Swift.Collection.IndexDistance -> - unchecked
+  witness Swift.Collection.startIndex -> member witness_choice#9 witness_choice.C.startIndex : Int found
+  witness Swift.Collection.endIndex -> member witness_choice#10 witness_choice.C.endIndex : Int found
+  witness Swift.Collection.makeIterator() -> member Swift#608 Swift.Collection.makeIterator() : () -> IndexingIterator<Self> found default
+  witness Swift.Collection.subscript(_:) -> member witness_choice#11 witness_choice.C.subscript(_:) : (Int) -> Int found
+  witness Swift.Collection.subscript(_:) -> member Swift#609 Swift.Collection.subscript(_:) : (Range<Self.Index>) -> Slice<Self> found default
+  witness Swift.Collection.indices -> member Swift#643 Swift.Collection.indices : DefaultIndices<Self> found default
+  witness Swift.Collection.isEmpty -> member Swift#611 Swift.Collection.isEmpty : Bool found default
+  witness Swift.Collection.count -> member Swift#614 Swift.Collection.count : Int found default
+  witness Swift.Collection.index(_:offsetBy:) -> member Swift#601 Swift.Collection.index(_:offsetBy:) : (Self.Index, Int) -> Self.Index found default
+  witness Swift.Collection.index(_:offsetBy:limitedBy:) -> member Swift#602 Swift.Collection.index(_:offsetBy:limitedBy:) : (Self.Index, Int, Self.Index) -> Self.Index? found default
+  witness Swift.Collection.distance(from:to:) -> member Swift#605 Swift.Collection.distance(from:to:) : (Self.Index, Self.Index) -> Int found default
+  witness Swift.Collection.index(after:) -> member witness_choice#12 witness_choice.C.index(after:) : (Int) -> Int found
+  witness Swift.Collection.formIndex(after:) -> member Swift#600 Swift.Collection.formIndex(after:) : (Self.Index) -> () found default
+  assoc Element = Int
+  assoc Index = Int
+  assoc Iterator = IndexingIterator<C>
+  assoc SubSequence = Slice<C>
+  assoc Indices = DefaultIndices<C>
+conforms C Sequence -> Swift#240 refined
+  witness Swift.Sequence.makeIterator() -> member Swift#608 Swift.Collection.makeIterator() : () -> IndexingIterator<Self> found default
+  witness Swift.Sequence.underestimatedCount -> member Swift#613 Swift.Collection.underestimatedCount : Int found default
+  witness Swift.Sequence.withContiguousStorageIfAvailable(_:) -> member Swift#5736 Swift.Sequence.withContiguousStorageIfAvailable(_:) : ((UnsafeBufferPointer<Self.Element>) throws -> R) -> R? found default
+  assoc Element = Int
+  assoc Iterator = IndexingIterator<C>
+decide 18:39 one several -> member Swift#2016 Swift.Int.+(lhs:rhs:) : (Int, Int) -> Int : (Int, Int) -> Int
+  sub Self = Int (owner)
+  arg 18:37 _ -> 0
+  arg 18:41 _ -> 1
+  param 0 lhs 1 : Int
+  param 1 rhs 1 : Int
+literal 7:29 1
+literal 8:32 2
+literal 9:30 3
+literal 10:16 0
+literal 11:31 0
+literal 15:25 0
+literal 16:23 1
+literal 18:41 1

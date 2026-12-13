@@ -1,0 +1,2 @@
+== tests/sema/no_module.swift
+tests/sema/no_module.swift:3:8: error: no such module 'NoSuchModuleXYZ'

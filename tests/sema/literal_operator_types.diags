@@ -1,0 +1,6 @@
+== tests/sema/literal_operator_types.swift
+tests/sema/literal_operator_types.swift:7:18: error: cannot convert value of type 'Double' to specified type 'String'
+tests/sema/literal_operator_types.swift:8:18: error: cannot convert value of type 'Double' to specified type 'String'
+tests/sema/literal_operator_types.swift:9:18: error: cannot convert value of type 'Double' to specified type 'String'
+tests/sema/literal_operator_types.swift:10:18: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/literal_operator_types.swift:11:9: error: cannot convert value of type 'PartialRangeUpTo<String>' to expected argument type 'Int'

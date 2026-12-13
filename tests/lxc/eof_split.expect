@@ -1,0 +1,13 @@
+lx: spec.lx:8: 'x' is read at `eof`, where nothing is captured
+exit 2
+lx: spec.lx:8: 'x' is read at `eof`, where nothing is captured
+exit 2
+lx: spec.lx:9: 'x' is read at `eof`, where nothing is captured
+exit 2
+lx: spec.lx:8: 'x' is read at `eof`, where nothing is captured
+exit 2
+lx: spec.lx:8:3: eager and fallback require a source alternative (at 'eof')
+exit 2
+lx: spec.lx:8:3: eager and fallback require a source alternative (at 'eof')
+exit 2
+exit 0

@@ -1,0 +1,50 @@
+(File
+  (Func
+    (Attribute
+      'available'
+      (AvailabilityArg '*')
+      (AvailabilityArg 'deprecated')
+      (AvailabilityArg 'renamed' ':' '"' 'other' '"'))
+    (Attribute '_semantics' '"' 'array.count' '"')
+    (Attribute
+      'objc'
+      (CompoundName 'run' 'with'))
+    'run'
+    (Params)
+    (Block))
+  (Var
+    (Attribute
+      'Wrapper'
+      (String 'value')
+      (Arg 'limit' '3'))
+    'var'
+    (Binding
+      'wrapped'
+      (Initializer '0')))
+  (Var
+    'let'
+    (Binding
+      'a'
+      (Initializer
+        (ObjcKeyPath 'UIApplication' 'shared'))))
+  (Var
+    'let'
+    (Binding
+      'b'
+      (Initializer
+        (Postfix
+          'list'
+          (Member 'map')
+          (Call
+            (KeyPath 'peer' 'id'))))))
+  (PoundDirective 'warning' '"' 'not yet' '"')
+  (PoundDirective 'sourceLocation' 'file' ':' '"' 'a.swift' '"' ',' 'line' ':' '10')
+  (PoundDirective 'sourceLocation')
+  (Func
+    'finish'
+    (Params)
+    (Block
+      (Postfix
+        'discard'
+        (Call 'result'))
+      (Discard 'self'))))

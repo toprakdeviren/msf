@@ -1,0 +1,88 @@
+(File
+  (Var
+    'let'
+    (Binding
+      'a'
+      (Initializer
+        (Postfix
+          (Name
+            'Array'
+            (GenericArgs
+              (TypeComponent
+                'Array'
+                (GenericArgs 'Int'))))
+          (Call)))))
+  (Var
+    'let'
+    (Binding
+      'b'
+      (Initializer
+        (Postfix
+          'f'
+          (Call
+            (Postfix
+              (Name
+                'x'
+                (GenericArgs 'y' 'z'))
+              (Call 'w')))))))
+  (Var
+    'let'
+    (Binding
+      'c'
+      (Initializer
+        (Postfix
+          'f'
+          (Call
+            (Infix 'x' '<' 'y')
+            (Infix 'z' '>' 'w'))))))
+  (Var
+    'let'
+    (Binding
+      'd'
+      (TypeAnnotation
+        (SuffixedType
+          (TypeComponent
+            'Task'
+            (GenericArgs 'Void' 'Never'))
+          (Optional)))
+      (Initializer 'nil')))
+  (Var
+    'let'
+    (Binding
+      'e'
+      (Initializer
+        (Postfix
+          (Name
+            'Signal'
+            (GenericArgs 'Int' 'NoError'))
+          (Trailing
+            (Closure
+              (ClosureHead 's')
+              's'))))))
+  (Var
+    'let'
+    (Binding
+      'f2'
+      (Initializer
+        (Postfix
+          (Name
+            'Unmanaged'
+            (GenericArgs 'AnyObject'))
+          (OptionalChain)
+          (Member 'self')))))
+  (Func
+    '~='
+    (GenericParams
+      (GenericParam 'T' 'P'))
+    (Params
+      (Param 'a' 'T')
+      (Param 'b' 'T'))
+    (Result 'Bool')
+    (Block 'true'))
+  (If
+    (Conditions
+      (Infix
+        (Infix 'a' '<' 'b')
+        '&&'
+        (Infix 'c' '>' 'd')))
+    (Block)))

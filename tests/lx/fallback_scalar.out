@@ -1,0 +1,6 @@
+   0    1:1    pos=0     len=1    w                                                 'a'
+   1    1:2    pos=1     len=4    y                                                 'éé'
+   2    1:6    pos=5     len=1    w                                                 'b'
+   3    1:7    pos=6     len=1    newline                                           '\n'
+   4    2:1    pos=7     len=0    eof                                               ''
+-- 7 bytes, valid UTF-8: yes, plain runs skipped 2 bytes

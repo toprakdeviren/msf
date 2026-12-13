@@ -1,0 +1,4 @@
+== tests/sema/unwrap_member.swift
+tests/sema/unwrap_member.swift:2:7: error: value of type '[Int]' has no member 'nosuch'
+tests/sema/unwrap_member.swift:4:5: error: value of optional type 'String?' must be unwrapped to refer to member 'count' of wrapped base type 'String'
+tests/sema/unwrap_member.swift:7:5: error: value of optional type 'S?' must be unwrapped to refer to member 'v' of wrapped base type 'S'

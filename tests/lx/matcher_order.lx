@@ -1,0 +1,32 @@
+-- The matcher's order (match.c): of the ways a pattern matches, the captures are those of the
+-- first way a recursive backtracker finds: alternatives as written, repeats greedily and then
+-- fewer, a repeat of one unit giving its units back one by one. A token's value is a capture's
+-- length, a diagnostic's position a capture's start.
+
+lines nl
+
+token give_back   value n
+token bounded     value n
+token alternative value n
+token repeated    value n
+token counted     value n
+token without     value n
+token word
+token newline
+token eof
+
+diag here error "here"
+
+class lower = 'a'..'z'
+pattern nl = U+000A
+
+mode code
+  a:'x'* 'x' 'y'                            -> emit give_back n=#a
+  a:'m'{2..5} 'm' 'm' 'n'                   -> emit bounded n=#a
+  a:('k' | 'k' 'k')* 'k' b:'k'+ 'z'         -> emit alternative n=#a, diag here at b
+  (c:'q'+ ',')* 'w'                         -> emit repeated n=#c, diag here at c
+  h:'#'+ 'p' t:'#'* 'p' '#'{#h}             -> emit counted n=#t
+  s:(lower+ without 'bad') '.'              -> emit without n=#s
+  lower+      -> emit word
+  nl          -> emit newline
+  eof         -> emit eof

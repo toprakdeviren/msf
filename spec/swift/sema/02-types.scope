@@ -1,0 +1,438 @@
+-- ── Types: what is before a dot (a member is looked up in the type of what is before it) ──
+-- a declaration's type: its annotation's, else its value's; a function's call: its result's
+typed Binding type share without value
+typed Binding value expr
+typed OptionalBinding type unwraps
+typed OptionalBinding value expr unwraps
+-- `if let url`: the url around it (its `refers` reference), one optional less
+typed OptionalBinding pattern expr unwraps
+-- `for x in xs`: x is an element of xs (`[Point]`: a Point)
+typed For type
+-- `case .first(let i)`, `if case let (a, b) = t`: what the pattern matches, down to the name
+typed BindingPattern, CaseCondition, Catch matched
+typed For sequence expr element "Element"
+typed Param, ClosureParam type
+typed Accessor declared
+typed Func, SubscriptDecl result calls
+typed Func "()" calls
+typed TypeDecl, Typealias itself
+-- `<S: Subscriber>`: S's members are Subscriber's; `var pointee: Pointee` (UnsafePointer's)
+-- not known without what stands for Pointee
+typed GenericParam constraint parameter
+typed GenericParam itself parameter
+typed AssociatedType itself parameter bound inheritance default default
+typed EnumElement enclosing calls params
+typed EnumElement enclosing
+-- the type a type node names: `T?` is T, one optional more; `A.B` is B; `any P`, `some P`,
+-- `inout T`: their last; `[T]`, `[K: V]`
+type TypeAnnotation, Result, SuffixedType, TypeComponent first
+-- where an expression is: `[Int]()`, `Box<Int>(…)` (a name with arguments)
+type TypeExpression, Name first
+-- `repeat each T`, `each T`: a pack (T's elements, each argument going to it one), not a T
+-- `some P`: one type the declaration hides (what its returns are), not a value of P (`any P`)
+type TypeName, Type last pack 'each' 'repeat' opaque 'some' concurrent Attribute 'Sendable' isolated global_actor convention 'convention' 'c' 'block' 'thin'
+-- `a as? T`: a T?; `a as! T`, `a as T`: a T (`as`: a converts to T); `a is T`: a Bool
+type Cast last optional '?' coerces 'as' test 'is' "Bool"
+-- `(Int) throws -> Int`: its parameters (a tuple type's elements), its result (its last kid);
+-- `inout` before a parameter's type is part of it (`(inout Int) -> Void` is not `(Int) -> Void`)
+type FunctionType function marks 'inout' words 'borrowing' 'consuming'
+-- `{ (x: Int) throws -> Int in … }`: (Int) throws -> Int; no result written: `-> ()` (the
+-- arrow also of a function type the solver makes: `{ $0 + 1 }`)
+type ClosureHead function ClosureParam "->" "()" marks 'inout' words 'borrowing' 'consuming'
+type CollectionType "Array" "Dictionary"
+-- a message's types and names: `[Int : String]?`, `Box<any P>.Type`, `((Int) -> Int)?`,
+-- `(x: Int, String)`, `f(a:_:)`, `'x', #2`, `'IntStyle<Int>.Input' (aka 'Int')`
+write optional '?' metatype '.Type' arguments '<' ', ' '>' sugared '[' ' : ' ']'
+      existential 'any ' list '(' ', ' ')' label ': ' result ' ' unlabeled '_'
+      compound '(' ':' ')' quoted "'" "'" numbered '#' items ', ' variadic '...' aka " (aka '" "')"
+      opaque 'some ' convention '@' '(' ')' pack 'each ' expansion 'repeat '
+-- `Decodable & Encodable`: each (an alias of it, a type inheriting it: of both)
+type Composition each inert "Sendable" "Copyable" "Escapable" "BitwiseCopyable"
+-- `T: ~Copyable`: no protocol of T's bound, none added (T conforms to what its other bounds say)
+type Inverse none
+optional Optional "Optional" implicit ImplicitlyUnwrapped metatype Metatype 'Type' 'Protocol'
+-- literals: of the type their place expects (`let d: Double = 1`, `x + 1`, `let c: Character
+-- = "a"`), else their own; a type called with one alone (`Int32(5)`, `Double(1)`,
+-- `Locale.Region("AF")`): of that type, as `5 as Int32` (swiftc's literal coercion)
+literal String "String" contextual coerced as "ExpressibleByStringLiteral" "ExpressibleByExtendedGraphemeClusterLiteral" "ExpressibleByUnicodeScalarLiteral"
+  inits "stringLiteral" "extendedGraphemeClusterLiteral" "unicodeScalarLiteral" single grapheme scalar
+  text string_segment escape margin string_begin multiline "\" "#"
+-- `"x=\(count: 4)!"`: its type's StringInterpolation makes it: `appendLiteral("x=")`,
+-- `appendInterpolation(count: 4)`, `appendLiteral("!")`, then `init(stringInterpolation:)`
+interpolation String Interpolation via "StringInterpolation" append "appendInterpolation"
+  literal "appendLiteral" init "stringInterpolation"
+literal int_lit "Int" "Double" contextual coerced digits "_" radix "0x" "16" "0o" "8" "0b" "2"
+  as "ExpressibleByIntegerLiteral" inits "integerLiteral"
+-- `var b: ObjCBool = false`; `true` is 1, `false` 0 (the value a back end makes)
+literal keyword "Bool" spelled 'true' 'false' values "1" "0" contextual coerced as "ExpressibleByBooleanLiteral"
+  inits "booleanLiteral"
+literal float_lit "Double" contextual coerced digits "_" as "ExpressibleByFloatLiteral"
+  inits "floatLiteral"
+-- `-1`, `-1.5` (the parser's): a number literal, negative
+literal Negative "Int" "Double" with int_lit contextual coerced negates as "ExpressibleByIntegerLiteral"
+  inits "integerLiteral"
+literal Negative "Double" with float_lit contextual coerced negates as "ExpressibleByFloatLiteral"
+  inits "floatLiteral"
+-- `#/a/#`: a Regex<Substring>; `#/(a)b/#`: a Regex<(Substring, Substring)>, its tuple one element
+-- longer for each capture (a named one: labeled), an optional one when a repeat that may take no
+-- time (`(a)?`) or an alternative (`(a)|b`) holds it
+literal Regex "Regex" of "Substring" captures RegexCapture labeled label maybe RegexOptional, RegexAlternation closed close
+-- `[1: 2]`, `[:]`, `[1]`: their kids' type their arguments (`[1, 2]`: Array<Int>); where a type of
+-- the protocol is expected (`let s: Set<UInt8> = [0, 1]`), of it: its arguments the elements', or
+-- its associated types of these names (ExpressibleByArrayLiteral, ExpressibleByDictionaryLiteral)
+literal Collection "Dictionary" with Pair contextual elements "Key" "Value"
+  as "ExpressibleByDictionaryLiteral" inits "dictionaryLiteral"
+literal Collection "Dictionary" spelled ':' contextual elements "Key" "Value"
+  as "ExpressibleByDictionaryLiteral" inits "dictionaryLiteral"
+literal Collection "Array" contextual elements "ArrayLiteralElement" as "ExpressibleByArrayLiteral" inits "arrayLiteral"
+-- `a = b`: nothing (an empty tuple)
+literal Infix "()" with Assign
+-- `a?.b.c(1)!.d`: a chain of steps on its base's type
+chain Postfix
+-- swiftc: "value of type 'E' has no member 'x'", `E.x`: "type 'E' has no member 'x'"
+diag member_unwrap "value of optional type '{other}' must be unwrapped to refer to member '{name}' of wrapped base type '{third}'"
+diag no_member "value of type '{other}' has no member '{name}'"
+-- a value of a plain value type where another one is expected: no conversion between them
+diag must_unwrap "value of optional type '{name}' must be unwrapped to a value of type '{other}'"
+diag convert_specified "cannot convert value of type '{name}' to specified type '{other}'"
+diag convert_default "default argument value of type '{name}' cannot be converted to type '{other}'"
+diag convert_return "cannot convert return expression of type '{name}' to return type '{other}'"
+-- `let a: Int = \S.x`, `return \S.x`, `v = \S.x` where an Int is: swiftc's words for a key path
+-- (an argument's, an element's: as any value's)
+diag keypath_contextual "cannot convert key path type '{name}' to contextual type '{other}'"
+-- `error as? NSError`, `object as? AnyHashable`, `3 as? Int`: no cast is needed (swiftc:
+-- CheckedCastKind::Coercion, TypeCheckConstraints.cpp)
+diag cast_always warning "conditional cast from '{name}' to '{other}' always succeeds"
+succeeds Cast 'as' '?' reports cast_always
+-- where a value is cast: an error is an NSError (`self as? P` in `extension Error`, NSError a P)
+bridges "Error" "NSError"
+-- `unsafeBitCast(self, to: NSCache<AnyObject, AnyObject>.self)`: a downcast; `unsafeBitCast(c, to:
+-- A.self)`, c of A or of a subclass of it: none needed (swiftc: MiscDiagnostics.cpp
+-- checkForSuspiciousBitCasts)
+diag bitcast_noop warning "'unsafeBitCast' from '{name}' to '{other}' is unnecessary and can be removed"
+diag bitcast_downcast warning "'unsafeBitCast' from '{name}' to '{other}' can be replaced with 'unsafeDowncast'"
+check calls named "unsafeBitCast" kinds 'class'
+  alike -> bitcast_noop types
+  super -> bitcast_noop types
+  sub -> bitcast_downcast types
+diag thrown_function "invalid conversion of thrown error type '{name}' to '{other}'"
+-- `let a: B<String> = b`, b a `B<Int>` (`Int?` where `String?` is): swiftc words it as an assignment
+diag convert_assign outer "cannot assign value of type '{name}' to type '{other}'"
+interconverts "CGFloat" "Double"
+converts Binding value reports convert_specified unwrap must_unwrap values 'struct' 'enum'
+  throwing thrown_function
+  arguments convert_assign
+  -- `let y: T = s` in `func f<T>`: a type parameter is no other type
+  parameters
+  of KeyPath keypath_contextual
+converts Param default reports convert_default unwrap must_unwrap values 'struct' 'enum'
+  throwing thrown_function
+  parameters
+  of KeyPath keypath_contextual
+-- `func get() -> Int { value }`, `value: T`: T is no Int
+opaque GenericParam unless Requirement '=='
+-- `where T: Collection`: T's constraint (`where T == Int`: none)
+bounds Requirement unless '=='
+-- `where L.Output == Bool`, `associatedtype Element where Self.Element == Self.Iterator.Element`:
+-- the two types one
+equates Requirement '=='
+-- `func a() -> Self { return C() }` in a class: Self is dynamic (a subclass's)
+converts Return value reports convert_return unwrap must_unwrap values 'struct' 'enum'
+  dynamic "Self" 'class'
+  parameters
+  of KeyPath keypath_contextual
+-- `func h<T: Equatable>(_ x: T)` called with a value of a type that does not conform
+diag requires_conform "global function '{name}' requires that '{other}' conform to '{third}'"
+diag conflicting_args "conflicting arguments to generic parameter '{name}' ('{other}' vs. '{third}')"
+constrains Func reports requires_conform conflicting conflicting_args
+diag convert_argument "cannot convert value of type '{name}' to expected argument type '{other}'"
+diag coerced_any warning "expression implicitly coerced from '{name}' to '{other}'"
+converts Call, Subscript value reports convert_argument unwrap must_unwrap values 'struct' 'enum'
+  pairs "UnsafeMutablePointer" "UnsafePointer" "UnsafeMutablePointer" "UnsafeMutableRawPointer"
+  "UnsafeMutablePointer" "UnsafeRawPointer" "UnsafePointer" "UnsafeRawPointer"
+  "UnsafeMutableRawPointer" "UnsafeRawPointer" throwing thrown_function
+  -- `&x` where a pointer is: the pointer types it becomes; an array's, a pointer of its element;
+  -- an array (no `&`) where a pointer that does not change what it points to is: one of its element;
+  -- a String there: a C string
+  pointer InOut "UnsafeMutablePointer" "UnsafePointer" "UnsafeMutableRawPointer" "UnsafeRawPointer"
+  "AutoreleasingUnsafeMutablePointer" elements "Array" readonly "UnsafePointer" "UnsafeRawPointer"
+  text "String" "CChar" "Int8" "UInt8"
+  coerce "Any" coerced_any
+  parameters
+diag convert_element "cannot convert value of type '{name}' to expected element type '{other}'"
+converts Collection kids reports convert_element values 'struct' 'enum'
+diag binary_operands "binary operator '{name}' cannot be applied to operands of type '{other}' and '{third}'"
+-- `if s`, `case let x where x + 1`: a condition is a Bool
+diag condition_convert "cannot convert value of type '{name}' to expected condition type '{other}'"
+diag int_condition "type '{name}' cannot be used as a boolean; test for '!= 0' instead"
+converts Conditions kids reports condition_convert values 'struct' 'enum' as "Bool" but "BinaryInteger" int_condition
+converts CaseItem, CatchItem last reports condition_convert values 'struct' 'enum' as "Bool" but "BinaryInteger" int_condition
+-- `c ? a : b`: c a condition; a and b, what the whole expects (`expects … outer`, below)
+-- `"s" as Int`: the operand where the type it is coerced to is (`coerces 'as'`)
+diag coerce_convert "cannot convert value of type '{name}' to type '{other}' in coercion"
+converts Infix first with Cast reports coerce_convert values 'struct' 'enum'
+converts Infix first with Ternary reports condition_convert values 'struct' 'enum' as "Bool" but "BinaryInteger" int_condition
+-- `c ? 1 : "s"`: no type the branches join in; the first branch's, and the one that does not convert
+diag ternary_mismatch "result values in '? :' expression have mismatching types '{other}' and '{name}'"
+converts Infix joined with Ternary reports ternary_mismatch values 'struct' 'enum'
+-- `func f(_ x: Int) -> Int`, `-> Double`: `let r = f(1)` says neither
+diag ambiguous_use "ambiguous use of '{name}'"
+converts Call ambiguous reports ambiguous_use values 'struct' 'enum'
+-- `let a = f()` of `f<T>() -> T`, `let b = Box()`, `let c = Optional.none`: nothing says T
+diag not_inferred "generic parameter '{name}' could not be inferred"
+-- `Dictionary()`: more than one initializer takes it, swiftc tells `Key` only
+-- `type(of: x)`: its `Metatype` is the metatype of x, which the compiler gives the call itself
+fact dynamic_of is Param 'of'
+fact told_by_call is Func 'type' has dynamic_of in params
+metatyped "type"
+converts Call uninferred reports not_inferred values 'struct' 'enum' contested unless told_by_call
+converts Member uninferred reports not_inferred values 'struct' 'enum'
+diag heterogeneous "heterogeneous collection literal could only be inferred to '[Any]'; add explicit type annotation if this is intentional"
+converts Collection mixed in Initializer reports heterogeneous values 'struct' 'enum'
+-- `["a": 1, "b": "c"]`, `[1: "a", "b": "c"]`: the keys' type (AnyHashable when they have no one) and the
+-- values' (Any when they have no one): {name} the keys', {other} the values'
+diag heterogeneous_pairs "heterogeneous collection literal could only be inferred to '[{name} : {other}]'; add explicit type annotation if this is intentional"
+converts Collection mixed with Pair in Initializer reports heterogeneous_pairs values 'struct' 'enum' keys "AnyHashable"
+-- `run { return 5 }`, run's `() -> Void`
+diag closure_result "cannot convert value of type '{name}' to closure result type '{other}'"
+converts Return value in Closure reports closure_result values 'struct' 'enum' void "Void" "()"
+  dynamic "Self" 'class'
+-- `run { "s" }`, run's `() -> Int`: a closure's one expression is its result (`-> Void`: its value
+-- unused, no error)
+converts Closure alone reports closure_result values 'struct' 'enum'
+  dynamic "Self" 'class'
+diag force_plain "cannot force unwrap value of non-optional type '{name}'"
+converts Force forced reports force_plain values 'struct' 'enum'
+-- `x?.a`, `if let y = x` of a value of no optional type
+diag chain_plain "cannot use optional chaining on non-optional value of type '{name}'"
+converts OptionalChain forced reports chain_plain values 'struct' 'enum'
+diag bind_plain "initializer for conditional binding must have Optional type, not '{name}'"
+converts OptionalBinding forced reports bind_plain values 'struct' 'enum'
+-- `..<"x" + 1`: a PartialRangeUpTo<String> no `+` takes, the 1 an Int
+-- `a == b` of two `K?`: `Optional`'s `==` is there only where its Wrapped is Equatable
+diag operator_requires "operator function '{name}' requires that '{other}' conform to '{third}'"
+converts Infix operands reports binary_operands values 'struct' 'enum' except "CGFloat" "Double"
+  unfit convert_argument unmet operator_requires
+-- `v = b`, b a `B<Int>` where `B<String>` is: at the `=` (a function's mismatch: at b)
+converts Infix last with Assign reports convert_assign values 'struct' 'enum' except "CGFloat" "Double"
+  arguments convert_assign anchored
+  of KeyPath keypath_contextual
+diag pattern_mismatch "expression pattern of type '{name}' cannot match values of type '{other}'"
+converts CaseLabel kids reports pattern_mismatch values 'struct' 'enum' except "CGFloat" "Double"
+converts CaseItem pattern reports pattern_mismatch values 'struct' 'enum' except "CGFloat" "Double"
+diag for_requires "for-in loop requires '{name}' to conform to '{other}'"
+needs For sequence "Sequence" reports for_requires unless 'await'
+needs For sequence "AsyncSequence" reports for_requires when 'await'
+diag circular_reference "circular reference"
+circular diag circular_reference
+diag convert_dict_value "cannot convert value of type '{name}' to expected dictionary value type '{other}'"
+converts Pair last reports convert_dict_value values 'struct' 'enum' except "CGFloat" "Double"
+diag thrown_convert "thrown expression type '{name}' cannot be converted to error type '{other}'"
+converts Block alone in Func reports convert_return values 'struct' 'enum' except "CGFloat" "Double"
+  dynamic "Self" 'class' parameters of KeyPath keypath_contextual
+converts Accessors alone reports convert_return values 'struct' 'enum' except "CGFloat" "Double"
+  dynamic "Self" 'class' parameters of KeyPath keypath_contextual
+diag type_no_member "type '{other}' has no member '{name}'"
+diag no_dynamic_member "value of type '{other}' has no dynamic member '{name}' using key path from root type '{third}'"
+-- `@dynamicMemberLookup struct A`: any name may be its subscript's
+fact member_lookup_attribute is Attribute 'dynamicMemberLookup'
+fact dynamic_members is TypeDecl has member_lookup_attribute
+-- `_x`: the synthesized interfaces leave out members with an underscore (`_cVarArgEncoding`)
+-- a method of a type, named through it (`W.m`), is a function of a value of the type that gives it
+fact static_func 'static' 'class'
+fact instance_func is Func but static_func
+diag instance_on_type "instance member '{name}' cannot be used on type '{other}'; did you mean to use a value of this type instead?"
+-- `s.shared`, `\S.shared` of a `static var shared`
+fact static_member is Binding, Func, SubscriptDecl, TuplePattern, Tuple 'static' 'class' before 'static' 'class'
+diag static_on_instance "static member '{name}' cannot be used on instance of type '{other}'"
+step Member member name itself 'self' curried instance_func unfit instance_on_type onvalue static_member static_on_instance reports no_member type_no_member unwrap member_unwrap unless dynamic_members dynamic String "dynamicMember" no_dynamic_member paths
+  except "Type" "Protocol" "self" "init" "_*"
+fact failable is Init '?' '!'
+-- `init(…)`: a value of the type it is called on (`S(…)`, an inherited one's too); `init?`: an
+-- optional one
+typed Init self calls params optional failable
+-- `c(4)` of a value: its `callAsFunction`
+step Call call "callAsFunction"
+-- `f { … }`, `f(x) { … }`: a call by trailing closures, or part of the call before
+step Trailing trailing
+step Force unwrap
+step OptionalChain chain
+step PostfixOp operator
+diag no_subscripts "value of type '{other}' has no subscripts"
+-- `x[keyPath: kp]`: any type's
+step Subscript subscript 'subscript' reports no_subscripts except 'keyPath'
+through Initializer, Default
+through Tuple, Await, InOut expr
+through Try optional '?' flat expr
+-- `(1, "a")`: (Int, String); `(x: 1, y: 2)`: (x: Int, y: Int); `let (a, b) = t`: t's elements
+tuple Tuple element Arg label label value value
+tuple TupleType element TupleTypeElement label names
+tuple TuplePattern label label
+-- a call's candidates (swiftc: CSRanking.cpp): a plain one before a generic one; a literal of
+-- its own type (`f(1)`: f(Int), not f(Double)); then one of a more specialized type (swiftc:
+-- isDeclAsSpecializedAs: a protocol extension's member after one that is not, but a requirement
+-- `witnessed` stands for its witness: `d == d` is Equatable's `==`; Array's subscript over
+-- Collection's), then one that leaves fewer
+-- parameters without an argument (`Dictionary()`: init(), not init(dictionaryLiteral:...)); none taking the arguments' types,
+-- the one whose labels do (its arguments reported); of those, the one whose arguments only lack an
+-- unwrap (`converts … unwrap`: `xs[o]`, `f(o)` of `f(Int)`, `f(String)`); a declaration of the
+-- module itself over an imported one of the same signature (swiftc: removeShadowedDecls); of
+-- two protocols' members, the one whose function parameters ask for fewer effects (a closure
+-- that cannot throw: `map` of LazySequenceProtocol over the one that rethrows)
+rank by level unmet avoided shadowed unapplied direct_init unbound plain interconverted exact unknown literal specialized uninferred effectful omitted variadic narrowed optional_result disfavored labels results
+rank when uninferred settled
+rank when plain settled
+rank when literal forced except_none
+rank when specialized settled independent
+rank specialized non_default owner requirements conditions parameters
+rank shadowed module unless_unwitnessed
+-- The first matching conversion rule decides; named tuple elements can move to matching labels.
+diag reordered_tuple warning "implicit reordering of tuple elements from '{name}' to '{other}' is deprecated; this will be an error in a future Swift language mode"
+when convert have tuple want tuple reordered -> reorder warning reordered_tuple
+when convert labels -> no
+-- a function where a function is: part by part (`{ $0 + 1 }` where `(Wrapped) -> U?` is: its
+-- parameters the place's, its result into U?), alike or not
+-- `{ index, count in … }` where the place's one parameter is `(Int, Int)`: its parameters the
+-- tuple's elements (swiftc: the closure's parameters spread); `zip(a, b).map(f)`, f of two
+when convert have function want function spread -> parts
+when convert have function want function -> parts
+when convert alike -> yes
+-- `(a, b)` where `(lo: Int?, hi: Int?)` is: element by element, the place's labels
+when convert have tuple want tuple -> elements
+-- Every value converts to these; `AnyHashable` has the additional erasure rule below.
+-- The first is the common type for heterogeneous values. With result context enabled, it can
+-- also be a generic call's expected result when its arguments conflict (`print(b ?? "nil")`).
+top "Any" "AnyObject" "AnyHashable"
+-- `AnyHashable`: a value conforming to Hashable (another: not known; not all conformances known)
+erases "AnyHashable" "Hashable"
+when convert want erasing -> erases
+when convert have none want top -> no
+when convert want top -> yes
+-- `fatalError()` (a Never) where an Int is
+bottom "Never"
+when convert have bottom -> yes
+-- `x` where `T?` is: x, or what it wraps, as T; an optional where no optional is: no
+when convert want optional -> unwrap
+-- `nil` where no optional is: a type that adopts ExpressibleByNilLiteral (`x == nil`'s
+-- `_OptionalNilComparisonType`)
+when convert have none want nominal -> adopts
+when convert have optional -> no
+-- a generic parameter takes only itself
+when convert want parameter same -> yes
+when convert want parameter -> no
+-- a type parameter where what its constraint reaches is: yes (`T: C` where a C is, a class's
+-- dynamic `Self` where the class is; swiftc: archetype_to_super, derived_to_base); where another
+-- struct or class is: no
+when convert have parameter want nominal bound -> reaches
+when convert have parameter want concrete -> no
+when convert have parameter -> unknown
+-- two of one name: their arguments decide (a type parameter among them: not known; those of a
+-- `covariant` type convert one by one: `[D]` where `[C]` is; the others' must be alike: `Box<Int>`
+-- where `Box<String>` is, no); `CGFloat` and `Double`; a superclass, a protocol
+covariant "Array" "Set" "Dictionary"
+when convert have nominal want nominal same covariant -> elements
+when convert have nominal want nominal same -> no
+when convert have nominal want nominal pair -> yes
+-- a struct, an enum: none other is one
+when convert have nominal want sealed -> no
+when convert have nominal want nominal -> reaches
+when convert -> no
+-- `.red`: a member of the type its place expects: an annotated value's, a function's result,
+-- a switch's subject's, the other operand's (`c == .red`, `b = .red`); one it has not: swiftc's
+-- "type 'E' has no member 'x'"
+contextual ImplicitMember reports type_no_member
+expects Binding value from type
+expects Param default from type
+-- `func f() -> some P`: each value of one type (swiftc: TypeCheckGeneric, opaque underlying types)
+diag opaque_differs "function declares an opaque return type '{name}', but the return statements in its body do not have matching underlying types"
+expects Return value from Func result differs opaque_differs
+expects Return value from Closure, SubscriptDecl, Init, Deinit result
+-- `throw .x` in `func f() throws(E)` or a typed-throwing closure: expects the thrown error type;
+-- untyped `throws` / `do-catch` expects `any Error`
+expects Throw value from Func, Init, Closure thrown else "Error"
+-- a property's getter: its type (`var a: Int { return 1 }`); of the two, the nearer around
+expects Return value from Binding type
+-- a body's one expression is its function's result (`func f() -> Int { a }`), a getter's its
+-- property's type (`var b: String { a }`)
+expects Block kids from Func result alone in Func
+expects Block kids from Binding type alone in Accessor when 'get' 'borrow'
+expects Block kids from SubscriptDecl result alone in Accessor when 'get' 'borrow'
+expects Accessors kids from Binding type alone
+-- `subscript(i: Int) -> Int { "s" }`: its result
+expects Accessors kids from SubscriptDecl result alone
+-- `case 65...90:` of a UInt8: matched by `~=` (a ClosedRange<UInt8>), not converted
+expects CaseLabel kids from Switch subject expr match '~=' casts Cast IsPattern
+-- `case .a(let x) where x < 3:`: its pattern (with a guard the item is a node of its own)
+expects CaseItem pattern from Switch subject expr match '~=' casts Cast IsPattern
+expects CaseCondition pattern from CaseCondition value expr match '~=' casts Cast IsPattern
+expects Tuple kids elementwise
+-- `(a: 1)`: the element's value, what the element is expected to be
+expects Arg value outer
+expects Infix operands without Ternary
+-- `c ? .a : .b`: the branches expect what the whole expects
+expects Infix kids outer with Ternary
+expects Ternary kids outer
+-- `Box<Int>`: a type's arguments, put for its parameters in its members' types; one its
+-- parameter's protocol does not take (`L<Int, Void>` of `class L<O, F: Error>`): swiftc's
+-- "type 'Void' does not conform to protocol 'Error'"
+diag not_conforming "type '{name}' does not conform to protocol '{other}'"
+arguments GenericArgs reports not_conforming
+spelled 'true' 'false' as "Bool"
+none 'nil' as "ExpressibleByNilLiteral" discard '_'
+-- operators: `static func ==` is a declaration of ==; `a == b` looks it up among the members
+-- of a's and b's types and at the outermost scopes (`infix operator ==`: not a use)
+diag operator_unfound "cannot find operator '{name}' in scope"
+diag increment_unfound "cannot find operator '{name}' in scope; did you mean '+= 1'?"
+diag decrement_unfound "cannot find operator '{name}' in scope; did you mean '-= 1'?"
+operators operator unfound operator_unfound '++' increment_unfound '--' decrement_unfound
+-- `1 + 2.5`: an operator of literals of different own types (Int, Double) is chosen by its
+-- candidates (Double's `+`), not by the literals' defaults (swiftc: a default is a preference)
+apply Infix, Prefix literals Infix
+-- `-a` a prefix operator's, `a...` a postfix one's (`prefix static func ...(maximum:)`, `postfix
+-- static func ...(minimum:)`: two of one name and arity)
+fact prefix_operator 'prefix'
+fact postfix_operator 'postfix'
+diag not_prefix "'{name}' is not a prefix unary operator"
+diag not_postfix "'{name}' is not a postfix unary operator"
+fixity Prefix prefix_operator reports not_prefix
+fixity PostfixOp postfix_operator reports not_postfix
+skip OperatorDecl
+-- `precedencegroup G { higherThan: AdditionPrecedence }`: a group's relations name groups the
+-- modules' tables do not keep (not looked up)
+skip PrecedenceAttribute
+-- `#if DEBUG`, `canImport(UIKit)`: compilation conditions, no names; `#selector(f)`,
+-- `#filePath`: a macro's name (looked up among macros, not here)
+skip Condition deep
+skip MacroExpansion name
+-- `loop: for …`: a statement's label (`break loop` is skipped above); `} onCancel: {`
+skip Labeled
+skip LabeledClosure label
+-- built-in magic identifier literals (`#file`, `#line`, `#column`, `#function`, `#dsohandle`)
+literal MacroExpansion "String" spelled 'file' 'fileID' 'filePath' 'function' contextual coerced
+  as "ExpressibleByStringLiteral" inits "stringLiteral"
+literal MacroExpansion "Int" spelled 'line' 'column' contextual coerced
+  as "ExpressibleByIntegerLiteral" inits "integerLiteral"
+literal MacroExpansion "UnsafeRawPointer" spelled 'dsohandle'
+-- `catch E.code(let c)`, `catch let e as E`, `catch let x where ...`: matched against the
+-- enclosing `do`'s thrown type (`do throws(E)`), else `any Error`
+expects Catch pattern from Do thrown else "Error" match '~=' casts Cast IsPattern
+expects CatchItem pattern from Do thrown else "Error" match '~=' casts Cast IsPattern
+-- value-producing `if` and `switch` expressions (SE-0380): branches join their values
+diag branch_mismatch "branches have mismatching types '{other}' and '{name}'"
+converts If joined reports branch_mismatch values 'struct' 'enum' except "CGFloat" "Double"
+converts Switch joined reports branch_mismatch values 'struct' 'enum' except "CGFloat" "Double"
+expects If then outer
+expects If else outer
+expects Block kids outer alone in If
+expects Switch case outer
+expects Case body outer alone
+force known_element declaration_literal innermost_choice literal_default any_choice non_waiting_literals ripen waiting_literals
+through PackElement pack element expr
+-- pack expansion rule declared below alongside its shape diagnostic
+rank when omitted settled
+-- forced cast that only unwraps optionals, and toll-free CF types converting implicitly
+diag cast_unwraps warning "forced cast from '{name}' to '{other}' only unwraps optionals; did you mean to use '!'?"
+succeeds Cast 'as' '!' unwrap reports cast_unwraps
+bridges implicit "CFBoolean" "NSNumber"
+diag pack_shape "pack expansion requires that '{name}' and '{other}' have the same shape"
+through PackExpansion pack expansion reports pack_shape expr

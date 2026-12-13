@@ -1,0 +1,4 @@
+== tests/sema/extension_generic_shadow.swift
+tests/sema/extension_generic_shadow.swift:12:17: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/extension_generic_shadow.swift:15:17: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/extension_generic_shadow.swift:18:17: error: cannot convert value of type 'Int' to specified type 'String'

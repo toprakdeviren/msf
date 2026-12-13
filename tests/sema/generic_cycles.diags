@@ -1,0 +1,8 @@
+== tests/sema/generic_cycles.swift
+tests/sema/generic_cycles.swift:2:8: error: value type 'X<T>' has infinite size
+tests/sema/generic_cycles.swift:3:19: error: value type 'G<T>' cannot have a stored property that recursively contains it
+tests/sema/generic_cycles.swift:4:8: error: value type 'H<T>' has infinite size
+tests/sema/generic_cycles.swift:5:6: error: value type 'Y<T>' has infinite size
+tests/sema/generic_cycles.swift:6:6: error: recursive enum 'Z<T>' is not marked 'indirect'
+tests/sema/generic_cycles.swift:7:19: error: value type 'O<T>' cannot have a stored property that recursively contains it
+tests/sema/generic_cycles.swift:8:16: error: value type 'A' cannot have a stored property that recursively contains it

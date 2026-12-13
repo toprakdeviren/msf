@@ -1,0 +1,2 @@
+tests/sema/memberwise_other_file/a.swift	MemberwiseOther
+tests/sema/memberwise_other_file/b.swift	MemberwiseOther

@@ -1,0 +1,5 @@
+== tests/sema/local_extension_level.swift
+tests/sema/local_extension_level.swift:3:3: error: attribute 'public' can only be used in a non-local scope
+tests/sema/local_extension_level.swift:3:10: error: declaration is only valid at file scope
+tests/sema/local_extension_level.swift:3:3: error: extension of internal struct cannot be declared public
+tests/sema/local_extension_level.swift:5:1: error: extension of internal struct cannot be declared public

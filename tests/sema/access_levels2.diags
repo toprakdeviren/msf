@@ -1,0 +1,19 @@
+== tests/sema/access_levels2.swift
+tests/sema/access_levels2.swift:4:24: error: method cannot be declared public because its parameter uses a private type
+tests/sema/access_levels2.swift:6:33: error: method cannot be declared internal because its parameter uses a private type
+tests/sema/access_levels2.swift:6:52: error: property must be declared fileprivate because its type uses a private type
+tests/sema/access_levels2.swift:6:71: error: property cannot be declared public because its type uses an internal type
+tests/sema/access_levels2.swift:7:30: error: method cannot be declared public because its parameter uses a private type
+tests/sema/access_levels2.swift:8:13: error: function cannot be declared public because its parameter uses a private type
+tests/sema/access_levels2.swift:12:13: error: function cannot be declared public because its parameter uses an internal type
+tests/sema/access_levels2.swift:13:13: error: function cannot be declared public because its parameter uses an internal type
+tests/sema/access_levels2.swift:14:13: error: function cannot be declared public because its parameter uses an internal type
+tests/sema/access_levels2.swift:15:13: error: function cannot be declared public because its thrown error uses an internal type
+tests/sema/access_levels2.swift:17:13: error: function cannot be declared public because its result uses an internal type
+tests/sema/access_levels2.swift:18:28: error: method cannot be declared public because its parameter uses an internal type
+tests/sema/access_levels2.swift:18:43: error: property cannot be declared public because its type uses an internal type
+tests/sema/access_levels2.swift:18:57: error: initializer cannot be declared public because its parameter uses an internal type
+tests/sema/access_levels2.swift:18:69: error: subscript cannot be declared public because its index uses an internal type
+tests/sema/access_levels2.swift:19:16: error: enum case in an internal enum uses a private type
+tests/sema/access_levels2.swift:20:44: error: property cannot be declared public because its type uses an internal type
+tests/sema/access_levels2.swift:21:44: error: property cannot be declared public because its type uses a private type

@@ -1,0 +1,108 @@
+== tests/contract/pattern_payload.swift
+ref 4:26 Int -> top Swift#164 Swift.Int : Int
+ref 5:18 Int -> top Swift#164 Swift.Int : Int
+ref 5:31 self -> file 5:8 self : W
+ref 5:44 leaf -> member pattern_payload#0 pattern_payload.W.leaf : W
+ref 5:70 node -> member pattern_payload#1 pattern_payload.W.node(_:) : (Int) -> W
+ref 5:86 n -> file 5:75 n : _
+ref 5:88 bitWidth -> member Swift#1355 Swift.FixedWidthInteger.bitWidth : Int
+ref 6:38 Tree -> top pattern_payload#1 pattern_payload.Tree : Tree
+ref 6:44 Tree -> top pattern_payload#1 pattern_payload.Tree : Tree
+ref 7:18 Int -> top Swift#164 Swift.Int : Int
+ref 7:31 self -> file 7:8 self : Tree
+ref 7:44 leaf -> member pattern_payload#3 pattern_payload.Tree.leaf : Tree
+ref 7:70 node -> member pattern_payload#4 pattern_payload.Tree.node(_:_:) : (Tree, Tree) -> Tree
+ref 7:89 l -> file 7:75 l : _
+ref 7:91 size -> member pattern_payload#5 pattern_payload.Tree.size() : () -> Int
+ref 7:98 + -> member Swift#2016 Swift.Int.+(lhs:rhs:) : (Int, Int) -> Int
+ref 7:100 r -> file 7:78 r : _
+ref 7:102 size -> member pattern_payload#5 pattern_payload.Tree.size() : () -> Int
+ref 8:13 W -> top pattern_payload#0 pattern_payload.W : W
+ref 8:19 Int -> top Swift#164 Swift.Int : Int
+ref 8:32 w -> file 8:10 w : W
+ref 8:42 leaf -> member pattern_payload#0 pattern_payload.W.leaf : W
+ref 8:64 node -> member pattern_payload#1 pattern_payload.W.node(_:) : (Int) -> W
+ref 8:84 n -> file 8:73 n : _
+ref 8:86 bitWidth -> member Swift#1355 Swift.FixedWidthInteger.bitWidth : Int
+type W -> top pattern_payload#0 pattern_payload.W : W
+type Int -> top Swift#164 Swift.Int : Int
+type Tree -> top pattern_payload#1 pattern_payload.Tree : Tree
+expr 5:31-5:31 W { W=pattern_payload#0 }
+expr 5:43-5:44 W { W=pattern_payload#0 }
+expr 5:57-5:57 Int { Int=Swift#164 }
+expr 5:75-5:75 Int { Int=Swift#164 }
+expr 5:69-5:76 W { W=pattern_payload#0 }
+expr 5:65-5:76 W { W=pattern_payload#0 }
+expr 5:86-5:86 Int { Int=Swift#164 }
+expr 5:86-5:88 Int { Int=Swift#164 }
+expr 7:31-7:31 Tree { Tree=pattern_payload#1 }
+expr 7:43-7:44 Tree { Tree=pattern_payload#1 }
+expr 7:57-7:57 Int { Int=Swift#164 }
+expr 7:75-7:75 Tree { Tree=pattern_payload#1 }
+expr 7:78-7:78 Tree { Tree=pattern_payload#1 }
+expr 7:69-7:79 Tree { Tree=pattern_payload#1 }
+expr 7:65-7:79 Tree { Tree=pattern_payload#1 }
+expr 7:89-7:89 Tree { Tree=pattern_payload#1 }
+expr 7:89-7:96 Int { Int=Swift#164 }
+expr 7:100-7:100 Tree { Tree=pattern_payload#1 }
+expr 7:100-7:107 Int { Int=Swift#164 }
+expr 7:89-7:107 Int { Int=Swift#164 }
+expr 8:32-8:32 W { W=pattern_payload#0 }
+expr 8:41-8:42 W { W=pattern_payload#0 }
+expr 8:55-8:55 Int { Int=Swift#164 }
+expr 8:73-8:73 Int { Int=Swift#164 }
+expr 8:69-8:73 Int { Int=Swift#164 }
+expr 8:63-8:74 W { W=pattern_payload#0 }
+expr 8:84-8:84 Int { Int=Swift#164 }
+expr 8:84-8:86 Int { Int=Swift#164 }
+decl 4:6 W : W.Type
+decl 4:15 leaf : W
+decl 4:21 node : (Int) -> W
+decl 5:8 size : () -> Int
+decl 5:75 n : Int
+decl 6:15 Tree : Tree.Type
+decl 6:27 leaf : Tree
+decl 6:33 node : (Tree, Tree) -> Tree
+decl 7:8 size : () -> Int
+decl 7:75 l : Tree
+decl 7:78 r : Tree
+decl 8:6 h : (W) -> Int
+decl 8:10 w : W
+decl 8:73 n : Int
+decide 5:44 one -> member pattern_payload#0 pattern_payload.W.leaf : W : W
+  sub Self = W (owner)
+decide 5:70 one -> member pattern_payload#1 pattern_payload.W.node(_:) : (Int) -> W : (Int) -> W
+  sub Self = W (owner)
+  arg 5:75 * -> 0
+  param 0 _ 1 : Int
+decide 5:88 one -> member Swift#1355 Swift.FixedWidthInteger.bitWidth : Int : Int
+  sub Self = Int (owner)
+decide 7:44 one -> member pattern_payload#3 pattern_payload.Tree.leaf : Tree : Tree
+  sub Self = Tree (owner)
+decide 7:70 one -> member pattern_payload#4 pattern_payload.Tree.node(_:_:) : (Tree, Tree) -> Tree : (Tree, Tree) -> Tree
+  sub Self = Tree (owner)
+  arg 7:75 * -> 0
+  arg 7:78 * -> 1
+  param 0 _ 1 : Tree
+  param 1 _ 1 : Tree
+decide 7:91 one -> member pattern_payload#5 pattern_payload.Tree.size() : () -> Int : () -> Int
+  sub Self = Tree (owner)
+decide 7:98 one several -> member Swift#2016 Swift.Int.+(lhs:rhs:) : (Int, Int) -> Int : (Int, Int) -> Int
+  sub Self = Int (owner)
+  arg 7:89 _ -> 0
+  arg 7:100 _ -> 1
+  param 0 lhs 1 : Int
+  param 1 rhs 1 : Int
+decide 7:102 one -> member pattern_payload#5 pattern_payload.Tree.size() : () -> Int : () -> Int
+  sub Self = Tree (owner)
+decide 8:42 one -> member pattern_payload#0 pattern_payload.W.leaf : W : W
+  sub Self = W (owner)
+decide 8:64 one -> member pattern_payload#1 pattern_payload.W.node(_:) : (Int) -> W : (Int) -> W
+  sub Self = W (owner)
+  arg 8:69 * -> 0
+  param 0 _ 1 : Int
+decide 8:86 one -> member Swift#1355 Swift.FixedWidthInteger.bitWidth : Int : Int
+  sub Self = Int (owner)
+literal 5:57 1
+literal 7:57 1
+literal 8:55 1

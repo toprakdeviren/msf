@@ -1,0 +1,4 @@
+== tests/sema/keypath_plain_chain.swift
+tests/sema/keypath_plain_chain.swift:4:11: error: cannot use optional chaining on non-optional value of type 'Int'
+tests/sema/keypath_plain_chain.swift:5:11: error: cannot use optional chaining on non-optional value of type 'Int'
+tests/sema/keypath_plain_chain.swift:5:11: error: value of type 'Int' has no member 'y'

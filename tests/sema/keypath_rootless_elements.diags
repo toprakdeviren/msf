@@ -1,0 +1,6 @@
+== tests/sema/keypath_rootless_elements.swift
+tests/sema/keypath_rootless_elements.swift:5:11: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_rootless_elements.swift:6:11: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_rootless_elements.swift:6:16: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_rootless_elements.swift:15:15: error: cannot infer key path type from context; consider explicitly specifying a root type
+tests/sema/keypath_rootless_elements.swift:17:10: error: cannot infer key path type from context; consider explicitly specifying a root type

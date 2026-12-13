@@ -1,0 +1,2 @@
+== tests/sema/where_extension_bound.swift
+tests/sema/where_extension_bound.swift:7:29: error: value of type 'Int' has no member 'nothing'

@@ -1,0 +1,4 @@
+== tests/sema/nested_member.swift
+tests/sema/nested_member.swift:2:69: error: instance member 'p' of type 'C' cannot be used on instance of nested type 'C.N'
+tests/sema/nested_member.swift:3:53: error: instance member 'q' of type 'A' cannot be used on instance of nested type 'A.M'
+tests/sema/nested_member.swift:8:13: error: missing argument for parameter 'b' in call

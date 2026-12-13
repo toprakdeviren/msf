@@ -1,0 +1,12 @@
+lx: NAME 'my-lang' is not a C name (letters, digits and '_', not a digit first): it makes msf_lexer_tables_NAME
+exit 2
+lx: PREFIX '1X' is not a C name (letters, digits and '_', not a digit first): it begins the token kinds' ids, PREFIXK_KIND
+exit 2
+lx: PREFIX '' is not a C name (letters, digits and '_', not a digit first): it begins the token kinds' ids, PREFIXK_KIND
+exit 2
+lx: NAME 'my-s' is not a C name (letters, digits and '_', not a digit first): it makes msf_parser_tables_NAME
+exit 2
+lx: PREFIX 'S.N' is not a C name (letters, digits and '_', not a digit first): it begins the node kinds' ids, PREFIXN_KIND
+exit 2
+lx: NAME 'my-s' is not a C name (letters, digits and '_', not a digit first): it makes msf_sema_tables_NAME
+exit 2

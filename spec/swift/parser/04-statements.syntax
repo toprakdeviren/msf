@@ -1,0 +1,82 @@
+-- ═══════════════════════════════════════════════════════════════════════════
+-- 4. Statements
+-- ═══════════════════════════════════════════════════════════════════════════
+
+rule labeled -> node Labeled = identifier ':' (for_stmt | while_stmt | repeat_stmt
+                                               | switch_stmt | if_stmt | do_stmt)
+
+rule control = if_stmt | guard_stmt | for_stmt | while_stmt | repeat_stmt | switch_stmt
+             | do_stmt | defer_stmt | return_stmt | throw_stmt | break_stmt
+             | continue_stmt | fallthrough_stmt | discard_stmt | yield_stmt
+
+rule if_stmt -> node If = 'if' conditions:conditions
+                          (then:code_block else_clause?
+                          | !'{' report lbrace_if line_skip (then:code_block else_clause? | stmt_skip))
+rule else_clause = 'else' (else:(if_stmt | code_block) | !'{' !'if' report lbrace_else line_skip (else:code_block | stmt_skip))
+rule guard_stmt -> node Guard = 'guard' conditions:conditions
+                                ('else' (else:code_block | !'{' report lbrace_guard line_skip (else:code_block | stmt_skip))
+                                | !'else' report else_guard line_skip (else:code_block | stmt_skip))
+rule while_stmt -> node While = 'while' conditions:conditions
+                                (body:code_block | !'{' report lbrace_while line_skip (body:code_block | stmt_skip))
+rule repeat_stmt -> node Repeat = 'repeat' body:code_block 'while' condition:expression
+rule for_stmt -> node For = 'for' ^'try'? ^'await'? ^'case'? pattern:pattern type:type_annotation?
+                            'in' sequence:with no_trailing expression
+                            ('where' where:with no_trailing expression)?
+                            (body:code_block | !'{' report lbrace_for line_skip (body:code_block | stmt_skip))
+rule defer_stmt -> node Defer = 'defer' body:code_block
+rule do_stmt -> node Do = 'do' (^'throws' (sameline '(' thrown:type ')')?)? body:code_block catch_clause*
+rule catch_clause -> node Catch = 'catch' (!'{' pattern:catch_item (',' pattern:catch_item)*)?
+                                  body:code_block
+rule catch_item -> node? CatchItem = with no_trailing pattern:pattern ('where' with no_trailing expression)?
+rule return_stmt -> node Return = 'return' value:expression?
+rule throw_stmt -> node Throw = 'throw' value:expression
+rule break_stmt -> node Break = 'break' (sameline identifier)?
+rule continue_stmt -> node Continue = 'continue' (sameline identifier)?
+rule fallthrough_stmt -> node Fallthrough = 'fallthrough'
+-- `discard self`; `discard(x)` is a call (swiftc: isStartOfStmt, an identifier or `self` on
+-- the same line)
+-- `yield x`, `yield &x`, `yield (a, b)`
+rule yield_stmt -> node Yield = when coroutine 'yield' (sameline '(' args? ')' | expression)
+rule discard_stmt -> node Discard = 'discard' sameline &(identifier | 'self') expression
+
+-- if, guard, while: conditions, where a '{' is the body, not a trailing closure; an #available
+-- and an #unavailable are not of one list (the first of the other kind reported, once: the flags
+-- saw_available, saw_unavailable, both once it is)
+rule conditions -> node Conditions = with no_trailing without saw_available without saw_unavailable
+                                     condition_list
+rule condition_list = &('#' 'available') condition (',' with saw_available condition_list)?
+                    | &('#' 'unavailable') condition (',' with saw_unavailable condition_list)?
+                    | condition (',' condition_list)?
+rule condition = availability | case_condition | binding_condition | expression
+rule availability -> node Availability = mixed_availability?
+                                          '#' (^'available' '(' availability_arg (',' availability_arg)* ')'
+                                              | ^'unavailable' '(' unavailable_arg (',' unavailable_arg)* ')')
+rule mixed_availability = when saw_available unless saw_unavailable &('#' 'unavailable')
+                          report availability_mixed
+                        | when saw_unavailable unless saw_available &('#' 'available')
+                          report availability_mixed
+-- `#unavailable(*)`: the wildcard is implicit there (reported, read as an argument)
+rule unavailable_arg = &('*' (',' | ')')) report unavailable_wildcard availability_arg | availability_arg
+-- `iOS 13.0`, `*`: one node of tokens each
+rule availability_arg -> node AvailabilityArg = (!(',' | ')') !eof ^any)+
+rule case_condition -> node CaseCondition = 'case' pattern:pattern type:type_annotation?
+                                            ('=' value:expression | report condition_initializer)
+rule binding_condition -> node OptionalBinding = (^'let' | ^'var') pattern:binding_pattern
+                                                 type:type_annotation? ('=' value:expression)?
+
+rule switch_stmt -> node Switch = 'switch' subject:with no_trailing expression
+                                  ('{' without no_trailing switch_items
+                                   ('}' | &eof report expected_switch_end)
+                                  | !'{' report lbrace_switch line_skip stmt_skip)
+rule switch_items = (';' | case:switch_case | if_config)*
+-- recovery: the ':' left out ("expected ':' after 'case'"); not in a type's body, where an #if's
+-- `case a(T)` is an enum's case (config_body tries a switch's first)
+rule switch_case -> node Case = attribute* ('case' case_label (':' | unless in_members report expected_case_colon)
+                                           | ^'default' (':' | unless in_members report expected_default_colon))
+                                case_body
+rule case_label -> node CaseLabel = case_item (',' case_item)*
+rule case_item -> node? CaseItem = pattern:pattern ('where' expression)?
+rule case_body = (';' | !case_end body:(statement | error_statement))*
+rule case_end = 'case' | 'default' | '@' | '}' | config_end | eof
+
+

@@ -1,0 +1,5 @@
+== tests/sema/ternary_common_type.swift
+tests/sema/ternary_common_type.swift:7:16: error: value of optional type 'Int?' must be unwrapped to a value of type 'Int'
+tests/sema/ternary_common_type.swift:8:16: error: value of optional type 'Int?' must be unwrapped to a value of type 'Int'
+tests/sema/ternary_common_type.swift:9:16: error: cannot convert value of type '[Int]?' to specified type 'Int'
+tests/sema/ternary_common_type.swift:14:18: warning: expression implicitly coerced from 'Int?' to 'Any'

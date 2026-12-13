@@ -1,0 +1,6 @@
+== tests/sema/call_labels_best_candidate.swift
+tests/sema/call_labels_best_candidate.swift:2:12: error: extraneous argument labels 'x:y:' in call
+tests/sema/call_labels_best_candidate.swift:3:12: error: extraneous argument labels 'x:y:' in call
+tests/sema/call_labels_best_candidate.swift:6:4: error: incorrect argument label in call (have 'z:', expected 'x:')
+tests/sema/call_labels_best_candidate.swift:9:4: error: extraneous argument labels 'x:y:' in call
+tests/sema/call_labels_best_candidate.swift:12:1: error: no exact matches in call to global function 'same'

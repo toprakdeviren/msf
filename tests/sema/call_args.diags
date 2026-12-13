@@ -1,0 +1,6 @@
+== tests/sema/call_args.swift
+tests/sema/call_args.swift:3:9: error: argument 'v' must precede argument 'w'
+tests/sema/call_args.swift:5:3: error: argument passed to call that takes no arguments
+tests/sema/call_args.swift:7:2: error: incorrect argument label in call (have 'x:z:p:', expected 'x:y:p:')
+tests/sema/call_args.swift:8:2: error: missing arguments for parameters 'x', 'p' in call
+tests/sema/call_args.swift:10:12: error: missing argument for parameter #2 in call

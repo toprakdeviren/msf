@@ -1,0 +1,3 @@
+tests/sema/case_nested_other_file/store.swift	CaseNested
+tests/sema/case_nested_other_file/slice.swift	CaseNested
+tests/sema/case_nested_other_file/rep.swift	CaseNested

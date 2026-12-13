@@ -1,0 +1,2 @@
+== tests/sema/main_script.swift
+tests/sema/main_script.swift:2:1: error: 'main' attribute cannot be used in a module that contains top-level code

@@ -1,0 +1,2 @@
+== tests/sema/literal_array_known_element.swift
+tests/sema/literal_array_known_element.swift:13:11: error: heterogeneous collection literal could only be inferred to '[Any]'; add explicit type annotation if this is intentional

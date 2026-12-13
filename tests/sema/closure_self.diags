@@ -1,0 +1,4 @@
+== tests/sema/closure_self.swift
+tests/sema/closure_self.swift:5:38: warning: reference to property 'n' in closure requires explicit use of 'self' to make capture semantics explicit; this is an error in the Swift 6 language mode
+tests/sema/closure_self.swift:7:77: error: reference to property 'n' in closure requires explicit use of 'self' to make capture semantics explicit
+tests/sema/closure_self.swift:8:21: error: reference to property 'n' in closure requires explicit use of 'self' to make capture semantics explicit

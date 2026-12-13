@@ -1,0 +1,21 @@
+-- A sequence of 70 patterns, one of them a capture: the matcher takes it whole (there was a
+-- limit of 64, past which the rule did not match).
+
+lines nl
+
+token long
+token word
+token newline
+token eof
+
+class lower = 'a'..'z'
+pattern nl = U+000A
+
+mode code
+  'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h' 'i' 'j' 'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h' 'i' 'j'
+  'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h' 'i' 'j' 'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h' 'i' 'j'
+  'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h' 'i' 'j' 'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h' 'i' 'j'
+  'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h' 'i' x:'j'                     -> emit long
+  lower+      -> emit word
+  nl          -> emit newline
+  eof         -> emit eof

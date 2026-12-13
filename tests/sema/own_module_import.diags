@@ -1,0 +1,2 @@
+== tests/sema/own_module_import/a.swift
+tests/sema/own_module_import/a.swift:3:8: warning: file 'a.swift' is part of module 'OwnModuleImport'; ignoring import

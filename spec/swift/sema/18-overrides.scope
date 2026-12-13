@@ -1,0 +1,23 @@
+-- ── Overrides (swiftc: TypeCheckDeclOverride.cpp) ──
+-- A method, a subscript or a property of a class with the name, parameters and type of one of its
+-- superclass's overrides it, and says so. Not a property that is stored (swiftc says another
+-- thing of it: it cannot override), a `static` one, one `final`, a `private` one (not seen from a
+-- subclass; `private(set)` is), one of a getter against one with a setter
+fact overridable is Func, SubscriptDecl, Binding
+fact has_accessors accessors
+fact plain_stored is Binding but has_accessors
+fact final_written 'final' before 'final'
+fact hidden 'private' before 'private' but setter_only
+fact read_only accessors but settable observed
+fact override_written 'override' before 'override'
+fact class_member 'class' before 'class'
+fact method is Func
+-- what each member overrides is kept (the back end's virtual table): its initializers too. A
+-- method's result, a read-only property's type, may be narrowed (a subclass, a non-optional)
+fact initializer is Init
+overrides 'class' override_written of overridable
+  but plain_stored static final_written hidden
+  agree class_member method
+  only read_only
+  diag override_needed
+  records overridable initializer untyped initializer covariant method read_only

@@ -1,0 +1,3 @@
+== tests/sema/where_associated_argument.swift
+tests/sema/where_associated_argument.swift:14:4: error: cannot convert value of type 'String' to expected element type 'Int'
+tests/sema/where_associated_argument.swift:20:20: error: cannot convert value of type '()' to specified type '[String]'

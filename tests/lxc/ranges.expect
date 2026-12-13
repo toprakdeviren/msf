@@ -1,0 +1,16 @@
+lx: spec.lx:2:9: a reversed range (at '0x61')
+exit 2
+lx: spec.lx:2:11: a reversed range (at 'U+0041')
+exit 2
+lx: spec.lx:2:10: a reversed range (at '1')
+exit 2
+lx: spec.lx:1:16: a reversed range (at 'a')
+exit 2
+lx: spec.lx:1:11: a code point is a Unicode scalar: at most U+10FFFF, not U+D800..U+DFFF (at 'U+D800')
+exit 2
+lx: spec.lx:2:11: a code point is a Unicode scalar: at most U+10FFFF, not U+D800..U+DFFF (at 'U+DFFF')
+exit 2
+lx: spec.lx:1:11: a code point is a Unicode scalar: at most U+10FFFF, not U+D800..U+DFFF (at 'U+110000')
+exit 2
+lx: spec.lx:2:3: a code point is a Unicode scalar: at most U+10FFFF, not U+D800..U+DFFF (at 'U+100000061')
+exit 2

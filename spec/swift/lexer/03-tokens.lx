@@ -1,0 +1,42 @@
+-- ═══════════════════════════════════════════════════════════════════════════
+-- 3. Tokens: what the lexer produces
+-- ═══════════════════════════════════════════════════════════════════════════
+
+token identifier      forms plain backtick dollar_num dollar_ident placeholder
+token keyword
+token int_lit         forms ok invalid
+token float_lit       forms ok invalid
+token operator        forms binary_spaced binary_unspaced prefix postfix
+token punct
+token string_begin    flags multiline single_quote   value hashes
+-- a string's text; `escape`: one escape (`\n`, `\u{301}`), its scalar (code point) the value
+token string_segment  forms text escape   value code
+token interp_begin
+token interp_end      flags unterminated
+token string_end      flags multiline single_quote unterminated   value hashes
+token unknown
+token whitespace      forms plain nbsp bom invalid
+token newline
+token comment         forms line block doc_line doc_block hashbang conflict
+token eof
+-- a regex literal is cut like a string: `regex_begin` (`/`, `#/`), its pieces, `regex_end`.
+-- `regex_text`: what has no part in the regex's shape (a character, an escape, a class);
+-- `regex_open`: `(` (a `capture`), `(?<name>` (`named`; its name `regex_name.label`, the
+-- closer of it `regex_name.close`), `(?`, `(*` (a `group` that captures nothing); `regex_alt`:
+-- `|`; `regex_quant`: a repeat (`?`, `*`, `+`, `{2,3}`, a lazy or possessive one too), `optional`
+-- when it may repeat no time at all
+token regex_begin     forms bare extended
+token regex_text
+token regex_open      forms capture named group
+token regex_name      forms label close
+token regex_close
+token regex_alt
+token regex_quant     flags optional
+token regex_end       flags unterminated
+-- the control character that ends a single-line `#/…/#` before its closer (swiftc: an unknown token)
+token regex_control
+
+trivia whitespace, newline, comment
+leading_newline after newline, comment containing nl
+
+

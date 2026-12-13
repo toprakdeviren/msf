@@ -1,0 +1,135 @@
+== tests/contract/alternatives.swift
+ref 1:9 Error -> top Swift#133 Swift.Error : Error
+ref 1:24 Int -> top Swift#164 Swift.Int : Int
+ref 1:32 Int -> top Swift#164 Swift.Int : Int
+ref 2:13 E -> top alternatives#0 alternatives.E : E
+ref 2:19 Int -> top Swift#164 Swift.Int : Int
+ref 3:10 e -> file 2:10 e : E
+ref 4:9 a -> member alternatives#0 alternatives.E.a(_:) : (Int) -> E
+ref 4:24 x -> file 4:15 x : _
+ref 4:26 > -> member Swift#2024 Swift.Int.>(lhs:rhs:) : (Int, Int) -> Bool
+ref 4:32 b -> member alternatives#1 alternatives.E.b(_:) : (Int) -> E
+ref 4:47 x -> file 4:38 x : _
+ref 4:49 < -> member Swift#1946 Swift.Int.<(lhs:rhs:) : (Int, Int) -> Bool
+ref 4:61 x -> file 4:15 x : _
+ref 5:13 a -> member alternatives#0 alternatives.E.a(_:) : (Int) -> E
+ref 5:24 b -> member alternatives#1 alternatives.E.b(_:) : (Int) -> E
+ref 5:37 y -> file 5:15 y : _
+ref 6:9 c -> member alternatives#2 alternatives.E.c : E
+ref 10:21 f -> top alternatives#2 alternatives.f() : () -> ()
+ref 10:33 E -> top alternatives#0 alternatives.E : E
+ref 10:35 a -> member alternatives#0 alternatives.E.a(_:) : (Int) -> E
+ref 10:45 E -> top alternatives#0 alternatives.E : E
+ref 10:47 b -> member alternatives#1 alternatives.E.b(_:) : (Int) -> E
+ref 10:58 print -> top Swift#338 Swift.print(_:separator:terminator:) : (Any..., String, String) -> ()
+ref 10:64 v -> file 10:41 v : _
+type E -> top alternatives#0 alternatives.E : E
+type Error -> top Swift#133 Swift.Error : Error
+type Int -> top Swift#164 Swift.Int : Int
+type Bool -> top Swift#63 Swift.Bool : Bool
+type Any -> builtin
+type String -> top Swift#258 Swift.String : String
+expr 3:10-3:10 E { E=alternatives#0 }
+expr 4:15-4:15 Int { Int=Swift#164 }
+expr 4:11-4:15 Int { Int=Swift#164 }
+expr 4:8-4:16 E { E=alternatives#0 }
+expr 4:24-4:24 Int { Int=Swift#164 }
+expr 4:28-4:28 Int { Int=Swift#164 }
+expr 4:24-4:28 Bool { Bool=Swift#63 }
+expr 4:38-4:38 Int { Int=Swift#164 }
+expr 4:34-4:38 Int { Int=Swift#164 }
+expr 4:31-4:39 E { E=alternatives#0 }
+expr 4:47-4:47 Int { Int=Swift#164 }
+expr 4:51-4:51 Int { Int=Swift#164 }
+expr 4:47-4:51 Bool { Bool=Swift#63 }
+expr 4:61-4:61 Int { Int=Swift#164 }
+expr 5:15-5:15 Int { Int=Swift#164 }
+expr 5:12-5:16 E { E=alternatives#0 }
+expr 5:8-5:16 E { E=alternatives#0 }
+expr 5:26-5:26 Int { Int=Swift#164 }
+expr 5:23-5:27 E { E=alternatives#0 }
+expr 5:19-5:27 E { E=alternatives#0 }
+expr 5:37-5:37 Int { Int=Swift#164 }
+expr 6:8-6:9 E { E=alternatives#0 }
+expr 6:19-6:19 Int { Int=Swift#164 }
+expr 10:21-10:23 () { }
+expr 10:21-10:23 () { }
+expr 10:17-10:23 () { }
+expr 10:33-10:33 E.Type { E=alternatives#0 }
+expr 10:41-10:41 Int { Int=Swift#164 }
+expr 10:37-10:41 Int { Int=Swift#164 }
+expr 10:33-10:42 E { E=alternatives#0 }
+expr 10:45-10:45 E.Type { E=alternatives#0 }
+expr 10:53-10:53 Int { Int=Swift#164 }
+expr 10:49-10:53 Int { Int=Swift#164 }
+expr 10:45-10:54 E { E=alternatives#0 }
+expr 10:64-10:64 Int { Int=Swift#164 }
+expr 10:58-10:65 () { }
+expr 10:58-10:65 () { }
+decl 1:6 E : E.Type
+decl 1:22 a : (Int) -> E
+decl 1:30 b : (Int) -> E
+decl 1:38 c : E
+decl 2:6 t : (E) -> Int
+decl 2:10 e : E
+decl 4:15 x : Int
+decl 4:38 x : Int
+decl 5:15 y : Int
+decl 5:26 y : Int
+decl 9:6 f : () throws -> ()
+decl 10:6 g : () -> ()
+decl 10:41 v : Int
+decl 10:53 v : Int
+conforms E Error -> Swift#133
+conforms E Sendable -> Swift#238
+conforms E SendableMetatype -> Swift#239 refined
+decide 4:9 one -> member alternatives#0 alternatives.E.a(_:) : (Int) -> E : (Int) -> E
+  sub Self = E (owner)
+  arg 4:11 * -> 0
+  param 0 _ 1 : Int
+decide 4:26 one several -> member Swift#2024 Swift.Int.>(lhs:rhs:) : (Int, Int) -> Bool : (Int, Int) -> Bool
+  sub Self = Int (owner)
+  arg 4:24 _ -> 0
+  arg 4:28 _ -> 1
+  param 0 lhs 1 : Int
+  param 1 rhs 1 : Int
+decide 4:32 one -> member alternatives#1 alternatives.E.b(_:) : (Int) -> E : (Int) -> E
+  sub Self = E (owner)
+  arg 4:34 * -> 0
+  param 0 _ 1 : Int
+decide 4:49 one several -> member Swift#1946 Swift.Int.<(lhs:rhs:) : (Int, Int) -> Bool : (Int, Int) -> Bool
+  sub Self = Int (owner)
+  arg 4:47 _ -> 0
+  arg 4:51 _ -> 1
+  param 0 lhs 1 : Int
+  param 1 rhs 1 : Int
+decide 5:13 one -> member alternatives#0 alternatives.E.a(_:) : (Int) -> E : (Int) -> E
+  sub Self = E (owner)
+  arg 5:15 * -> 0
+  param 0 _ 1 : Int
+decide 5:24 one -> member alternatives#1 alternatives.E.b(_:) : (Int) -> E : (Int) -> E
+  sub Self = E (owner)
+  arg 5:26 * -> 0
+  param 0 _ 1 : Int
+decide 6:9 one -> member alternatives#2 alternatives.E.c : E : E
+  sub Self = E (owner)
+decide 10:21 one -> top alternatives#2 alternatives.f() : () -> () : () throws -> ()
+decide 10:35 one -> member alternatives#0 alternatives.E.a(_:) : (Int) -> E : (Int) -> E
+  sub Self = E (owner)
+  arg 10:37 * -> 0
+  param 0 _ 1 : Int
+decide 10:47 one -> member alternatives#1 alternatives.E.b(_:) : (Int) -> E : (Int) -> E
+  sub Self = E (owner)
+  arg 10:49 * -> 0
+  param 0 _ 1 : Int
+decide 10:58 one -> top Swift#338 Swift.print(_:separator:terminator:) : (Any..., String, String) -> () : (Any..., String, String) -> ()
+  arg 10:64 _ -> 0
+  param 0 _ variadic collected 1 : Any
+  param 1 separator default 0 : String
+  param 2 terminator default 0 : String
+literal 4:28 0
+literal 4:51 0
+literal 6:19 0
+conv 10:33 E -> any Error 02-types.scope:338 reaches [protocol]
+conv 10:45 E -> any Error 02-types.scope:338 reaches [protocol]
+conv 10:64 Int -> Any 02-types.scope:310 yes

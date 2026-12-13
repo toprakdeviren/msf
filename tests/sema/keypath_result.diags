@@ -1,0 +1,2 @@
+== tests/sema/keypath_result.swift
+tests/sema/keypath_result.swift:6:35: error: cannot convert return expression of type '[Int]' to return type 'Int'

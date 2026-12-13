@@ -1,0 +1,5 @@
+== tests/sema/keypath_reference_root.swift
+tests/sema/keypath_reference_root.swift:8:9: error: referencing property 'flag' on 'P' requires it to be a class type
+tests/sema/keypath_reference_root.swift:10:45: error: cannot convert key path type 'WritableKeyPath<P, Int>' to contextual type 'ReferenceWritableKeyPath<P, Int>'
+tests/sema/keypath_reference_root.swift:14:17: error: cannot convert value of type 'WritableKeyPath<P, Int>' to expected argument type 'ReferenceWritableKeyPath<P, Int>'
+tests/sema/keypath_reference_root.swift:14:31: error: cannot convert value of type 'WritableKeyPath<P, Int>' to expected argument type 'ReferenceWritableKeyPath<P, Int>'

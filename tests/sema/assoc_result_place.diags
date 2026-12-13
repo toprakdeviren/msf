@@ -1,0 +1,4 @@
+== tests/sema/assoc_result_place.swift
+tests/sema/assoc_result_place.swift:8:50: error: cannot convert return expression of type 'Int' to return type 'String'
+tests/sema/assoc_result_place.swift:9:57: error: cannot convert return expression of type 'Int' to return type 'String'
+tests/sema/assoc_result_place.swift:10:45: error: cannot convert value of type 'Int' to expected argument type 'String'

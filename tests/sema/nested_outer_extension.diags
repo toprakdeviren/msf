@@ -1,0 +1,2 @@
+== tests/sema/nested_outer_extension/a.swift
+== tests/sema/nested_outer_extension/b.swift

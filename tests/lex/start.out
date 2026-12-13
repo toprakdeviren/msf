@@ -1,0 +1,17 @@
+   0    2:1    pos=24    len=3    nl=1 keyword                        kw=let             'let'
+   1    2:5    pos=28    len=1    nl=0 identifier                                        'a'
+   2    2:7    pos=30    len=1    nl=0 punct                          equal              '='
+   3    2:9    pos=32    len=1    nl=0 int_lit                                           '1'
+   4    2:11   pos=34    len=1    nl=0 punct                          pound              '#'
+   5    2:12   pos=35    len=1    nl=0 punct                          exclaim_postfix    '!'
+   6    2:14   pos=37    len=1    nl=0 int_lit                                           '2'
+   7   13:1    pos=147   len=3    nl=1 keyword                        kw=let             'let'
+   8   13:5    pos=151   len=1    nl=0 identifier                                        'y'
+   9   13:7    pos=153   len=1    nl=0 punct                          equal              '='
+  10   13:9    pos=155   len=1    nl=0 int_lit                                           '3'
+  11   14:1    pos=157   len=7    nl=1 operator                       custom             '<<<<<<<'
+  12   14:9    pos=165   len=2    nl=0 identifier                                        'no'
+  13   14:12   pos=168   len=6    nl=0 identifier                                        'closer'
+  14   15:1    pos=175   len=0    nl=1 eof                                               ''
+diag 8:2 pos=93 error conflict_marker: source control conflict marker in source file
+-- 175 bytes, valid UTF-8: yes, plain runs skipped 84 bytes

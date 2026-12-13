@@ -1,0 +1,12 @@
+== tests/sema/regex_literal_group.swift
+tests/sema/regex_literal_group.swift:4:20: error: cannot convert value of type 'Regex<Substring>' to specified type 'Int'
+tests/sema/regex_literal_group.swift:5:20: error: cannot convert value of type 'Regex<Substring>' to specified type 'Int'
+tests/sema/regex_literal_group.swift:6:24: error: cannot convert value of type 'Regex<Substring>' to specified type 'Int'
+tests/sema/regex_literal_group.swift:7:24: error: cannot convert value of type 'Regex<Substring>' to specified type 'Int'
+tests/sema/regex_literal_group.swift:8:22: error: cannot convert value of type 'Regex<Substring>' to specified type 'Int'
+tests/sema/regex_literal_group.swift:9:22: error: cannot convert value of type 'Regex<Substring>' to specified type 'Int'
+tests/sema/regex_literal_group.swift:12:20: error: cannot convert value of type 'Regex<(Substring, Substring)>' to specified type 'Int'
+tests/sema/regex_literal_group.swift:13:23: error: cannot convert value of type 'Regex<(Substring, Substring)>' to specified type 'Int'
+tests/sema/regex_literal_group.swift:14:24: error: cannot convert value of type 'Regex<(Substring, Substring)>' to specified type 'Int'
+tests/sema/regex_literal_group.swift:15:28: error: cannot convert value of type 'Regex<(Substring, Substring)>' to specified type 'Int'
+tests/sema/regex_literal_group.swift:16:25: error: cannot convert value of type 'Regex<(Substring, Substring)>' to specified type 'Int'

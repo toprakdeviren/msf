@@ -1,0 +1,7 @@
+-- The probe publishes a hint before failing. FIRST must let it run even when an identifier
+-- cannot start at the slash. The plain branch accepts the original stream without a relex.
+start file
+rule file -> node File = (probe | regex | plain) eof
+rule probe = (hint &split '/') identifier
+rule regex -> node Regex = regex_begin (!eof ^any)*
+rule plain -> node Plain = (!eof ^any)*

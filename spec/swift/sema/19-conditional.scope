@@ -1,0 +1,17 @@
+-- ── Conditional compilation: #if … #elseif … #else … #endif (swiftc: ParseIfConfig.cpp) ──
+-- Only the branch a condition takes is compiled; the others are parsed, and are no part of the
+-- program. A condition that asks what is not given (no target, no Swift version) is not known:
+-- its branch and those after it are all compiled, as before (`other_platform` keeps a name of
+-- another platform's branch from being reported).
+conditional node IfConfig test Condition branches ElseIf Else
+conditional infix Infix prefix Prefix group Tuple call Postfix arguments Call
+conditional and '&&' or '||' not '!' true 'true' false 'false' at_least '>=' below '<'
+-- `os(macOS)`, `arch(arm64)`, `targetEnvironment(simulator)`, `_endian(little)`,
+-- `_pointerBitWidth(_64)`, `_runtime(_ObjC)`, `hasFeature(X)`, `hasAttribute(x)`
+conditional value 'os' 'arch' 'targetEnvironment' '_endian' '_pointerBitWidth' '_runtime'
+  '_hasAtomicBitWidth' 'hasFeature' 'hasAttribute'
+-- `swift(>=5.9)`: the language mode's version; `compiler(<6.2)`: the compiler's
+conditional version 'swift' 'compiler'
+conditional module 'canImport'
+-- the target's platform is what `os` asks (`macOS 27.2`: os(macOS))
+conditional platform 'os'

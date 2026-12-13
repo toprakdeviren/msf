@@ -1,0 +1,20 @@
+(File
+  (TypeDecl
+    'class'
+    'C'
+    (Members
+      (TypeDecl
+        'struct'
+        'S'
+        (Members
+          (TypeDecl
+            'enum'
+            'E'
+            (Members
+              (Func
+                'f'
+                (Params)
+                (Block)))))))))
+tests/parse/eof_type_body.swift:5:1: error: expected '}' at end of enum
+tests/parse/eof_type_body.swift:5:1: error: expected '}' in struct
+tests/parse/eof_type_body.swift:5:1: error: expected '}' in class

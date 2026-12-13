@@ -1,0 +1,173 @@
+(File
+  (Init
+    'init'
+    (Params
+      (Param 'a' 'Int'))
+    (Block))
+  (Deinit
+    (Block))
+  (SubscriptDecl
+    'subscript'
+    (Params
+      (Param 'i' 'Int'))
+    (Result 'Int')
+    (Accessors '1'))
+  (Var
+    (Modifier 'static')
+    'var'
+    (Binding
+      'a'
+      (Initializer '1')))
+  (Func
+    (Modifier 'class')
+    'f'
+    (Params)
+    (Block))
+  (Func
+    (Modifier 'static')
+    'g'
+    (Params)
+    (Block))
+  (Var
+    (Modifier 'class')
+    'var'
+    (Binding
+      'b'
+      (TypeAnnotation 'Int')
+      (Accessors '1')))
+  (Func
+    'h'
+    (Params)
+    (Block
+      (Init
+        'init'
+        (Params)
+        (Block))
+      (Deinit
+        (Block))
+      (Var
+        (Modifier 'static')
+        'let'
+        (Binding
+          'c'
+          (Initializer '1')))
+      (SubscriptDecl
+        'subscript'
+        (Params
+          (Param 'i' 'Int'))
+        (Result 'Int')
+        (Accessors '1'))))
+  (AssociatedType 'T')
+  (TypeDecl
+    (Modifier 'final')
+    'class'
+    'C'
+    (Members))
+  (Var
+    (Modifier 'private')
+    (Modifier 'static')
+    'var'
+    (Binding
+      'd'
+      (Initializer '1')))
+  (SubscriptDecl
+    (Modifier 'static')
+    'subscript'
+    (Params
+      (Param 'i' 'Int'))
+    (Result 'Int')
+    (Accessors '1'))
+  (Var
+    'let'
+    (Binding
+      'e'
+      (Initializer
+        (Closure
+          (Init
+            'init'
+            (Params)
+            (Block))))))
+  (Func
+    'f'
+    (Params
+      (Param 'a' 'Int')
+      (Error
+        (Param 'b' 'Int')
+        ','
+        'c'
+        ':'
+        'Int'))
+    (Result 'Int')
+    (Block
+      (Return 'a')))
+  (Var
+    'let'
+    (Binding
+      'x'
+      (Initializer
+        (Postfix
+          'g'
+          (Call
+            (Arg 'a' '1')
+            (ModuleSelector 'b')
+            '2'
+            (Error))))))
+  (Var
+    'let'
+    (Binding
+      'y'
+      (Initializer
+        (ModuleSelector 'Swift'))))
+  (Func
+    'h'
+    (Params
+      (Param 'a' 'Int')
+      (Error
+        (Param 'b' 'Int')
+        'c'
+        ':'
+        'Int'))
+    (Block))
+  (Func
+    'k'
+    (Params
+      (Param 'a' 'Int')
+      (Error
+        (Param
+          'b'
+          (TupleType 'Int' 'Int'))
+        ','
+        'c'
+        ':'
+        'Int'))
+    (Block))
+  (Init
+    'init'
+    (Params
+      (Param 'a' 'Int')
+      (Error
+        (Param 'b' 'Int')))
+    (Block)))
+tests/parse/type_only.swift:3:5: error: initializers may only be declared within a type
+tests/parse/type_only.swift:4:1: error: deinitializers may only be declared within a class, actor, or noncopyable type
+tests/parse/type_only.swift:5:1: error: 'subscript' functions may only be declared within a type
+tests/parse/type_only.swift:6:8: error: static properties may only be declared on a type
+tests/parse/type_only.swift:7:7: error: class methods may only be declared on a type
+tests/parse/type_only.swift:8:8: error: static methods may only be declared on a type
+tests/parse/type_only.swift:9:7: error: class properties may only be declared on a type
+tests/parse/type_only.swift:11:7: error: initializers may only be declared within a type
+tests/parse/type_only.swift:12:3: error: deinitializers may only be declared within a class, actor, or noncopyable type
+tests/parse/type_only.swift:13:10: error: static properties may only be declared on a type
+tests/parse/type_only.swift:14:3: error: 'subscript' functions may only be declared within a type
+tests/parse/type_only.swift:16:1: error: associated types can only be defined in a protocol; define a type or introduce a 'typealias' to satisfy an associated type requirement
+tests/parse/type_only.swift:18:16: error: static properties may only be declared on a type
+tests/parse/type_only.swift:19:8: error: 'subscript' functions may only be declared within a type
+tests/parse/type_only.swift:20:15: error: initializers may only be declared within a type
+tests/parse/type_only.swift:21:15: error: expected ',' separator
+tests/parse/type_only.swift:22:21: error: expected identifier after module selector
+tests/parse/type_only.swift:22:21: error: expected ',' separator
+tests/parse/type_only.swift:23:16: error: expected identifier after module selector
+tests/parse/type_only.swift:24:15: error: expected ',' separator
+tests/parse/type_only.swift:25:15: error: expected ',' separator
+tests/parse/type_only.swift:26:5: error: initializers may only be declared within a type
+tests/parse/type_only.swift:26:13: error: expected ',' separator

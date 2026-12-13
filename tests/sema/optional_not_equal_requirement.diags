@@ -1,0 +1,3 @@
+== tests/sema/optional_not_equal_requirement.swift
+tests/sema/optional_not_equal_requirement.swift:10:9: error: operator function '!=' requires that 'K' conform to 'Equatable'
+tests/sema/optional_not_equal_requirement.swift:11:9: error: operator function '!=' requires that 'P' conform to 'Equatable'

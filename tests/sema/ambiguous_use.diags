@@ -1,0 +1,4 @@
+== tests/sema/ambiguous_use.swift
+tests/sema/ambiguous_use.swift:3:9: error: ambiguous use of 'f'
+tests/sema/ambiguous_use.swift:10:9: error: ambiguous use of 'h'
+tests/sema/ambiguous_use.swift:13:9: error: ambiguous use of 'k'

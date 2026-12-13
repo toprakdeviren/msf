@@ -1,0 +1,16 @@
+-- ── Exhaustiveness (swiftc: TypeCheckSwitchStmt.cpp) ──
+-- A switch with no `default` whose patterns leave a case of the type unmatched. An enum's cases
+-- are its declarations that are an `EnumElement`; `true` and `false` are Bool's two; `nil`, `.none`
+-- and `.some` (`x?`) an optional's; a tuple has one constructor. `@unknown default` covers none
+-- known: what is left is a warning
+diag switch_exhaustive "switch must be exhaustive"
+diag switch_exhaustive_unknown warning "switch must be exhaustive"
+diag case_already_handled warning "case is already handled by previous patterns; consider removing it"
+fact case_element is EnumElement
+exhaustive Switch Case CaseLabel 'default' case_element diag switch_exhaustive
+  unknown 'unknown' diag switch_exhaustive_unknown
+  redundant diag case_already_handled
+  values 'true' 'false'
+  optional 'nil' "Optional" 'none' 'some'
+  tuple Tuple
+  guard CaseItem

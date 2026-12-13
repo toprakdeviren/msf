@@ -1,0 +1,52 @@
+-- ── Diagnostics ─────────────────────────────────────────────────────────────
+-- `case .a(let x), .c:`, `catch E.a(let v), E.b`: every pattern of a case, of a catch, binds the
+-- same names (swiftc's parser), each of one type (swiftc: TypeCheckPattern); past them a name is
+-- the first pattern's
+diag unbound_in_pattern "'{name}' must be bound in every pattern"
+diag pattern_bound_type "pattern variable bound to type '{name}', expected type '{other}'"
+same CaseLabel diag unbound_in_pattern typed pattern_bound_type
+same Catch pattern diag unbound_in_pattern typed pattern_bound_type
+
+-- ── Names a declaration brings along ────────────────────────────────────────
+-- `@State var x`: a property wrapper's projection `$x` and storage `_x` (any attribute: a name
+-- only matters where it is written). The storage is a value of the wrapper (`@Box var x: Int`:
+-- Box<Int>, `wrappedValue` the member that holds x's value, or the parameter of the
+-- `init(wrappedValue:)` of a wrapper with no such member, `Published`), the projection its
+-- `projectedValue`
+twins Var "_" when Attribute value "wrappedValue"
+twins Var "$" when Attribute value "wrappedValue" member "projectedValue"
+-- `enum E: Int`: a raw value's enum is RawRepresentable (`rawValue`, `init(rawValue:)`); an enum
+-- that inherits a protocol only would not be, but then nothing writes its `rawValue`
+conforms TypeDecl 'enum' when inherits "RawRepresentable"
+
+-- ── What a type may inherit ─────────────────────────────────────────────────
+kind TypeDecl 'struct' 'class' 'enum' 'actor' 'protocol' final 'final' sealed 'struct' 'enum'
+diag inherit_nonprotocol "inheritance from non-protocol type '{name}'"
+diag inherit_nonclass "inheritance from non-protocol, non-class type '{name}'"
+diag inherit_final "inheritance from a final class '{name}'"
+diag inherit_anyobject "only protocols can inherit from '{name}'"
+-- an enum's first may be its raw type: not here
+inherits 'struct' from 'struct' 'enum' 'class' 'actor' diag inherit_nonprotocol
+inherits 'class' from 'struct' 'enum' diag inherit_nonclass
+inherits 'class' from final diag inherit_final
+inherits extension 'struct' 'enum' 'class' 'actor' from 'struct' 'enum' 'class' 'actor'
+  diag inherit_nonprotocol past Attribute, Modifier
+inherits extension 'struct' 'enum' 'class' 'actor' from named "AnyObject" diag inherit_anyobject
+  past Attribute, Modifier
+
+-- ── Names declared twice (swiftc: TypeCheckDeclPrimary.cpp checkRedeclaration) ──
+-- not in two branches of an #if; `static` and not are two; functions with labels, parameter
+-- types, result, generics or where that differ are overloads; an enum's cases by their values
+diag redeclared "invalid redeclaration of '{name}'"
+redeclare Binding, TypeDecl diag redeclared apart IfConfig branches ElseIf, Else
+  words 'static' 'class'
+redeclare EnumElement diag redeclared apart IfConfig branches ElseIf, Else key type, params
+redeclare Func diag redeclared apart IfConfig branches ElseIf, Else words 'static' 'class' 'async' 'prefix' 'postfix'
+  key type, result, generics, where labels
+
+-- ── A function's generic parameter its signature does not use ──────────────
+-- (a use in `where` counts: `where T == (T1, T2)` fixes T1 and T2; swiftc's rule is narrower
+-- there, `where U: P` alone is no use)
+diag unused_generic "generic parameter '{name}' is not used in function signature [#NoUsage]"
+unused GenericParam in Func, Init, SubscriptDecl except generics, body, accessors determined where
+  diag unused_generic

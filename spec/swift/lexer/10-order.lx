@@ -1,0 +1,10 @@
+-- ═══════════════════════════════════════════════════════════════════════════
+-- 10. swiftc's order of diagnostics. Not the language: how swiftc reports, because it
+--     lexes an interpolation's code later, in the parser, and only when the literal is well
+--     formed. Said with three words:
+--       hold diagnostics      (interp_*)  what is reported inside is kept by the string
+--       drop held [if …]      (strings)   dropped when the literal is erroneous or
+--                                          unterminated
+--       pop                               otherwise released when the string closes,
+--                                          after the string's own diagnostics
+-- ═══════════════════════════════════════════════════════════════════════════

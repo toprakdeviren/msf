@@ -1,0 +1,4 @@
+== tests/sema/nested_type_call.swift
+tests/sema/nested_type_call.swift:3:16: error: cannot convert value of type 'Substring.UnicodeScalarView' to specified type 'Int'
+tests/sema/nested_type_call.swift:4:16: error: cannot convert value of type 'String.Index' to specified type 'Int'
+tests/sema/nested_type_call.swift:5:16: error: cannot convert value of type 'String.UnicodeScalarView' to specified type 'Int'

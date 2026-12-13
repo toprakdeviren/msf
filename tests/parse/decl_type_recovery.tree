@@ -1,0 +1,51 @@
+(File
+  (TypeDecl
+    'struct'
+    'A'
+    (Members
+      (Var
+        'let'
+        (Binding
+          'y'
+          (TypeAnnotation 'Int')))
+      (Var
+        'var'
+        (Binding
+          'z'
+          (TypeAnnotation
+            (CollectionType 'Int'))))
+      (Var
+        'var'
+        (Binding
+          'd'
+          (TypeAnnotation 'String' 'Int')))
+      (Var
+        'var'
+        (Binding
+          'e'
+          (TypeAnnotation 'String' 'Int')
+          (Initializer
+            (Collection ':'))))
+      (Func
+        'f'
+        (Params)
+        (Result 'Int')
+        (Block '1'))
+      (SubscriptDecl
+        'subscript'
+        (Params
+          (Param 'i' 'Int'))
+        (Result 'Int')
+        (Accessors '1'))))
+  (For
+    'x'
+    (TypeAnnotation 'Int')
+    (Collection '1')
+    (Block)))
+tests/parse/decl_type_recovery.swift:4:13: error: unexpected ']' in type; did you mean to write an array type?
+tests/parse/decl_type_recovery.swift:5:15: error: unexpected ']' in type; did you mean to write an array type?
+tests/parse/decl_type_recovery.swift:6:16: error: unexpected ':' in type; did you mean to write a dictionary type?
+tests/parse/decl_type_recovery.swift:7:16: error: unexpected ':' in type; did you mean to write a dictionary type?
+tests/parse/decl_type_recovery.swift:8:18: error: unexpected ']' in type; did you mean to write an array type?
+tests/parse/decl_type_recovery.swift:9:27: error: unexpected ']' in type; did you mean to write an array type?
+tests/parse/decl_type_recovery.swift:11:11: error: unexpected ']' in type; did you mean to write an array type?

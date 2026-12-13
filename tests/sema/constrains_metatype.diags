@@ -1,0 +1,3 @@
+== tests/sema/constrains_metatype.swift
+tests/sema/constrains_metatype.swift:4:12: error: global function 'f' requires that 'S' conform to 'Decodable'
+tests/sema/constrains_metatype.swift:4:23: error: global function 'h' requires that 'S' conform to 'Decodable'

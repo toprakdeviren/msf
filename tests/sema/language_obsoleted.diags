@@ -1,0 +1,4 @@
+== tests/sema/language_obsoleted.swift
+tests/sema/language_obsoleted.swift:2:16: error: 'characters' is unavailable: Please use String directly
+tests/sema/language_obsoleted.swift:5:1: error: 'gone()' is unavailable
+tests/sema/language_obsoleted.swift:6:1: error: 'goneSaid()' is unavailable: use y

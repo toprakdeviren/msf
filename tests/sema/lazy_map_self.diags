@@ -1,0 +1,3 @@
+== tests/sema/lazy_map_self.swift
+tests/sema/lazy_map_self.swift:3:60: error: reference to property 'n' in closure requires explicit use of 'self' to make capture semantics explicit
+tests/sema/lazy_map_self.swift:5:46: error: reference to property 'n' in closure requires explicit use of 'self' to make capture semantics explicit

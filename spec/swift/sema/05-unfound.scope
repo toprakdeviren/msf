@@ -1,0 +1,62 @@
+-- ── Names the source does not spell ─────────────────────────────────────────
+implicit "newValue" in Accessor at kind typed declared when 'set' 'willSet' unless param
+implicit "oldValue" in Accessor at kind typed declared when 'didSet' unless param
+implicit "error" in Catch at body typed from Do thrown else "Error" unless pattern
+implicit numbered "$" in Closure unless ClosureHead having ClosureParam
+-- a closure: a function's value (its head's parameters, or `$0`…)
+closures Closure
+-- a method's self: at its name, at `init`/`deinit`, at an accessor's word, at a getter's `{`
+-- (a method with `Self` as its result, a convenience initializer: `self` is that `Self`, a
+-- subclass's; swiftc: DynamicSelfType)
+implicit "self" in Func at name within Members typed enclosing dynamic instance_func type static_func
+fact convenience 'convenience'
+implicit "self" in Init, Deinit past Attribute Modifier within Members typed enclosing dynamic convenience
+-- a static property's (`static var cv: Int { size }`): the type itself
+implicit "self" in Accessor at kind typed enclosing type static_member
+implicit "self" in Accessors typed enclosing type static_member
+-- `lazy var x = { … self … }()`: a closure a member's initializer makes
+implicit "self" in Closure within Members typed enclosing
+-- `super.f()` in a class's members: of its superclass
+implicit "super" in Func at name within Members typed superclass
+implicit "super" in Init, Deinit past Attribute Modifier within Members typed superclass
+implicit "super" in Accessor at kind typed superclass
+implicit "super" in Accessors typed superclass
+implicit "super" in Closure within Members typed superclass
+-- a type's own: `Self`
+implicit "Self" in TypeDecl at name typed itself parameter
+implicit "Self" in Extension at type typed itself parameter
+
+-- ── Names found nowhere (swiftc: PreCheckTarget.cpp, TypeCheckType.cpp) ──
+-- Only where all a file imports is known; a module's name in `import` is not looked up here
+-- (`no such module` is another matter); `Any` and `AnyObject` are the compiler's own.
+diag cannot_find "cannot find '{name}' in scope"
+diag cannot_find_type "cannot find type '{name}' in scope"
+-- `#if os(macOS)` … `#else` (`arch`, `targetEnvironment` too): which branch a platform takes is
+-- not known here (the target is not given), and a name of a branch it does not take may be
+-- another platform's (NSTextField, SecKeychain on iOS)
+fact platform_call is Postfix 'os' 'arch' 'targetEnvironment'
+fact platform_test is Condition has platform_call
+fact platform_branch is IfConfig, ElseIf has platform_test
+context other_platform in IfConfig, ElseIf when platform_branch
+-- `lazy var x = self.d`: a lazy property's value sees self (not walked as a scope here)
+context lazy_value in Var when 'lazy'
+-- an import of a module there is not (the SDK's, the list's all known)
+diag no_such_module "no such module '{name}'"
+-- `import Foundation` in a file of Foundation: swiftc warns, and ignores it
+diag own_import warning "file '{file}' is part of module '{other}'; ignoring import"
+unfound Import diag no_such_module modules own own_import
+unfound TypeAnnotation, Type, FunctionType, SuffixedType, TypeName, TypeComponent, CollectionType,
+  InlineArrayType, TupleType, TupleTypeElement, TypeExpression, GenericArgs, GenericParam,
+  Requirement, Inheritance, Cast, Result, Param, Inverse, AssociatedType, Typealias
+  diag cannot_find_type unless other_platform lazy_value except "Any" "AnyObject" "_*"
+-- A type's name as a value (`let r = Int`, `f(Int)`, `[Int]`) where a value goes
+diag type_as_value "expected member name or initializer call after type name"
+fact a_type_name is TypeDecl, Typealias, GenericParam, AssociatedType
+typevalue a_type_name within Collection, Pair, Tuple, Name in Initializer, Call, Arg, Return
+  diag type_as_value
+-- `_x`: the synthesized interfaces leave out names with an underscore (`_hashValue`); `named`,
+-- `prefixed`, `arbitrary`: a macro role's names (`@attached(peer, names: prefixed(_))`)
+-- `CodingKeys`: what a Codable type's conformance makes when it does not declare one
+unfound any diag cannot_find unless other_platform lazy_value except "Any" "AnyObject" "named" "prefixed"
+  "suffixed" "arbitrary" "overloaded" "CodingKeys" "_*"
+

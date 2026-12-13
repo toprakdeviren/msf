@@ -1,0 +1,5 @@
+== tests/sema/init_requirements.swift
+tests/sema/init_requirements.swift:2:8: error: type 'S' does not conform to protocol 'P'
+tests/sema/init_requirements.swift:5:8: error: type 'N' does not conform to protocol 'P'
+tests/sema/init_requirements.swift:10:8: error: type 'B' does not conform to protocol 'E'
+tests/sema/init_requirements.swift:14:27: error: initializer 'init(y:)' has different argument labels from those required by protocol 'P' ('init(x:)')

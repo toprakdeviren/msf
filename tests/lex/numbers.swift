@@ -1,0 +1,4 @@
+0 42 1_000 0x1F 0o17 0b1010
+1.5 1e10 1.5e-3 0x1p4 0x1.8p1
+0xFF.description 1.5abc
+0xg 0o9 0b2

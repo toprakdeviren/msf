@@ -1,0 +1,10 @@
+(File
+  (Func
+    'f'
+    (Params)
+    (Block
+      (IfConfig
+        (Condition 'A')))))
+tests/parse/eof_brace_in_config.swift:4:1: error: unexpected '}' in conditional compilation block
+tests/parse/eof_brace_in_config.swift:5:1: error: expected #else or #endif at end of conditional compilation block
+tests/parse/eof_brace_in_config.swift:5:1: error: expected '}' at end of brace statement

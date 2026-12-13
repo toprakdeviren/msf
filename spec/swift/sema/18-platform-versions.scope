@@ -1,0 +1,128 @@
+-- ── Platform versions (swiftc: TypeCheckAvailability.cpp) ──
+-- What a declaration says for what the file is compiled for (`macOS`: the driver's target):
+-- `@available(macOS 99, *)`, `@available(macOS, introduced: 99)`: a use where the target is older
+-- is told; `macOS, unavailable`, `macOS, obsoleted: 10.15`: not to be used; `macOS, deprecated:
+-- 10.15`: a warning. Not told in a declaration gated the same way (`in_newer`: any version, not
+-- compared), in an `#unavailable`'s `else`, or under an `#available` that covers the declaration's
+-- version (an `if`'s `then`, a `while`'s body, after a `guard`, or in later conditions).
+-- The facts are after the levels', whose fact
+-- numbers are 7 bits
+diag only_newer "'{name}' is only available in {other} or newer"
+diag unavailable_in "'{name}' is unavailable in {other}"
+diag unavailable_in_said "'{name}' is unavailable in {other}: {third}"
+diag deprecated_in warning "'{name}' was deprecated in {other}"
+diag deprecated_in_said warning "'{name}' was deprecated in {other}: {third}"
+fact on_target is AvailabilityArg target
+fact newer_arg is AvailabilityArg target newer
+fact introduced_arg is AvailabilityArg 'introduced' newer
+fact retired_arg is AvailabilityArg 'obsoleted' reached
+fact retiring_arg is AvailabilityArg 'deprecated' reached
+fact target_attr is Attribute has on_target
+fact newer_attr is Attribute has newer_arg
+fact introduced_attr is Attribute has introduced_arg
+fact retired_attr is Attribute has retired_arg
+fact retiring_attr is Attribute has retiring_arg
+fact message_arg is AvailabilityArg 'message' 'renamed'
+fact message_attr is Attribute has message_arg
+fact newer_decl has newer_attr
+fact introduced_decl has target_attr introduced_attr
+-- a member of a gated extension is gated (a type's members are not, swiftc says its name alone)
+fact newer_extension is Extension has newer_attr
+fact introduced_extension is Extension has target_attr introduced_attr
+fact newer_member around newer_extension
+fact introduced_member around introduced_extension
+fact unavailable_word_arg is AvailabilityArg 'unavailable'
+fact unavailable_word_attr is Attribute has unavailable_word_arg
+fact gone_decl has target_attr unavailable_word_attr
+fact retired_decl has target_attr retired_attr
+fact retiring_decl has target_attr retiring_attr
+fact told_decl has message_attr target_attr
+context in_newer in Func, Init, Var, SubscriptDecl, TypeDecl, Extension when newer_decl introduced_decl
+context in_newer in Typealias version newer_arg via newer_attr when newer_decl
+context in_newer in Typealias version introduced_arg via target_attr when introduced_decl
+context in_gone in Func, Init, Var, SubscriptDecl, TypeDecl, Extension when gone_decl retired_decl
+context in_retiring in Func, Init, Var, SubscriptDecl, TypeDecl, Extension when retiring_decl gone_decl retired_decl
+fact unavailable_form is Availability 'unavailable'
+fact target_test is Availability has on_target
+fact target_available is Availability has on_target but unavailable_form
+fact target_tests is Conditions has target_available
+fact target_untests is Conditions has unavailable_form target_test
+fact target_if is If has target_tests
+fact target_unif is If has target_untests
+fact target_guard is Guard has target_tests
+fact target_unguard is Guard has target_untests
+fact target_while is While has target_tests
+-- not in a pattern (swiftc checks only an `is` pattern's type there; a `where` is checked)
+context in_pattern in CaseLabel except CaseItem
+context in_pattern in CaseItem, CaseCondition, For, Catch, CatchItem pattern
+context in_target_if in If then version on_target from conditions via target_available when target_if
+context in_target_if in If else when target_unif
+context in_target_if in Guard else when target_unguard
+context in_target_if in While body version on_target from conditions via target_available when target_while
+context in_target_if in Conditions preceded version on_target when target_available
+context after_target_guard in Block preceded version on_target from conditions via target_available when target_guard
+-- Within a conditional-compilation arm, its earlier statements establish the same context.
+-- Sibling arms do not share a guard.
+context after_target_guard in IfConfig preceded except ElseIf, Else version on_target from conditions via target_available when target_guard
+context after_target_guard in ElseIf, Else preceded version on_target from conditions via target_available when target_guard
+check uses newer_decl
+  in_pattern -> none
+  in_newer -> none
+  in_target_if -> none
+  after_target_guard -> none
+  -> only_newer other version labels
+check uses introduced_decl
+  in_pattern -> none
+  in_newer -> none
+  in_target_if -> none
+  after_target_guard -> none
+  -> only_newer other version labels
+check uses newer_member
+  in_pattern -> none
+  in_newer -> none
+  in_target_if -> none
+  after_target_guard -> none
+  -> only_newer other version labels
+check uses introduced_member
+  in_pattern -> none
+  in_newer -> none
+  in_target_if -> none
+  after_target_guard -> none
+  -> only_newer other version labels
+check uses gone_decl but told_decl
+  in_pattern -> none
+  in_gone -> none
+  -> unavailable_in other target labels
+check uses gone_decl told_decl
+  in_pattern -> none
+  in_gone -> none
+  -> unavailable_in_said other target third said labels
+check uses retired_decl but told_decl
+  in_pattern -> none
+  in_gone -> none
+  -> unavailable_in other target labels
+check uses retired_decl told_decl
+  in_pattern -> none
+  in_gone -> none
+  -> unavailable_in_said other target third said labels
+check uses retiring_decl but told_decl retired_decl
+  in_pattern -> none
+  in_retiring -> none
+  -> deprecated_in other version labels
+check uses retiring_decl told_decl but retired_decl
+  in_pattern -> none
+  in_retiring -> none
+  -> deprecated_in_said other version third said labels
+-- `@available(swift, introduced: 99)`: not before Swift 6 (the language version this front end
+-- reads), unavailable
+diag unavailable_in_swift "'{name}' is unavailable in Swift"
+fact swift_newer_arg is AvailabilityArg 'introduced' newer "6"
+fact swift_newer_attr is Attribute has swift_newer_arg
+fact newer_in_swift has swift_attr swift_newer_attr
+check uses newer_in_swift
+  in_pattern -> none
+  -> unavailable_in_swift labels
+-- What a declaration says of itself: its message, the version it is gated by
+said AvailabilityArg 'message' renamed 'renamed' "renamed to '" "'" version newer_arg introduced_arg retiring_arg
+-- a candidate gated for a newer target or not to be used is the worse of them (swiftc: SK_Unavailable)
+rank by newer_decl newer_member introduced_decl introduced_member gone_decl retired_decl

@@ -1,0 +1,10 @@
+== tests/sema/memberwise.swift
+tests/sema/memberwise.swift:5:12: error: missing argument for parameter 'x' in call
+tests/sema/memberwise.swift:6:11: error: incorrect argument label in call (have 'x:z:p:', expected 'x:y:p:')
+tests/sema/memberwise.swift:7:11: error: missing arguments for parameters 'x', 'p' in call
+tests/sema/memberwise.swift:11:11: error: incorrect argument label in call (have 'y:', expected 'x:')
+tests/sema/memberwise.swift:13:11: error: incorrect argument label in call (have 'x:', expected 'q:')
+tests/sema/memberwise.swift:18:10: error: no exact matches in call to initializer 
+tests/sema/memberwise.swift:21:15: error: argument passed to call that takes no arguments
+tests/sema/memberwise.swift:24:20: error: argument 'v' must precede argument 'w'
+tests/sema/memberwise.swift:26:16: error: missing argument for parameter 'b' in call

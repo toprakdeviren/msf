@@ -1,0 +1,23 @@
+-- Inner region inside an outer region is absorbed into the outer region.
+lines nl
+pattern nl = U+000A
+class letter = 'a'..'z'
+token r1
+token r2
+token w
+token newline
+token eof
+mode code
+  '<'                                         -> push outer region r1
+  letter                                      -> emit w
+  nl                                          -> emit newline
+  eof                                         -> emit eof
+mode outer
+  '['                                         -> push inner region r2
+  '>'                                         -> end region
+  any                                         -> continue
+  eof                                         -> end region
+mode inner
+  ']'                                         -> end region
+  any                                         -> continue
+  eof                                         -> end region

@@ -1,0 +1,3 @@
+== tests/sema/subscripts.swift
+tests/sema/subscripts.swift:18:20: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/subscripts.swift:19:18: error: cannot convert value of type 'String' to specified type 'Int'

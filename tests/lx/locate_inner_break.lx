@@ -1,0 +1,20 @@
+-- A diagnostic's line and column are the cursor's: msf_lexer_locate searches the line starts
+-- the run counted. A line break ('x' 'y' 'z') that holds a shorter one ('y') is one line break,
+-- also where a diagnostic points inside it: 'z' is on line 1, as its token is
+-- (the old count from byte 0 put the diagnostic on 2:1).
+
+lines brk
+pattern brk = 'x' 'y' 'z' | 'y'
+
+token a
+token b
+token c
+token eof
+
+diag here error "here"
+
+mode code
+  'x'       -> emit a
+  'y'       -> emit b
+  'z'       -> emit c, diag here
+  eof       -> emit eof

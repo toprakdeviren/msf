@@ -1,0 +1,9 @@
+== tests/sema/synthesis_imported.swift
+tests/sema/synthesis_imported.swift:5:8: error: type 'A' does not conform to protocol 'Equatable'
+tests/sema/synthesis_imported.swift:6:8: error: type 'B' does not conform to protocol 'Hashable'
+tests/sema/synthesis_imported.swift:6:8: error: type 'B' does not conform to protocol 'Equatable'
+tests/sema/synthesis_imported.swift:7:8: error: type 'C' does not conform to protocol 'Decodable'
+tests/sema/synthesis_imported.swift:7:8: error: type 'C' does not conform to protocol 'Encodable'
+tests/sema/synthesis_imported.swift:8:8: error: type 'D' does not conform to protocol 'Equatable'
+tests/sema/synthesis_imported.swift:9:6: error: type 'E' does not conform to protocol 'Equatable'
+tests/sema/synthesis_imported.swift:10:8: error: type 'F' does not conform to protocol 'Equatable'

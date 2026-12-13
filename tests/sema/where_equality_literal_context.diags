@@ -1,0 +1,2 @@
+== tests/sema/where_equality_literal_context.swift
+tests/sema/where_equality_literal_context.swift:10:27: error: cannot convert value of type 'String' to expected element type 'UInt8'

@@ -1,0 +1,9 @@
+== tests/sema/function_mismatch.swift
+tests/sema/function_mismatch.swift:3:23: error: cannot convert value of type '(String) -> Int' to specified type '(Int) -> Int'
+tests/sema/function_mismatch.swift:4:23: error: cannot convert value of type '(Int) -> String' to specified type '(Int) -> Int'
+tests/sema/function_mismatch.swift:7:7: error: cannot assign value of type '(String) -> Int' to type '(Int) -> Int'
+tests/sema/function_mismatch.swift:8:7: error: cannot assign value of type '(Int) -> String' to type '(Int) -> Int'
+tests/sema/function_mismatch.swift:11:18: error: cannot convert value of type '(String) -> Int' to expected argument type '(Int) -> Int'
+tests/sema/function_mismatch.swift:11:27: error: cannot convert value of type '(Int) -> String' to expected argument type '(Int) -> Int'
+tests/sema/function_mismatch.swift:14:23: error: cannot convert value of type '(Int) -> Int?' to specified type '(Int) -> Int'
+tests/sema/function_mismatch.swift:17:30: error: cannot convert return expression of type '(String) -> Int' to return type '(Int) -> Int'

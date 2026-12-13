@@ -1,0 +1,18 @@
+lx: spec.lx:9: the pattern after `without` may not capture or count ({h}, {#x})
+exit 2
+lx: spec.lx:7: the pattern after `without` may not capture or count ({h}, {#x})
+exit 2
+lx: spec.lx:7: the pattern after `without` matches the empty string: it would exclude everything
+exit 2
+lx: spec.lx:6: the pattern after `without` matches the empty string: it would exclude everything
+exit 2
+lx: spec.lx:7: cut_at may not capture or count ({h}, {#x})
+exit 2
+lx: spec.lx:7: first(…) may not capture or count ({h}, {#x})
+exit 2
+lx: spec.lx:7: `is` may not capture or count ({h}, {#x})
+exit 2
+lx: spec.lx:1: lines may not capture or count ({h}, {#x})
+exit 2
+lx: spec.lx:6: a margin may not capture or count ({h}, {#x})
+exit 2

@@ -1,0 +1,5 @@
+== tests/sema/tuple_convert.swift
+tests/sema/tuple_convert.swift:1:14: error: cannot convert value of type '(Int, Int)' to specified type 'Int'
+tests/sema/tuple_convert.swift:3:17: error: cannot convert value of type '(Int, String)' to specified type 'String'
+tests/sema/tuple_convert.swift:7:10: error: cannot create a single-element tuple with an element label
+tests/sema/tuple_convert.swift:9:19: error: cannot convert return expression of type '(x: Int)' to return type 'Int'

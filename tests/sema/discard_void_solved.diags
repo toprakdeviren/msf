@@ -1,0 +1,2 @@
+== tests/sema/discard_void_solved.swift
+tests/sema/discard_void_solved.swift:9:5: warning: using '_' to ignore the result of a Void-returning function is redundant

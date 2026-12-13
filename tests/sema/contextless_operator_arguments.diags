@@ -1,0 +1,2 @@
+== tests/sema/contextless_operator_arguments.swift
+tests/sema/contextless_operator_arguments.swift:2:28: error: binary operator '??' cannot be applied to operands of type 'Bool?' and 'String'

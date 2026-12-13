@@ -1,0 +1,4 @@
+== tests/sema/coerce_convert.swift
+tests/sema/coerce_convert.swift:2:9: error: cannot convert value of type 'String' to type 'Int' in coercion
+tests/sema/coerce_convert.swift:3:9: error: cannot convert value of type 'Int' to type 'String' in coercion
+tests/sema/coerce_convert.swift:5:9: error: cannot convert value of type 'String' to type 'Int' in coercion

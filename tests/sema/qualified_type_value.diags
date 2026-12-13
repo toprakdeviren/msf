@@ -1,0 +1,4 @@
+== tests/sema/qualified_type_value.swift
+tests/sema/qualified_type_value.swift:2:9: error: expected member name or initializer call after type name
+tests/sema/qualified_type_value.swift:3:9: error: expected member name or initializer call after type name
+tests/sema/qualified_type_value.swift:4:9: error: expected member name or initializer call after type name

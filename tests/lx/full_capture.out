@@ -1,0 +1,10 @@
+   0    1:1    pos=0     len=3    word                           n=3                'abc'
+   1    1:4    pos=3     len=1    gap                                               ' '
+   2    1:5    pos=4     len=4    other                                             'four'
+   3    1:9    pos=8     len=1    gap                                               ' '
+   4    1:10   pos=9     len=3    word                           n=3                'xyz'
+   5    1:13   pos=12    len=1    gap                                               '\n'
+   6    2:1    pos=13    len=0    eof                                               ''
+diag 1:1 pos=0 error here: capture starts here
+diag 1:10 pos=9 error here: capture starts here
+-- 13 bytes, valid UTF-8: yes, plain runs skipped 0 bytes

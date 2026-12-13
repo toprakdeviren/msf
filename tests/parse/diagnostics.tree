@@ -1,0 +1,127 @@
+(File
+  (TypeDecl
+    'struct'
+    'E'
+    (Members))
+  (Func
+    'f'
+    (Params)
+    (Block
+      (Extension
+        (Modifier 'public')
+        'E'
+        (Members))
+      (Import 'Swift')
+      (OperatorDecl
+        (Modifier 'infix')
+        '<<<')
+      (Var
+        'let'
+        (Binding
+          'c'
+          (Initializer
+            (Closure
+              (Extension
+                'E'
+                (Members))))))))
+  (TypeDecl
+    'struct'
+    'O'
+    (Members
+      (Extension
+        'E'
+        (Members))
+      (Var
+        'var'
+        (Binding
+          'a'
+          (TypeAnnotation 'Int')
+          (Accessors
+            (Accessor 'get'))))
+      (Var
+        'var'
+        (Binding
+          '$b'
+          (TypeAnnotation 'Int')
+          (Initializer '0')))
+      (Deinit)))
+  (TypeDecl
+    'protocol'
+    'P'
+    (Members
+      (Var
+        'var'
+        (Binding
+          'x'
+          (TypeAnnotation 'Int')
+          (Accessors
+            (Accessor 'get')
+            (Accessor 'set'))))))
+  (Var
+    'let'
+    (Binding
+      'g'
+      (TypeAnnotation
+        (FunctionType
+          (TupleType
+            (TupleTypeElement 'x' 'Int'))
+          'Int'))
+      (Initializer
+        (Closure '$0'))))
+  (Var
+    'let'
+    (Binding
+      'h'
+      (TypeAnnotation
+        (FunctionType
+          (TupleType
+            (TupleTypeElement '_' 'x' 'Int'))
+          'Int'))
+      (Initializer
+        (Closure '$0'))))
+  (Var
+    'let'
+    (Binding
+      't'
+      (TypeAnnotation
+        (TupleType
+          (TupleTypeElement 'x' 'Int')
+          (TupleTypeElement 'y' 'Int')))
+      (Initializer
+        (Tuple '1' '2'))))
+  (Var
+    'let'
+    (Binding
+      'u'
+      (TypeAnnotation
+        (FunctionType
+          (TupleType
+            (TupleTypeElement 'inout' 'x' 'Int'))
+          'Void'))
+      (Initializer
+        (Closure
+          (ClosureHead '_')))))
+  (Func
+    'm'
+    (Params
+      (Param 'inout' 'y' 'Int'))
+    (Block))
+  (Func
+    'n'
+    (Params
+      (Param 'Int'))
+    (Block)))
+tests/parse/diagnostics.swift:5:3: error: attribute 'public' can only be used in a non-local scope
+tests/parse/diagnostics.swift:5:10: error: declaration is only valid at file scope
+tests/parse/diagnostics.swift:6:3: error: declaration is only valid at file scope
+tests/parse/diagnostics.swift:7:9: error: 'operator' may only be declared at file scope
+tests/parse/diagnostics.swift:8:13: error: declaration is only valid at file scope
+tests/parse/diagnostics.swift:11:3: error: declaration is only valid at file scope
+tests/parse/diagnostics.swift:12:20: error: expected '{' to start getter definition
+tests/parse/diagnostics.swift:13:7: error: cannot declare entity named '$b'; the '$' prefix is reserved for implicitly-synthesized declarations
+tests/parse/diagnostics.swift:14:9: error: expected '{' for deinitializer
+tests/parse/diagnostics.swift:17:9: error: function types cannot have argument labels; use '_' before 'x'
+tests/parse/diagnostics.swift:20:9: error: 'inout' before a parameter name is not allowed, place it before the parameter type instead
+tests/parse/diagnostics.swift:20:15: error: function types cannot have argument labels; use '_' before 'x'
+tests/parse/diagnostics.swift:21:8: error: 'inout' before a parameter name is not allowed, place it before the parameter type instead
+tests/parse/diagnostics.swift:22:8: error: unnamed parameters must be written with the empty name '_'

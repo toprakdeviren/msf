@@ -1,0 +1,7 @@
+lx: cr/2.lx:3:15: unknown token kind 'nope' (at 'nope')
+exit 2
+lx: lf/2.lx:3:15: unknown token kind 'nope' (at 'nope')
+exit 2
+lx: many/300.lx:2:15: unknown token kind 'nope' (at 'nope')
+exit 2
+scope cr/lf identical

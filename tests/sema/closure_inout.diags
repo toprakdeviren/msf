@@ -1,0 +1,2 @@
+== tests/sema/closure_inout.swift
+tests/sema/closure_inout.swift:6:30: error: cannot convert value of type '(Int) -> ()' to specified type '(inout Int) -> Void'

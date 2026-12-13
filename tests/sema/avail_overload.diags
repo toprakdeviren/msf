@@ -1,0 +1,3 @@
+== tests/sema/avail_overload.swift
+tests/sema/avail_overload.swift:16:29: error: 'only()' is only available in macOS 99 or newer
+tests/sema/avail_overload.swift:27:19: error: 'fresh' is only available in macOS 99 or newer

@@ -1,0 +1,2 @@
+== tests/sema/optional_none_assign.swift
+tests/sema/optional_none_assign.swift:14:33: error: cannot convert value of type 'Optional<Int>' to specified type 'String'

@@ -1,0 +1,2 @@
+== tests/sema/where_bound_members.swift
+tests/sema/where_bound_members.swift:13:52: error: cannot convert return expression of type 'String' to return type 'Int'

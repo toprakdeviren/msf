@@ -1,0 +1,117 @@
+-- ── Closures and effects (swiftc: MiscDiagnostics.cpp, TypeCheckEffects.cpp) ──
+diag property_self "reference to property '{name}' in closure requires explicit use of 'self' to make capture semantics explicit"
+diag method_self "call to method '{name}' in closure requires explicit use of 'self' to make capture semantics explicit"
+diag property_self_inner warning "reference to property '{name}' in closure requires explicit use of 'self' to make capture semantics explicit; this is an error in the Swift 6 language mode"
+diag method_self_inner warning "call to method '{name}' in closure requires explicit use of 'self' to make capture semantics explicit; this is an error in the Swift 6 language mode"
+-- A member of a class (a property, a method) used with no `self.` in a closure that escapes: not
+-- in a static one (`self` is the type), nor when a closure on the way captures `self` (not weak;
+-- weak, then unwrapped: `guard let self`, that closure only: SE-0365; an inner closure of one
+-- that captures it strongly: a warning, an error in Swift 6) or goes
+-- where it is not known (a capture list's value is outside its closure)
+fact self_capture is Capture 'self'
+fact weak_capture is Capture 'weak'
+-- `[unowned self]`: not kept alive by the closure, not optional either (what a back end makes of a
+-- capture: MsfSemaCapture.facts)
+fact unowned_capture is Capture 'unowned'
+-- `[y = x]`: of its value; `[weak x]`, `[x]`, `[self]`: of what the name refers to (the one
+-- around); `weak`: an optional of it, the value converts into it (swiftc: inject_into_optional)
+typed Capture value expr optional weak_capture
+typed Capture referred optional weak_capture
+typed Captures referred
+fact capture_list is Captures 'self' has self_capture but weak_capture
+fact capturing is Closure has capture_list
+fact self_unwrap is OptionalBinding 'self'
+fact unwraps is Conditions has self_unwrap
+fact unwrapping is Guard, If has unwraps
+fact guarded is Closure has unwrapping
+fact held is Binding, Func
+fact a_func is Func
+context captured in Closure except ClosureHead when capturing
+context captured_around in Closure except ClosureHead when capturing
+context unwrapped in Closure except ClosureHead when guarded
+context escaping in Closure except ClosureHead when kept
+context kept_here in Closure except ClosureHead when kept
+context escape_unknown in Closure except ClosureHead when kept_unknown
+reset Func, Init, Deinit, Accessor, Accessors, SubscriptDecl
+  for captured captured_around unwrapped escaping kept_here escape_unknown
+reset Closure for captured unwrapped kept_here
+context static_member in Func, Var, SubscriptDecl when 'static' 'class'
+check refs held of 'class' 'actor'
+  static_member -> none
+  captured -> none
+  unwrapped -> none
+  escape_unknown -> none
+  kept_here a_func captured_around -> method_self_inner
+  kept_here captured_around -> property_self_inner
+  captured_around -> none
+  escaping a_func -> method_self
+  escaping -> property_self
+diag throw_unmarked "call can throw but is not marked with 'try'"
+diag throw_unhandled_unmarked "call can throw, but it is not marked with 'try' and the error is not handled"
+diag throw_unhandled "errors thrown from here are not handled"
+diag async_unmarked "expression is 'async' but is not marked with 'await'"
+diag async_context "'async' call in a function that does not support concurrency"
+-- What a function does: its words. `throws(E)`: E may be Never, as `rethrows`
+fact throws 'throws' in type own 'throws'
+fact rethrows 'rethrows' thrown
+fact async 'async'
+-- `throws(E)` writes the type it throws: where only a declaration's facts are known (a module's)
+-- that type is not, and may be `Never`
+fact typed_throws thrown
+-- Where a call is. A function says what its body may do; a closure's effects are inferred, the
+-- top's (a script's) may throw: not known; so is `async let`'s. A `try` marks what is under it
+-- (`try?` and `try!` handle too); a `do` with a `catch` handles its body; an argument may be an
+-- autoclosure's, which may throw
+context throwing in Func, Init, Accessor, Accessors when 'throws' 'rethrows'
+context concurrent in Func, Init, Accessor, Accessors when 'async'
+context unknown in Closure, File
+context unknown in Var when 'async'
+context tried in Try
+context handled in Try when '?' '!'
+context awaited in Await
+context caught in Do body when Catch
+typedthrow Func, Init thrown throws except Do, Closure reports thrown_convert "Error" infers 'throws'
+  written typed_throws
+  under handled caught
+  but "Never"
+context argument in Arg, Call
+context async_bound in Var when 'async'
+reset Func, Init, Accessor, Accessors, Closure, File
+  for throwing concurrent unknown tried handled awaited caught argument async_bound
+-- a closure that throws (a `try` in it not handled) or is `async` (an `await`, an `async let`)
+-- given where a function type without the word is expected (`run { try f() }`, `() -> Void`)
+diag throwing_closure "invalid conversion from throwing function of type '{name}' to non-throwing function type '{other}'"
+diag async_closure "cannot pass function of type '{name}' to parameter expecting synchronous function type"
+diag async_function "invalid conversion from 'async' function of type '{name}' to synchronous function type '{other}'"
+effect Closure awaited async_bound words 'async' declared async
+  reports async_closure "async" where convert_argument otherwise async_function
+effect Closure tried but handled caught words 'throws' 'rethrows' declared throws rethrows
+  reports throwing_closure "throws"
+-- (`async` first: a function type writes `async throws`)
+-- a function (its declaration, its type as written) that throws or is `async` where a function
+-- type without the word is expected: the same diagnostics (`declared`; a `rethrows` function's value
+-- is a throwing function: its type says `throws`)
+-- a `rethrows` function's call throws when a closure given to it does (a `try` in it not handled)
+holds rethrown tried but handled caught argument direct
+check calls rethrows
+  unknown -> none
+  tried -> none
+  rethrown caught -> throw_unmarked
+  rethrown throwing -> throw_unmarked
+  rethrown -> throw_unhandled_unmarked
+check calls throws but rethrows
+  unknown -> none
+  tried handled -> none
+  tried caught -> none
+  tried throwing -> none
+  tried argument -> none
+  tried -> throw_unhandled at tried
+  caught -> throw_unmarked
+  throwing -> throw_unmarked
+  -> throw_unhandled_unmarked
+check calls async
+  unknown -> none
+  concurrent awaited -> none
+  concurrent -> async_unmarked at tried
+  -> async_context
+

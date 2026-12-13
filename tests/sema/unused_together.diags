@@ -1,0 +1,8 @@
+== tests/sema/unused_together.swift
+tests/sema/unused_together.swift:4:14: warning: immutable value 'b' was never used; consider replacing with '_' or removing it
+tests/sema/unused_together.swift:6:7: warning: variable 'c' was never mutated; consider changing to 'let' constant
+tests/sema/unused_together.swift:6:14: warning: variable 'd' was never used; consider replacing with '_' or removing it
+tests/sema/unused_together.swift:8:7: warning: initialization of immutable value 'e' was never used; consider replacing with assignment to '_' or removing it
+tests/sema/unused_together.swift:9:7: warning: initialization of variable 'g' was never used; consider replacing with assignment to '_' or removing it
+tests/sema/unused_together.swift:12:62: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type '[Int]', consider removing it
+tests/sema/unused_together.swift:13:1: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'Int?', consider removing it

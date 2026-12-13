@@ -1,0 +1,2 @@
+== tests/sema/keypath_application.swift
+tests/sema/keypath_application.swift:3:52: error: cannot convert return expression of type 'Int' to return type 'String'

@@ -1,0 +1,119 @@
+== tests/contract/witnessed.swift
+ref 1:9 Int -> top Swift#164 Swift.Int : Int
+ref 2:11 CustomStringConvertible -> top Swift#109 Swift.CustomStringConvertible : CustomStringConvertible
+ref 2:54 String -> top Swift#258 Swift.String : String
+ref 3:9 Int -> top Swift#164 Swift.Int : Int
+ref 3:13 max -> member Swift#1332 Swift.FixedWidthInteger.max : Self
+ref 4:9 UInt8 -> top Swift#271 Swift.UInt8 : UInt8
+ref 4:15 max -> member Swift#1332 Swift.FixedWidthInteger.max : Self
+ref 5:9 E -> top witnessed#0 witnessed.E : E
+ref 5:11 a -> member witnessed#0 witnessed.E.a : E
+ref 5:13 rawValue -> member Swift#3467 Swift.RawRepresentable.rawValue : Self.RawValue
+ref 6:16 count -> member Swift#201 Swift.Array.count : Int
+ref 7:14 count -> member Swift#6156 Swift.String.count : Int
+ref 8:11 FixedWidthInteger -> top Swift#146 Swift.FixedWidthInteger : FixedWidthInteger
+ref 8:35 T -> file 8:8 T : FixedWidthInteger
+ref 8:46 T -> file 8:8 T : FixedWidthInteger
+ref 8:50 T -> file 8:8 T : FixedWidthInteger
+ref 8:52 max -> member Swift#1332 Swift.FixedWidthInteger.max : Self
+ref 9:13 == -> member Swift#1305 Swift.Equatable.==(lhs:rhs:) : (Self, Self) -> Bool
+ref 10:9 P -> top witnessed#1 witnessed.P : P
+ref 10:13 description -> member witnessed#1 witnessed.P.description : String
+ref 11:17 CustomStringConvertible -> top Swift#109 Swift.CustomStringConvertible : CustomStringConvertible
+ref 11:45 String -> top Swift#258 Swift.String : String
+ref 11:54 x -> file 11:10 x : any CustomStringConvertible
+ref 11:56 description -> member Swift#782 Swift.CustomStringConvertible.description : String
+type E -> top witnessed#0 witnessed.E : E
+type Int -> top Swift#164 Swift.Int : Int
+type P -> top witnessed#1 witnessed.P : P
+type CustomStringConvertible -> top Swift#109 Swift.CustomStringConvertible : CustomStringConvertible
+type String -> top Swift#258 Swift.String : String
+type UInt8 -> top Swift#271 Swift.UInt8 : UInt8
+type FixedWidthInteger -> top Swift#146 Swift.FixedWidthInteger : FixedWidthInteger
+type Double -> top Swift#121 Swift.Double : Double
+type Array -> top Swift#56 Swift.Array : Array
+type Bool -> top Swift#63 Swift.Bool : Bool
+expr 2:63-2:65 String { String=Swift#258 }
+expr 3:9-3:9 Int.Type { Int=Swift#164 }
+expr 3:9-3:13 Int { Int=Swift#164 }
+expr 3:7-3:13 Int { Int=Swift#164 }
+expr 4:9-4:9 UInt8.Type { UInt8=Swift#271 }
+expr 4:9-4:15 UInt8 { UInt8=Swift#271 }
+expr 4:7-4:15 UInt8 { UInt8=Swift#271 }
+expr 5:9-5:9 E.Type { E=witnessed#0 }
+expr 5:9-5:11 E { E=witnessed#0 }
+expr 5:9-5:13 Int { Int=Swift#164 }
+expr 5:7-5:13 Int { Int=Swift#164 }
+expr 6:10-6:10 Int { Int=Swift#164 }
+expr 6:13-6:13 Int { Int=Swift#164 }
+expr 6:9-6:14 [Int] { Array=Swift#56 Int=Swift#164 }
+expr 6:9-6:16 Int { Int=Swift#164 }
+expr 6:7-6:16 Int { Int=Swift#164 }
+expr 7:9-7:12 String { String=Swift#258 }
+expr 7:9-7:14 Int { Int=Swift#164 }
+expr 7:7-7:14 Int { Int=Swift#164 }
+expr 8:50-8:50 T.Type { T=file 8:8 }
+expr 8:50-8:52 T { T=file 8:8 }
+expr 9:9-9:9 Double { Double=Swift#121 }
+expr 9:16-9:16 Double { Double=Swift#121 }
+expr 9:9-9:16 Bool { Bool=Swift#63 }
+expr 9:7-9:16 Bool { Bool=Swift#63 }
+expr 10:9-10:9 P.Type { P=witnessed#1 }
+expr 10:9-10:11 P { P=witnessed#1 }
+expr 10:9-10:13 String { String=Swift#258 }
+expr 10:7-10:13 String { String=Swift#258 }
+expr 11:54-11:54 any CustomStringConvertible { CustomStringConvertible=Swift#109 }
+expr 11:54-11:56 String { String=Swift#258 }
+decl 1:6 E : E.Type
+decl 1:20 a : E
+decl 2:8 P : P.Type
+decl 2:41 description : String
+decl 3:5 m : Int
+decl 4:5 u : UInt8
+decl 5:5 r : Int
+decl 6:5 c : Int
+decl 7:5 s : Int
+decl 8:6 g : (T.Type) -> T
+decl 8:8 T : any FixedWidthInteger
+decl 8:32 t : T.Type
+decl 9:5 d : Bool
+decl 10:5 p : String
+decl 11:6 h : (any CustomStringConvertible) -> String
+decl 11:10 x : any CustomStringConvertible
+conforms P CustomStringConvertible -> Swift#109
+  witness Swift.CustomStringConvertible.description -> member witnessed#1 witnessed.P.description : String found
+decide 3:9 one -> top Swift#164 Swift.Int : Int : Int.Type
+decide 3:13 one -> member Swift#5876 Swift.SignedInteger.max : Self : Int [witness found of member Swift#1332 Swift.FixedWidthInteger.max : Self]
+  sub Self = Int (owner)
+decide 4:9 one -> top Swift#271 Swift.UInt8 : UInt8 : UInt8.Type
+decide 4:15 one -> member Swift#7976 Swift.UnsignedInteger.max : Self : UInt8 [witness found of member Swift#1332 Swift.FixedWidthInteger.max : Self]
+  sub Self = UInt8 (owner)
+decide 5:11 one -> member witnessed#0 witnessed.E.a : E : E
+  sub Self = E (owner)
+decide 5:13 one -> member Swift#3467 Swift.RawRepresentable.rawValue : Self.RawValue : Int [witness synthesized of member Swift#3467 Swift.RawRepresentable.rawValue : Self.RawValue]
+  sub Self = E (owner)
+decide 6:16 one several -> member Swift#201 Swift.Array.count : Int : Int
+  sub Element = Int (owner)
+  sub Self = [Int] (owner)
+decide 7:14 one several -> member Swift#6156 Swift.String.count : Int : Int
+  sub Self = String (owner)
+decide 8:52 one -> member Swift#1332 Swift.FixedWidthInteger.max : Self : T
+  sub Self = T (owner)
+decide 9:13 one several -> member Swift#1305 Swift.Equatable.==(lhs:rhs:) : (Self, Self) -> Bool : (Double, Double) -> Bool
+  sub Self = Double (owner)
+  arg 9:9 _ -> 0
+  arg 9:16 _ -> 1
+  param 0 lhs 1 : Double
+  param 1 rhs 1 : Double
+decide 10:9 one initializer -> top witnessed#1 witnessed.P : P : P
+decide 10:13 one -> member witnessed#1 witnessed.P.description : String : String
+  sub Self = P (owner)
+decide 11:56 one -> member Swift#782 Swift.CustomStringConvertible.description : String : String
+  sub Self = any CustomStringConvertible (owner)
+literal 2:63 "p"
+literal 6:10 1
+literal 6:13 2
+literal 6:9 [not known]
+literal 7:9 "ab"
+literal 9:9 1.5
+literal 9:16 2.5

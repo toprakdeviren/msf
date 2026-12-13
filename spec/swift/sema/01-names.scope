@@ -1,0 +1,114 @@
+-- swift/sema — Swift's names over the trees of swift/parser: the scopes, the
+-- names declared in them and from where on they are seen, the leaves that are not
+-- references. The engine (src/sema/) binds each reference to the declarations a
+-- lookup finds, innermost scope first; one found nowhere is outside the file (the standard
+-- library, another file, another module). A function found in the file is one of a set with
+-- those outside it (`overloads`: swiftc picks by the types).
+
+names identifier backtick except '_' 'true' 'false' 'nil' declares keyword 'self' 'super' modules implicit "Swift"
+
+-- ── Scopes ──────────────────────────────────────────────────────────────────
+-- A file, a type's members: declarations seen everywhere in them. A body: a local
+-- variable seen after its declaration (swiftc: "use of local variable before its
+-- declaration"); a local function or type everywhere in it.
+scope File unordered
+scope Members unordered
+scope TypeDecl unordered over generics inheritance where members
+scope Extension unordered over generics where members
+scope Func unordered over generics params thrown result where body
+scope Init unordered over generics params thrown where body
+scope Macro unordered over generics params result where
+-- `typealias LazyMapCollection<T, U> = …`: its parameters are its own
+scope Typealias unordered over generics type where
+scope Deinit unordered
+scope SubscriptDecl unordered over generics params result where accessors
+scope Block, Accessors, Accessor, Closure ordered
+-- `if let x = x`: the x after `=` is the one around; the condition's x is seen by the
+-- conditions after it and the body, not by `else`
+scope If ordered over conditions then
+scope While ordered over conditions body
+scope For ordered over pattern where body
+scope Case, Catch ordered
+
+-- ── Declarations ────────────────────────────────────────────────────────────
+declare Func name everywhere overloads
+declare Init name everywhere overloads
+-- `subscript(i: Int) -> T`: a member named so; `a[i]` calls it (`step Subscript subscript`)
+declare SubscriptDecl name everywhere overloads
+declare Macro name everywhere
+declare TypeDecl name everywhere
+declare Typealias name everywhere
+declare AssociatedType name
+declare PrecedenceGroup name everywhere
+declare EnumElement name
+declare GenericParam name
+declare Param name | label
+declare ClosureHead params
+declare ClosureParam name | label
+-- `[x = y]`; `[x]`, `[weak x]`: a new x, the value of the x around (a capture of one name
+-- is the list's leaf, or the Capture's value); the new x is seen past the list (`[x = x]`)
+declare Capture name after Captures
+declare Capture value refers unless name
+declare Captures as pattern refers
+-- `set(v)`
+declare Accessor param
+-- `let x = x`: the value's x is the one before; `var t = 1 { didSet { print(t) } }`: its observers
+-- see it
+declare Binding pattern as pattern after Binding past value
+-- `guard let x, x > 0`: seen by the conditions after it and after the guard, not in its else
+declare OptionalBinding pattern as pattern after OptionalBinding except Guard else hides refers without value
+declare CaseCondition pattern as pattern after CaseCondition except Guard else hides through BindingPattern
+declare For pattern as pattern
+declare BindingPattern as pattern
+declare Catch pattern as pattern
+
+-- ── Types: a method sees the members of its type, of the type's extensions and of what
+-- they inherit (a superclass, a protocol and its extensions)
+-- (`extension P where Self: Q`: and Q's)
+members TypeDecl name members inheritance around requires where Requirement 'Self'
+members Extension type members inheritance extends around requires where Requirement 'Self'
+-- `typealias V = _V; extension V { … }`: V's members are _V's
+alias Typealias name type
+
+-- ── Patterns: where a pattern binds names ───────────────────────────────────
+-- (a, b); `let (a, b)`; `.some(let x)`, `case let .pair(a, b)`: the arguments; `x?`
+pattern TuplePattern, Tuple, Call, BindingPattern, CaseItem kids
+pattern CatchItem pattern
+pattern Arg value
+pattern Captures leaves
+pattern Postfix Call
+-- `case let (a, b)?`
+pattern Postfix Tuple
+pattern Postfix leaves unless Member Call
+-- `let e as Err`, `let x as Int`: the pattern before the cast; `case let (l as T, r)`: a name
+-- before one in a pattern
+pattern Infix BindingPattern
+pattern Infix leaves
+
+-- ── Not references ──────────────────────────────────────────────────────────
+-- a member after a dot, an implicit member, a label
+skip Member name
+skip ImplicitMember
+skip Arg label
+-- `let (a, pts: p) = …`: a tuple pattern's label
+skip TuplePattern label
+skip Param label
+skip CompoundName
+-- `\S.x`: the root is a type's name, its members are not references; a subscript's arguments are
+-- (`\.[key]`)
+skip KeyPath, ObjcKeyPath, KeyPathPart name except Subscript
+skip Break, Continue
+-- `@escaping`, `nonisolated(unsafe)`: the attribute's or modifier's own words
+skip Attribute, Modifier
+-- `(_ x: Int) -> Int`: a function type's labels
+skip TupleTypeElement names
+-- `Self.Output`: a member type after a dot
+skip TypeName member
+skip PrimaryAssociated
+fact global_actor_attribute is Attribute 'globalActor'
+fact global_actor is TypeDecl has global_actor_attribute
+fact property_wrapper_attr is Attribute 'propertyWrapper'
+fact property_wrapper is TypeDecl has property_wrapper_attr
+fact macro_decl is Macro
+
+

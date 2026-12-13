@@ -1,0 +1,4 @@
+redundant: ok (11 -> 6)
+empty: ok (3 -> 1, start 0)
+nfa_build: ok (states 6)
+exit 0

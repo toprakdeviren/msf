@@ -1,0 +1,12 @@
+== tests/sema/keypath_contextual.swift
+tests/sema/keypath_contextual.swift:5:16: error: cannot convert key path type 'WritableKeyPath<P, Int>' to contextual type 'Int'
+tests/sema/keypath_contextual.swift:6:19: error: cannot convert key path type 'WritableKeyPath<P, String>' to contextual type 'String'
+tests/sema/keypath_contextual.swift:7:14: error: cannot convert key path type 'WritableKeyPath<P, Int>' to contextual type 'Q'
+tests/sema/keypath_contextual.swift:8:14: error: cannot convert key path type 'WritableKeyPath<P, Int>' to contextual type 'C'
+tests/sema/keypath_contextual.swift:9:19: error: cannot convert value of type 'WritableKeyPath<P, Int>' to expected element type 'Int'
+tests/sema/keypath_contextual.swift:12:31: error: cannot assign value of type 'KeyPath<P, Int>' to type 'KeyPath<P, String>'
+tests/sema/keypath_contextual.swift:16:17: error: cannot convert value of type 'WritableKeyPath<P, Int>' to expected argument type 'Int'
+tests/sema/keypath_contextual.swift:17:19: error: cannot convert key path type 'WritableKeyPath<P, Int>' to contextual type 'Int'
+tests/sema/keypath_contextual.swift:18:27: error: cannot convert key path type 'WritableKeyPath<P, Int>' to contextual type 'Int'
+tests/sema/keypath_contextual.swift:19:30: error: cannot convert key path type 'WritableKeyPath<P, Int>' to contextual type 'Int'
+tests/sema/keypath_contextual.swift:19:47: error: cannot convert value of type 'WritableKeyPath<P, Int>' to type 'Int' in coercion

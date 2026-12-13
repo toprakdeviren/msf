@@ -1,0 +1,3 @@
+== tests/sema/char_literal.swift
+tests/sema/char_literal.swift:6:20: error: cannot convert value of type 'String' to specified type 'Character'
+tests/sema/char_literal.swift:7:20: error: cannot convert value of type 'String' to specified type 'Character'

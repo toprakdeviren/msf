@@ -1,0 +1,5 @@
+== tests/sema/method_args.swift
+tests/sema/method_args.swift:6:17: error: value of optional type 'Int?' must be unwrapped to a value of type 'Int'
+tests/sema/method_args.swift:7:20: error: value of optional type 'Int?' must be unwrapped to a value of type 'Int'
+tests/sema/method_args.swift:8:20: error: value of optional type 'Int?' must be unwrapped to a value of type 'Int'
+tests/sema/method_args.swift:9:20: error: value of optional type 'Int?' must be unwrapped to a value of type 'Int'

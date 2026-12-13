@@ -1,0 +1,73 @@
+== tests/contract/identity.swift
+ref 1:8 Foundation -> module Foundation
+ref 4:15 data -> member Foundation#15101 Foundation.String.data(using:allowLossyConversion:) : (String.Encoding, Bool) -> Data?
+ref 4:28 utf8 -> member Foundation#15071 Foundation.String.Encoding.utf8 : String.Encoding
+ref 5:9 d -> top identity#1 identity.d : _
+ref 5:11 count -> member Foundation#10207 Foundation.Data.count : Int
+ref 6:12 Data -> top identity#0 identity.Data : Data
+ref 7:8 Foundation -> module Foundation
+ref 7:26 d -> top identity#1 identity.d : _
+ref 8:10 Foundation -> module Foundation
+ref 8:28 mine -> top identity#3 identity.mine : _
+ref 9:13 Foundation -> module Foundation
+ref 9:33 Int -> top Swift#164 Swift.Int : Int
+ref 9:39 v -> file 9:10 v : Data
+ref 9:41 count -> member Foundation#10207 Foundation.Data.count : Int
+ref 10:9 g -> top identity#6 identity.g(_:) : (Data) -> Int
+ref 10:11 d -> top identity#1 identity.d : _
+type Data -> top identity#0 identity.Data : Data
+type Int -> top Swift#164 Swift.Int : Int
+type Data -> top Foundation#1174 Foundation.Data : Data
+type Bool -> top Swift#63 Swift.Bool : Bool
+type String -> top Swift#258 Swift.String : String
+type String.Encoding -> member Foundation#15063 Foundation.String.Encoding : String.Encoding
+expr 3:23-3:23 Int { Int=Swift#164 }
+expr 3:21-3:23 Int { Int=Swift#164 }
+expr 4:9-4:13 String { String=Swift#258 }
+expr 4:27-4:28 String.Encoding { String.Encoding=member Foundation#15063 }
+expr 4:9-4:32 Data? { Data=Foundation#1174 }
+expr 4:9-4:33 Data { Data=Foundation#1174 }
+expr 4:7-4:33 Data { Data=Foundation#1174 }
+expr 5:9-5:9 Data { Data=Foundation#1174 }
+expr 5:9-5:11 Int { Int=Swift#164 }
+expr 5:7-5:11 Int { Int=Swift#164 }
+expr 6:12-6:12 Data.Type { Data=identity#0 }
+expr 6:12-6:17 Data { Data=identity#0 }
+expr 6:12-6:17 Data { Data=identity#0 }
+expr 6:10-6:17 Data { Data=identity#0 }
+expr 7:26-7:26 Data { Data=Foundation#1174 }
+expr 8:28-8:28 Data { Data=identity#0 }
+expr 9:39-9:39 Data { Data=Foundation#1174 }
+expr 9:39-9:41 Int { Int=Swift#164 }
+expr 10:11-10:11 Data { Data=Foundation#1174 }
+expr 10:9-10:12 Int { Int=Swift#164 }
+expr 10:9-10:12 Int { Int=Swift#164 }
+expr 10:7-10:12 Int { Int=Swift#164 }
+decl 3:8 Data : Data.Type
+decl 3:19 x : Int
+decl 4:5 d : Data
+decl 5:5 n : Int
+decl 6:5 mine : Data
+decl 7:5 e : Data
+decl 8:5 bad : Data
+decl 9:6 g : (Data) -> Int
+decl 9:10 v : Data
+decl 10:5 h : Int
+decide 4:15 one -> member Foundation#15101 Foundation.String.data(using:allowLossyConversion:) : (String.Encoding, Bool) -> Data? : (String.Encoding, Bool) -> Data?
+  sub Self = String (owner)
+  arg 4:27 using -> 0
+  param 0 using 1 : String.Encoding
+  param 1 allowLossyConversion default 0 : Bool
+decide 4:28 one -> member Foundation#15071 Foundation.String.Encoding.utf8 : String.Encoding : String.Encoding
+  sub Self = String.Encoding (owner)
+decide 5:11 one several -> member Foundation#10207 Foundation.Data.count : Int : Int
+  sub Self = Data (owner)
+decide 6:12 one initializer -> top identity#0 identity.Data : Data : Data
+  param 0 x default 0 : Int
+decide 9:41 one several -> member Foundation#10207 Foundation.Data.count : Int : Int
+  sub Self = Data (owner)
+decide 10:9 one -> top identity#6 identity.g(_:) : (Data) -> Int : (Data) -> Int
+  arg 10:11 _ -> 0
+  param 0 _ 1 : Data
+literal 3:23 0
+literal 4:9 "abc"

@@ -1,0 +1,16 @@
+-- Non-ASCII fallback longer than a byte when the plain run is byte-level.
+lines nl
+pattern nl = U+000A
+pattern high = 0x80..0xFF
+class letter = 'a'..'z'
+token w
+token y
+token newline
+token eof
+
+mode code
+  letter                  -> emit w merge
+  high                    -> emit w merge
+  'é'           fallback  -> emit y
+  nl                      -> emit newline
+  eof                     -> emit eof

@@ -1,0 +1,11 @@
+== tests/sema/covariant_self_nested.swift
+tests/sema/covariant_self_nested.swift:7:10: error: covariant 'Self' or 'Self?' can only appear at the top level of method result type
+tests/sema/covariant_self_nested.swift:7:32: error: cannot convert value of type 'C' to closure result type 'Self'
+tests/sema/covariant_self_nested.swift:8:10: error: covariant 'Self' or 'Self?' can only appear at the top level of method result type
+tests/sema/covariant_self_nested.swift:9:10: error: covariant 'Self' or 'Self?' can only appear at the top level of method result type
+tests/sema/covariant_self_nested.swift:10:10: error: covariant 'Self' or 'Self?' can only appear at the top level of method result type
+tests/sema/covariant_self_nested.swift:11:10: error: covariant 'Self' or 'Self?' can only appear at the top level of method result type
+tests/sema/covariant_self_nested.swift:13:40: error: cannot convert value of type 'C' to closure result type 'Self'
+tests/sema/covariant_self_nested.swift:19:10: error: covariant 'Self' or 'Self?' can only appear at the top level of method result type
+tests/sema/covariant_self_nested.swift:19:34: error: cannot convert value of type 'C' to closure result type 'Self'
+tests/sema/covariant_self_nested.swift:23:10: error: covariant 'Self' or 'Self?' can only appear at the top level of method result type

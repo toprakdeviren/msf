@@ -1,0 +1,23 @@
+== stdout
+== stderr
+msf: unknown option: -bogus
+usage: msf [MODE] [OPTIONS] FILE.swift ...
+
+modes:
+  -typecheck         lex, parse, bind names and check types (the default)
+  -parse             lex and parse only
+  -lex               the tokens, as the parser reads them
+  -dump-parse        the syntax tree
+  -dump-types        each expression's type
+
+options:
+  -sdk DIR           the modules the files import: DIR/NAME.swiftinterface
+                     (without one, what is imported is not known, nor checked)
+  -module-name NAME  the files are one module, NAME (else each its own)
+  -j N               worker threads (default: one per core)
+  -h, --help         this text
+  --version          the version
+
+Diagnostics go to stderr, dumps to stdout. Exit status: 0 no error, 1 an error in
+the sources, 2 a wrong command line or a file that could not be read.
+== exit 2

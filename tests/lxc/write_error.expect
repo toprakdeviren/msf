@@ -1,0 +1,6 @@
+lx: cannot write out/lx.gen.c.PID.tmp
+exit 2
+lx.gen.c
+lx.gen.h
+OLD C
+OLD H

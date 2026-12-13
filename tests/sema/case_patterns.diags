@@ -1,0 +1,2 @@
+== tests/sema/case_patterns.swift
+tests/sema/case_patterns.swift:16:63: error: cannot convert return expression of type 'Int' to return type 'String'

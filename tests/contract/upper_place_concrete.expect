@@ -1,0 +1,133 @@
+== tests/contract/upper_place_concrete.swift
+ref 1:8 Foundation -> module Foundation
+ref 4:16 BaseP -> top upper_place_concrete#0 upper_place_concrete.BaseP : BaseP
+ref 10:13 BaseC -> top upper_place_concrete#2 upper_place_concrete.BaseC : BaseC
+ref 12:11 Int -> top Swift#164 Swift.Int : Int
+ref 12:18 super -> file 12:3 super : BaseC
+ref 12:24 init -> member upper_place_concrete#0 upper_place_concrete.BaseC.init() : () -> Self
+ref 15:13 BaseC -> top upper_place_concrete#2 upper_place_concrete.BaseC : BaseC
+ref 19:18 FileAttributeKey -> top Foundation#242 Foundation.FileAttributeKey : FileAttributeKey
+ref 19:36 Any ->
+ref 20:4 size -> member Foundation#2136 Foundation.FileAttributeKey.size : FileAttributeKey
+ref 20:10 NSNumber -> top Foundation#1121 Foundation.NSNumber : NSNumber
+ref 20:10 init -> member Foundation#7997 Foundation.NSNumber.init(value:) : (Int) -> Self
+ref 24:16 SubP -> top upper_place_concrete#1 upper_place_concrete.SubP : SubP
+ref 25:17 BaseP -> top upper_place_concrete#0 upper_place_concrete.BaseP : BaseP
+ref 26:13 SubC -> top upper_place_concrete#3 upper_place_concrete.SubC : SubC
+ref 27:13 SibC -> top upper_place_concrete#4 upper_place_concrete.SibC : SibC
+ref 28:13 UInt8 -> top Swift#271 Swift.UInt8 : UInt8
+ref 30:11 String -> top Swift#258 Swift.String : String
+ref 30:19 Any ->
+ref 30:32 Data -> top Foundation#1174 Foundation.Data : Data
+ref 30:32 init -> member Foundation#10201 Foundation.Data.init(_:) : (S) -> Self
+ref 30:37 bytes -> file 28:5 bytes : [UInt8]
+ref 31:11 subP -> file 24:5 subP : (any SubP)?
+ref 31:16 ?? -> top Swift#44 Swift.??(optional:defaultValue:) : (T?, () throws -> T?) -> T?
+ref 31:19 baseP -> file 25:5 baseP : (any BaseP)?
+ref 32:11 subOpt -> file 26:5 subOpt : SubC?
+ref 32:18 ?? -> top Swift#44 Swift.??(optional:defaultValue:) : (T?, () throws -> T?) -> T?
+ref 32:21 sibOpt -> file 27:5 sibOpt : SibC?
+ref 33:8 d -> file 30:7 d : [String : Any]
+ref 33:11 p -> file 31:7 p : _
+ref 33:14 c -> file 32:7 c : _
+type BaseP -> top upper_place_concrete#0 upper_place_concrete.BaseP : BaseP
+type SubP -> top upper_place_concrete#1 upper_place_concrete.SubP : SubP
+type BaseC -> top upper_place_concrete#2 upper_place_concrete.BaseC : BaseC
+type SubC -> top upper_place_concrete#3 upper_place_concrete.SubC : SubC
+type Int -> top Swift#164 Swift.Int : Int
+type SibC -> top upper_place_concrete#4 upper_place_concrete.SibC : SibC
+type FileAttributeKey -> top Foundation#242 Foundation.FileAttributeKey : FileAttributeKey
+type Any -> builtin
+type NSNumber -> top Foundation#1121 Foundation.NSNumber : NSNumber
+type UInt8 -> top Swift#271 Swift.UInt8 : UInt8
+type String -> top Swift#258 Swift.String : String
+type Data -> top Foundation#1174 Foundation.Data : Data
+type Dictionary -> top Swift#116 Swift.Dictionary : Dictionary
+type Array -> top Swift#56 Swift.Array : Array
+expr 12:18-12:18 BaseC { BaseC=upper_place_concrete#2 }
+expr 12:18-12:29 BaseC { BaseC=upper_place_concrete#2 }
+expr 20:3-20:4 FileAttributeKey { FileAttributeKey=Foundation#242 }
+expr 20:10-20:10 NSNumber.Type { NSNumber=Foundation#1121 }
+expr 20:26-20:26 Int { Int=Swift#164 }
+expr 20:10-20:28 NSNumber { NSNumber=Foundation#1121 }
+expr 20:10-20:28 NSNumber { NSNumber=Foundation#1121 }
+expr 19:43-21:1 [FileAttributeKey : Any] { Dictionary=Swift#116 FileAttributeKey=Foundation#242 Any=unknown }
+expr 30:27-30:29 String { String=Swift#258 }
+expr 30:32-30:32 Data.Type { Data=Foundation#1174 }
+expr 30:37-30:37 [UInt8] { Array=Swift#56 UInt8=Swift#271 }
+expr 30:32-30:42 Data { Data=Foundation#1174 }
+expr 30:32-30:42 Data { Data=Foundation#1174 }
+expr 30:26-30:43 [String : Any] { Dictionary=Swift#116 String=Swift#258 Any=unknown }
+expr 31:11-31:11 (any SubP)? { SubP=upper_place_concrete#1 }
+expr 31:19-31:19 (any BaseP)? { BaseP=upper_place_concrete#0 }
+expr 31:11-31:19 (any BaseP)? { BaseP=upper_place_concrete#0 }
+expr 31:9-31:19 (any BaseP)? { BaseP=upper_place_concrete#0 }
+expr 32:11-32:11 SubC? { SubC=upper_place_concrete#3 }
+expr 32:21-32:21 SibC? { SibC=upper_place_concrete#4 }
+expr 32:11-32:21 BaseC? { BaseC=upper_place_concrete#2 }
+expr 32:9-32:21 BaseC? { BaseC=upper_place_concrete#2 }
+expr 33:3-33:3 ([String : Any], (any BaseP)?, BaseC?) { Dictionary=Swift#116 String=Swift#258 Any=unknown BaseP=upper_place_concrete#0 BaseC=upper_place_concrete#2 }
+expr 33:8-33:8 [String : Any] { Dictionary=Swift#116 String=Swift#258 Any=unknown }
+expr 33:11-33:11 (any BaseP)? { BaseP=upper_place_concrete#0 }
+expr 33:14-33:14 BaseC? { BaseC=upper_place_concrete#2 }
+expr 33:7-33:15 ([String : Any], (any BaseP)?, BaseC?) { Dictionary=Swift#116 String=Swift#258 Any=unknown BaseP=upper_place_concrete#0 BaseC=upper_place_concrete#2 }
+expr 33:3-33:15 () { }
+decl 3:10 BaseP : BaseP.Type
+decl 4:10 SubP : SubP.Type
+decl 6:7 BaseC : BaseC.Type
+decl 7:3 init : () -> Self
+decl 10:7 SubC : SubC.Type
+decl 11:12 init : () -> Self
+decl 12:3 init : (Int) -> Self
+decl 12:8 v : Int
+decl 15:7 SibC : SibC.Type
+decl 16:12 init : () -> Self
+decl 19:5 attributes : [FileAttributeKey : Any]
+decl 23:6 checkConversions : ((any SubP)?, (any BaseP)?, SubC?, SibC?, [UInt8]) -> ()
+decl 24:5 subP : (any SubP)?
+decl 25:5 baseP : (any BaseP)?
+decl 26:5 subOpt : SubC?
+decl 27:5 sibOpt : SibC?
+decl 28:5 bytes : [UInt8]
+decl 30:7 d : [String : Any]
+decl 31:7 p : (any BaseP)?
+decl 32:7 c : BaseC?
+decide 12:24 one -> member upper_place_concrete#0 upper_place_concrete.BaseC.init() : () -> Self : () -> BaseC
+  sub Self = BaseC (owner)
+decide 20:4 one -> member Foundation#2136 Foundation.FileAttributeKey.size : FileAttributeKey : FileAttributeKey
+  sub Self = FileAttributeKey (owner)
+decide 20:10 one several -> member Foundation#7997 Foundation.NSNumber.init(value:) : (Int) -> Self : (Int) -> NSNumber
+  sub Self = NSNumber (owner)
+  arg 20:26 value -> 0
+  param 0 value 1 : Int
+decide 30:32 one several -> member Foundation#10201 Foundation.Data.init(_:) : (S) -> Self : ([UInt8]) -> Data
+  sub Self = Data (owner)
+  sub S = [UInt8] (own)
+  arg 30:37 _ -> 0
+  param 0 _ 1 : [UInt8]
+decide 31:16 one several -> top Swift#44 Swift.??(optional:defaultValue:) : (T?, () throws -> T?) -> T? : (consuming (any BaseP)?, () throws -> (any BaseP)?) throws -> (any BaseP)?
+  sub T = any BaseP (own)
+  arg 31:11 _ -> 0
+  arg 31:19 _ -> 1
+  param 0 optional 1 : (any BaseP)?
+  param 1 defaultValue function byname 1 : (any BaseP)?
+decide 32:18 one several -> top Swift#44 Swift.??(optional:defaultValue:) : (T?, () throws -> T?) -> T? : (consuming BaseC?, () throws -> BaseC?) throws -> BaseC?
+  sub T = BaseC (own)
+  arg 32:11 _ -> 0
+  arg 32:21 _ -> 1
+  param 0 optional 1 : BaseC?
+  param 1 defaultValue function byname 1 : BaseC?
+write 33:3 assign : root -
+literal 20:26 42
+literal 19:43 [not known]
+literal 30:27 "b"
+literal 30:26 [not known]
+literal 33:3 [not known]
+conv 20:10 NSNumber -> Any 02-types.scope:310 yes
+conv 30:32 Data -> Any 02-types.scope:310 yes
+conv 31:11 (any SubP)? -> (any BaseP)? 02-types.scope:315 unwrap
+  part wrapped any SubP -> any BaseP 02-types.scope:338 reaches [protocol]
+conv 32:11 SubC? -> BaseC? 02-types.scope:315 unwrap
+  part wrapped SubC -> BaseC 02-types.scope:338 reaches [class]
+conv 32:21 SibC? -> BaseC? 02-types.scope:315 unwrap
+  part wrapped SibC -> BaseC 02-types.scope:338 reaches [class]

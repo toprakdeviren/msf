@@ -1,0 +1,4 @@
+== tests/sema/tie_one_declaration.swift
+tests/sema/tie_one_declaration.swift:10:66: error: cannot convert value of type 'Bool' to specified type 'String'
+tests/sema/tie_one_declaration.swift:21:49: error: cannot convert return expression of type 'Int' to return type 'String'
+tests/sema/tie_one_declaration.swift:23:41: error: cannot convert value of type 'Int' to expected argument type 'String'

@@ -1,0 +1,6 @@
+== tests/sema/property_wrapper_held_type.swift
+tests/sema/property_wrapper_held_type.swift:18:25: error: cannot convert value of type 'Double' to specified type 'String'
+tests/sema/property_wrapper_held_type.swift:20:25: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/property_wrapper_held_type.swift:21:25: error: cannot convert value of type 'Int' to specified type 'String'
+tests/sema/property_wrapper_held_type.swift:22:25: error: cannot convert value of type 'Auto' to specified type 'String'
+tests/sema/property_wrapper_held_type.swift:23:25: error: cannot convert value of type 'D' to specified type 'String'

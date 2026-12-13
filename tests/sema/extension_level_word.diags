@@ -1,0 +1,4 @@
+== tests/sema/extension_level_word.swift
+tests/sema/extension_level_word.swift:2:1: error: extension of private struct cannot be declared internal
+tests/sema/extension_level_word.swift:4:1: error: extension of fileprivate struct cannot be declared public
+tests/sema/extension_level_word.swift:6:1: error: extension of private struct cannot be declared public

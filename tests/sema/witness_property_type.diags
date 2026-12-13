@@ -1,0 +1,3 @@
+== tests/sema/witness_property_type.swift
+tests/sema/witness_property_type.swift:13:8: error: type 'E' does not conform to protocol 'R'
+tests/sema/witness_property_type.swift:15:8: error: type 'T9' does not conform to protocol 'P9'

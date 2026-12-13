@@ -1,0 +1,3 @@
+== tests/sema/catch_patterns_bind_same.swift
+tests/sema/catch_patterns_bind_same.swift:5:41: error: 'v' must be bound in every pattern
+tests/sema/catch_patterns_bind_same.swift:5:53: error: 'w' must be bound in every pattern

@@ -1,0 +1,2 @@
+== tests/sema/subscript_unwrap.swift
+tests/sema/subscript_unwrap.swift:6:17: error: value of optional type 'Int?' must be unwrapped to a value of type 'Int'

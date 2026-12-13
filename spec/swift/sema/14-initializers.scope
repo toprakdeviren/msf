@@ -1,0 +1,21 @@
+-- ── Initializers (swiftc: TypeCheckDeclOverride.cpp, CodeSynthesis.cpp) ──
+diag override_needed "overriding declaration requires an 'override' keyword"
+diag required_override "use the 'required' modifier to override a required initializer"
+diag required_missing "'required' initializer '{name}' must be provided by subclass of '{other}'"
+diag super_init_throws "missing call to superclass's initializer; 'super.init' is a throwing initializer and requires either an explicit call or that this initializer is also marked as 'throws'"
+fact required_kw 'required'
+fact override_kw 'override'
+-- `class B: A` where A is `@unchecked Sendable`: B says it too (`Sendable` is not enough)
+diag restate_unchecked warning "class '{name}' must restate inherited '@unchecked Sendable' conformance"
+fact unchecked_attr is Attribute 'unchecked'
+fact unchecked_conformance has unchecked_attr in inheritance
+diag designated_delegates "designated initializer for '{name}' cannot delegate (with 'self.init'); did you mean this to be a convenience initializer?"
+initializers init 'class' convenience required_kw override_kw "init"
+  diag override_needed required_missing
+  required required_override at next_line
+init_calls throws super "super" delegate "self"
+  diag super_init_throws designated_delegates
+fact own_unchecked_conformance is TypeDecl inherits unchecked_conformance known own
+fact super_unchecked_conformance is TypeDecl inherits unchecked_conformance known super 'class' native
+check decls super_unchecked_conformance but own_unchecked_conformance
+  closed -> restate_unchecked

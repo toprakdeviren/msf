@@ -1,0 +1,6 @@
+tests/modules/a.swift	A
+tests/modules/b.swift	B
+tests/modules/c.swift	C
+tests/modules/d.swift	D
+tests/modules/e.swift	E
+tests/modules/relex.swift	F

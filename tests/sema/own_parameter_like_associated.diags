@@ -1,0 +1,2 @@
+== tests/sema/own_parameter_like_associated.swift
+tests/sema/own_parameter_like_associated.swift:10:28: error: cannot convert value of type 'String' to expected argument type 'Int'

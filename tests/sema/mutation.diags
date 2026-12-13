@@ -1,0 +1,13 @@
+== tests/sema/mutation.swift
+tests/sema/mutation.swift:9:5: error: cannot assign to property: 'self' is immutable
+tests/sema/mutation.swift:10:5: error: cannot use mutating member on immutable value: 'self' is immutable
+tests/sema/mutation.swift:26:5: error: cannot assign to property: 'y' is a 'let' constant
+tests/sema/mutation.swift:33:3: error: cannot assign to value: 'a' is a 'let' constant
+tests/sema/mutation.swift:35:3: error: cannot assign to value: 'arg' is a 'let' constant
+tests/sema/mutation.swift:37:5: error: left side of mutating operator isn't mutable: 'a' is a 'let' constant
+tests/sema/mutation.swift:40:5: error: cannot assign to property: 'p' is a 'let' constant
+tests/sema/mutation.swift:41:5: error: cannot use mutating member on immutable value: 'p' is a 'let' constant
+tests/sema/mutation.swift:44:5: error: cannot assign to property: 'y' is a 'let' constant
+tests/sema/mutation.swift:45:5: error: cannot assign to property: 'z' is a get-only property
+tests/sema/mutation.swift:52:20: error: cannot assign to value: 'i' is a 'let' constant
+tests/sema/mutation.swift:54:33: error: cannot assign to value: 'v' is a 'let' constant

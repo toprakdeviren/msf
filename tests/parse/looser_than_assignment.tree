@@ -1,0 +1,20 @@
+(File
+  (PrecedenceGroup
+    'Low'
+    (PrecedenceAttribute 'associativity' 'left')
+    (PrecedenceAttribute 'lowerThan' 'AssignmentPrecedence'))
+  (OperatorDecl
+    (Modifier 'infix')
+    '|>'
+    'Low')
+  (Func
+    'f'
+    (Params)
+    (Block
+      (Infix
+        (Infix
+          'x'
+          (Assign)
+          'a')
+        '|>'
+        'b'))))

@@ -1,0 +1,66 @@
+(File
+  (TypeDecl
+    'class'
+    'A'
+    (Members
+      (Func
+        (Modifier 'private')
+        'f')
+      (Error ')' '->' 'Int')
+      (Func
+        'g'
+        (Params)
+        (Block))))
+  (Func 'h')
+  (Error ')')
+  (Func
+    'k'
+    (Block))
+  (Func
+    'p'
+    (Params
+      (Param 'a')
+      (Param)
+      (Param '"' 's' '"')
+      (Param 'b' 'Int')
+      (Param '1' '+' '2')
+      (Param
+        (TupleType 'Int' 'Int'))
+      (Param 'c' 'd' 'Int'))
+    (Block))
+  (Func
+    'g'
+    (Params
+      (Param 'x' 'Int')
+      (Param '1')
+      (Param 'y' 'Int'))
+    (Block))
+  (Func
+    'h'
+    (Params
+      (Param '1'))
+    (Block))
+  (Func
+    'k'
+    (Params
+      (Param 'a' 'Int')
+      (Param
+        '2'
+        (Default '3')))
+    (Block)))
+tests/parse/params_recovery.swift:3:19: error: expected '(' in argument list of function declaration
+tests/parse/params_recovery.swift:3:19: error: consecutive declarations on a line must be separated by ';'
+tests/parse/params_recovery.swift:3:19: error: expected declaration
+tests/parse/params_recovery.swift:8:7: error: expected '(' in argument list of function declaration
+tests/parse/params_recovery.swift:8:7: error: consecutive statements on a line must be separated by ';'
+tests/parse/params_recovery.swift:8:7: error: expected expression
+tests/parse/params_recovery.swift:11:8: error: expected '(' in argument list of function declaration
+tests/parse/params_recovery.swift:13:8: error: unnamed parameters must be written with the empty name '_'
+tests/parse/params_recovery.swift:13:11: error: expected parameter name followed by ':'
+tests/parse/params_recovery.swift:13:22: error: expected parameter name followed by ':'
+tests/parse/params_recovery.swift:13:35: error: expected parameter name followed by ':'
+tests/parse/params_recovery.swift:13:42: error: unnamed parameters must be written with the empty name '_'
+tests/parse/params_recovery.swift:14:17: error: expected element type
+tests/parse/params_recovery.swift:14:17: error: expected ']' in array type
+tests/parse/params_recovery.swift:15:8: error: expected parameter type following ':'
+tests/parse/params_recovery.swift:16:16: error: expected parameter type following ':'

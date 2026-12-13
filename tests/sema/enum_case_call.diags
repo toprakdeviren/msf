@@ -1,0 +1,4 @@
+== tests/sema/enum_case_call.swift
+tests/sema/enum_case_call.swift:3:46: error: binary operator '<' cannot be applied to operands of type 'Int' and 'String'
+tests/sema/enum_case_call.swift:4:16: error: cannot convert value of type 'E' to specified type 'Int'
+tests/sema/enum_case_call.swift:5:16: error: cannot convert value of type 'E' to specified type 'Int'
